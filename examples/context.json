@@ -1,0 +1,9 @@
+{
+  "name": "Simulated Workato demonstration",
+  "platform": "simulated-workato",
+  "organization": "synthetic-example",
+  "public_exposure": true,
+  "tags": [
+    "financial"
+  ]
+}

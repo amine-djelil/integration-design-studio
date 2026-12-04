@@ -1,0 +1,43 @@
+{
+ "form_blocks": [
+  "1. Dossier",
+  "2. Need",
+  "Requirements (3)",
+  "Participants (3)",
+  "Exchange contracts (1)",
+  "Steps (2)",
+  "Unknowns (1)",
+  "3. Comparison criteria (3)",
+  "4. Alternatives (2)",
+  "5. Evidence links",
+  "6. Question and follow-up"
+ ],
+ "demo_valid": true,
+ "assessment_valid": true,
+ "pack_status": "✓ Valid against the contract. Valid does not mean approved.",
+ "json_follows_form": true,
+ "rename_propagates": true,
+ "service_claim_choices": [
+  "api"
+ ],
+ "invalid_after_blank_criterion": true,
+ "invalid_message": "✗ Missing or malformed field — CONTRACT_INVALID : $.criterion_links[3].requirement_ids: insufficient items",
+ "blank_notice": "Empty alternatives dossier created. Fill in the need, then the criteria, the alternatives and the evidence links. Warning: dependencies, design_details, organization_context still refer(s) to the previous alternatives; see their validation.",
+ "before_repin": true,
+ "repin_notice_warns": true,
+ "after_repin_valid": true,
+ "stale_editors_flagged": [
+  "dependencies: ✗ The dependencies refer to a criterion or alternative missing from the dossier — DEPENDENCIES_REFERENCE : Unknown criterion or self-depende",
+  "design_details: ✗ The design details must cover the dossier’s proposed option — DOSSIER_OPTION : Only the exact proposed (not approved) option can be detail",
+  "organization_context: ✗ The organisation context must describe exactly the dossier’s alternatives — ORG_OPTIONS : Every alternative must be evaluated exactly once"
+ ],
+ "run_notice": "Review saved locally. Status REVISION_REQUIRED; human approval not recorded.",
+ "result_stats": [
+  "StatusREVISION_REQUIRED",
+  "Option examinedNot defined",
+  "Risks raised2",
+  "HLD / DD gaps—",
+  "FingerprintsRecomputed by the Studio (5)",
+  "LLM-derived items0"
+ ]
+}

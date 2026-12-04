@@ -1,0 +1,12 @@
+{
+ "schema":"rule-bundle/1.0", "id":"synthetic-platform-policy", "version":"1.0",
+ "owner":"synthetic-platform-team",
+ "rules":[{
+  "id":"example-platform-null-policy", "version":"1.0",
+  "description":"Synthetic second-platform profile declares reject_missing_required",
+  "owner":"synthetic-platform-team", "scope":"technology", "method":"deterministic",
+  "severity":"error", "mandatory":true, "waivable":false,
+  "applies":[{"path":"context.content.platform","equals":"simulated-camel"}],
+  "predicate":{"op":"equals","path":"flow.content.mapping.null_handling","value":"reject_missing_required"}
+ }]
+}

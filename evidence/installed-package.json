@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux",
+  "engine": "a45e639cad722f0cfe77a04fa79aa839dc94f93238a27f92a2f22241e94c0c60",
+  "isolated_install": "wheel installed with --no-index --no-deps outside source tree",
+  "scenarios": {
+    "assistant_advisory": "Continue",
+    "corrected": "Continue",
+    "human_arbitration": "Partial",
+    "initial": "Continue",
+    "missing_auth": "Blocked",
+    "second_declared_platform": "Continue",
+    "unknown_context": "Partial"
+  },
+  "roundtrip": "passed"
+}

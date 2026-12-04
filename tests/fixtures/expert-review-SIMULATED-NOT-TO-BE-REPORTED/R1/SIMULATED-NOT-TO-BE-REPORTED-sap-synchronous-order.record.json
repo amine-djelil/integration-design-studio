@@ -1,0 +1,61 @@
+{
+  "attribution": "ANONYMOUS",
+  "case_id": "sap-synchronous-order",
+  "findings": [
+    {
+      "evidence": "slide 2 response=received_not_committed",
+      "id": "f1",
+      "matched_iaf_items": [],
+      "option_id": "option-b",
+      "severity": "blocking",
+      "statement": "SIMULATED — NOT TO BE REPORTED: HTTP 200 means received, not committed; treating it as completion loses orders on a lost response"
+    },
+    {
+      "evidence": "slide 2 identity-a / identity-b",
+      "id": "f2",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "major",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Two competing idempotency keys (external order id vs transmission id)"
+    },
+    {
+      "evidence": "organization-pack P-ERP",
+      "id": "f3",
+      "matched_iaf_items": [],
+      "option_id": "option-b",
+      "severity": "blocking",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Idempotency owned by the platform contradicts P-ERP"
+    },
+    {
+      "evidence": "brief: no throughput requirement",
+      "id": "f4",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "minor",
+      "statement": "SIMULATED — NOT TO BE REPORTED: No peak volume figure for the ERP inbound API"
+    }
+  ],
+  "iaf_item_judgements": [],
+  "independence_declared": true,
+  "option_verdicts": [
+    {
+      "option_id": "option-a",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REVISION"
+    },
+    {
+      "option_id": "option-b",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REJECT"
+    }
+  ],
+  "organization": "SIMULATED — NOT TO BE REPORTED",
+  "preferred_option": "option-a",
+  "result_sha256": "PINNED_BY_MAINTAINER_AFTER_SUBMISSION",
+  "review_minutes": 20,
+  "reviewed_before_iaf_outputs": true,
+  "reviewed_on": "2026-11-10",
+  "reviewer_id": "R1",
+  "reviewer_role": "SIMULATED reviewer — NOT TO BE REPORTED",
+  "schema": "expert-review-record/0.1"
+}

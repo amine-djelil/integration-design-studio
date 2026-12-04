@@ -1,0 +1,10 @@
+{
+  "candidate": "sync",
+  "design_dossier_status": "NOT_REQUESTED",
+  "design_open_points": null,
+  "human_approval": "NOT_RECORDED",
+  "matrix_rows": 6,
+  "output": "/mnt/data/iaf-v113-work/decision-smoke",
+  "risks": 5,
+  "status": "REVISION_REQUIRED"
+}

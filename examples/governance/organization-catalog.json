@@ -1,0 +1,9 @@
+{
+  "schema": "governed-catalog/0.1",
+  "id": "organization-draft-policies",
+  "version": "0.1",
+  "owner": "example-organization",
+  "files": [
+    "organization-rules.json"
+  ]
+}

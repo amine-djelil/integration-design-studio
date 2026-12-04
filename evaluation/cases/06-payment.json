@@ -1,0 +1,164 @@
+{
+  "schema": "iaf-evaluation-case/0.1",
+  "id": "06-payment",
+  "title": "Demande de paiement à montant borné",
+  "classification": "synthetic",
+  "input": {
+    "schema": "pilot-input/1.0",
+    "objective": "CAS FICTIF : Demande de paiement à montant borné ; garanties, contrats et erreurs à qualifier avant production.",
+    "values": {
+      "source": "Producteur fictif 06-payment",
+      "target": "Destinataire fictif 06-payment",
+      "business_object": "Demande de paiement à montant borné",
+      "acceptance": "Le payload conforme est transmis sans altération du sens déclaré et un rejeu de même identité et contenu ne crée pas de second effet.",
+      "response_required": true,
+      "deadline_ms": 30000,
+      "peak_per_minute": 120,
+      "contract": {
+        "id": "06-payment",
+        "version": "1.0",
+        "format": "JSON subset",
+        "document": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 10000
+            },
+            "currency": {
+              "type": "string",
+              "enum": [
+                "EUR",
+                "DZD"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "transformation_required": false,
+      "idempotency_owner": "Responsable fictif destinataire",
+      "idempotency_mechanism": "Unicité atomique déclarée par id et comparaison du contenu ; réalisation à qualifier.",
+      "idempotency_verification": "Même identité et contenu : un effet ; identité identique avec contenu différent : conflit ; réponse perdue : rapprochement.",
+      "preferred_pattern": "request-response"
+    },
+    "behavior_values": {
+      "timeout_ms": 5000,
+      "max_attempts": 3,
+      "retry_delay_ms": 1000,
+      "correlation_key": "id",
+      "correlation_owner": "Synthetic integration owner",
+      "reconciliation_owner": "Synthetic ERP owner",
+      "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+      "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+      "receipt_boundary": "after_business_success",
+      "durability_mechanism": null
+    },
+    "quality": {
+      "security_model": "Identités techniques distinctes ; authentification et droits à qualifier avant production.",
+      "data_owner": "Responsable métier fictif de Demande de paiement à montant borné",
+      "operations_owner": "Équipe fictive intégration ; supervision, alerte et réconciliation documentées.",
+      "availability_target": "Objectif de disponibilité à valider ; ne pas déclarer de garantie système.",
+      "data_retention": "Données synthétiques sans identifiants personnels ; conservation limitée au pilote.",
+      "cost_assumptions": "120 messages/minute ; consommation et capacité à mesurer sur une cible réelle.",
+      "rollout_plan": "Tester nominal, rejets, doublons et réponse perdue ; bascule et retour arrière à approuver."
+    },
+    "profile": null,
+    "classification": "synthetic",
+    "samples": [
+      {
+        "label": "Valide",
+        "payload": {
+          "id": "P-1",
+          "amount": 125.5,
+          "currency": "EUR"
+        },
+        "expected_valid": true,
+        "expected_output": null
+      },
+      {
+        "label": "Identité obligatoire absente",
+        "payload": {
+          "amount": 125.5,
+          "currency": "EUR"
+        },
+        "expected_valid": false,
+        "expected_output": null
+      }
+    ],
+    "policies": [],
+    "mapping": [],
+    "mapping_owner": null,
+    "output_contract": null,
+    "source_document": null
+  },
+  "traces": [
+    {
+      "name": "nominal",
+      "events": [
+        "valid",
+        "business_success"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    },
+    {
+      "name": "rejet données",
+      "events": [
+        "invalid"
+      ],
+      "expected_state": "REJECTED",
+      "expected_business_success": false
+    },
+    {
+      "name": "effet inconnu",
+      "events": [
+        "valid",
+        "response_lost",
+        "inconclusive"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    }
+  ],
+  "faults": [
+    {
+      "name": "absence sécurité",
+      "path": [
+        "quality",
+        "security_model"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "absence rapprochement",
+      "path": [
+        "behavior_values",
+        "reconciliation_strategy"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    }
+  ],
+  "expected_mode": "Partial",
+  "expected_ready_for_human_review": true,
+  "expected_business_approval": "NOT_RECORDED",
+  "business_validation": "NOT_RUN",
+  "limitations": [
+    "This case tests one delivery; nested objects and arrays are copied, not iterated or aggregated.",
+    "Fixture destination is synthetic, not a platform certification."
+  ],
+  "lab_identity": [
+    "id"
+  ]
+}

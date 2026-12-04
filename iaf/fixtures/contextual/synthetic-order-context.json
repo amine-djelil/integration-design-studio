@@ -1,0 +1,186 @@
+{
+  "classification": "synthetic",
+  "decision_sha256": "db42dcffb922cb7a30c0532adf65ed88265e631a4eeb73e352c7a0552f0fc376",
+  "id": "orders-pattern-context",
+  "options": [
+    {
+      "facts": [
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "flow_domain",
+          "value": "orders"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "interaction",
+          "value": "sync"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "delivery_semantics",
+          "value": "request_response"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "integration_pattern",
+          "value": "api"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "writes_business_system",
+          "value": true
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "auth_scheme",
+          "value": "oauth2_client_credentials"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "assumption",
+          "claim_ids": [],
+          "facet": "ack_contract",
+          "value": "UNBOUND"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "secret_store",
+          "value": "vault"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "assumption",
+          "claim_ids": [],
+          "facet": "rotation_owner",
+          "value": "UNBOUND"
+        }
+      ],
+      "option_id": "sync"
+    },
+    {
+      "facts": [
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "flow_domain",
+          "value": "orders"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "interaction",
+          "value": "async"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "delivery_semantics",
+          "value": "at_least_once"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "peak_profile",
+          "value": "bursty"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "integration_pattern",
+          "value": "message_queue"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "writes_business_system",
+          "value": true
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "auth_scheme",
+          "value": "oauth2_client_credentials"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "ack_contract",
+          "value": "receipt_then_status"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "assumption",
+          "claim_ids": [],
+          "facet": "deduplication_key",
+          "value": "UNBOUND"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "reconciliation_owner",
+          "value": "erp_owner"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "buffer_retention",
+          "value": "documented"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "assumption",
+          "claim_ids": [],
+          "facet": "downstream_rate_cap",
+          "value": "UNBOUND"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "secret_store",
+          "value": "vault"
+        },
+        {
+          "author": "synthetic-case-author",
+          "basis": "human_declaration",
+          "claim_ids": [],
+          "facet": "rotation_owner",
+          "value": "platform_ops"
+        }
+      ],
+      "option_id": "durable"
+    }
+  ],
+  "schema": "contextual-design-context/0.1"
+}

@@ -1,0 +1,6 @@
+SYNTHETIC DESIGN INPUT — not an enterprise policy or observed deployment.
+Order delivery to an ERP by event. The ERP owns business idempotency.
+A public endpoint must declare an authentication mechanism in this example profile.
+The presence of a declaration does not prove it is suitable or deployed.
+Retries of 4xx are disabled in this synthetic transport profile.
+For this example financial data, decimal rounding must be stated.

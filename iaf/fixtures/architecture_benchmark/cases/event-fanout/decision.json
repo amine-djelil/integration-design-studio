@@ -1,0 +1,299 @@
+{
+  "assessment_sha256": "82fcde5c275ca8180a077ebafadfe113823b09b970f6563d1c76cd6caaa6aeed",
+  "brief": {
+    "constraints": [],
+    "contracts": [
+      {
+        "format": "JSON-or-EDI",
+        "id": "contract",
+        "sha256": "92383a9636b415107be012045e23efe0785842ea936f870c590c99713cde0e8c",
+        "version": "synthetic-0.1"
+      }
+    ],
+    "dependencies": [
+      {
+        "after": "invoke",
+        "before": "receive"
+      }
+    ],
+    "id": "brief-event-fanout",
+    "name": "Event distribution: pub/sub versus chaining",
+    "objective": "A business-object event must reach several independent consumers",
+    "participants": [
+      {
+        "id": "sender",
+        "role": "System sending data"
+      },
+      {
+        "id": "mediation",
+        "role": "Integration mediation"
+      },
+      {
+        "id": "target",
+        "role": "System of record"
+      }
+    ],
+    "requirements": [
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-distribution",
+        "statement": "Qualify distribution with the responsible domain owner"
+      },
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-ordering",
+        "statement": "Qualify ordering with the responsible domain owner"
+      },
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-visibility",
+        "statement": "Qualify visibility with the responsible domain owner"
+      }
+    ],
+    "schema": "design-brief/0.1",
+    "steps": [
+      {
+        "contract_ids": [
+          "contract"
+        ],
+        "id": "receive",
+        "kind": "receive",
+        "requirement_ids": [
+          "req-distribution",
+          "req-ordering",
+          "req-visibility"
+        ],
+        "source": "sender",
+        "target": "mediation"
+      },
+      {
+        "contract_ids": [
+          "contract"
+        ],
+        "id": "invoke",
+        "kind": "invoke",
+        "requirement_ids": [
+          "req-distribution",
+          "req-ordering",
+          "req-visibility"
+        ],
+        "source": "mediation",
+        "target": "target"
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unknown-1",
+        "owner": "SYNTHETIC-ARCHITECT",
+        "question": "What ordering is guaranteed per Business Object?"
+      },
+      {
+        "id": "unknown-2",
+        "owner": "SYNTHETIC-ARCHITECT",
+        "question": "How is each consumer replayed and monitored?"
+      }
+    ]
+  },
+  "classification": "synthetic",
+  "criterion_links": [
+    {
+      "control_ids": [
+        "distribution"
+      ],
+      "criterion_id": "distribution",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify distribution",
+      "requirement_ids": [
+        "req-distribution"
+      ]
+    },
+    {
+      "control_ids": [
+        "ordering"
+      ],
+      "criterion_id": "ordering",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify ordering",
+      "requirement_ids": [
+        "req-ordering"
+      ]
+    },
+    {
+      "control_ids": [
+        "visibility"
+      ],
+      "criterion_id": "visibility",
+      "importance": "tradeoff",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify visibility",
+      "requirement_ids": [
+        "req-visibility"
+      ]
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "event"
+      ],
+      "criterion_id": "distribution",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [],
+      "criterion_id": "ordering",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "monitor"
+      ],
+      "criterion_id": "visibility",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "event"
+      ],
+      "criterion_id": "distribution",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [],
+      "criterion_id": "ordering",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "monitor"
+      ],
+      "criterion_id": "visibility",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    }
+  ],
+  "id": "decision-event-fanout",
+  "options": {
+    "alternatives": [
+      {
+        "assessments": [
+          {
+            "assessment": "unfavorable",
+            "criterion_id": "distribution",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "uncertain",
+            "criterion_id": "ordering",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "favorable",
+            "criterion_id": "visibility",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          }
+        ],
+        "assumptions": [
+          "No enterprise facts or approvals are asserted"
+        ],
+        "benefits": [
+          "Illustrates one potential design direction"
+        ],
+        "description": "Fictional option proposed for review",
+        "drawbacks": [
+          "Needs engineering qualification"
+        ],
+        "id": "risky",
+        "title": "One recipe calls the three consumers one after another"
+      },
+      {
+        "assessments": [
+          {
+            "assessment": "favorable",
+            "criterion_id": "distribution",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "uncertain",
+            "criterion_id": "ordering",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "favorable",
+            "criterion_id": "visibility",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          }
+        ],
+        "assumptions": [
+          "No enterprise facts or approvals are asserted"
+        ],
+        "benefits": [
+          "Illustrates one potential design direction"
+        ],
+        "description": "Fictional option proposed for review",
+        "drawbacks": [
+          "Needs engineering qualification"
+        ],
+        "id": "guarded",
+        "title": "Event published to a topic; each of the three consumers has its own subscription"
+      }
+    ],
+    "brief_sha256": "6f8d9e82ad7073dc3b41a4cd8e8b9c08b4175e10b389fcdd5cde77134e79f386",
+    "consequences": [
+      "No option is approved, even where documentary checks pass."
+    ],
+    "criteria": [
+      {
+        "description": "Qualify distribution",
+        "id": "distribution"
+      },
+      {
+        "description": "Qualify ordering",
+        "id": "ordering"
+      },
+      {
+        "description": "Qualify visibility",
+        "id": "visibility"
+      }
+    ],
+    "proposed_option": "risky",
+    "question": "What architecture meets these explicitly fictional requirements?",
+    "revisit_when": [
+      "Owner resolves open questions and confirms genuine policy authority."
+    ],
+    "schema": "design-options/0.1"
+  },
+  "schema": "architecture-decision-evaluation/0.1",
+  "title": "Event distribution: pub/sub versus chaining"
+}

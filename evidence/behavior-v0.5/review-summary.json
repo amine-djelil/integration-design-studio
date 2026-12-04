@@ -1,0 +1,21 @@
+{
+  "assurance": "synthetic demonstration only",
+  "checks": {
+    "approval_requires_explicit_human_resolutions": true,
+    "changed_choice_creates_new_review": true,
+    "decision_pins_options_and_mechanisms": true,
+    "design_creates_an_ordinary_review_run": true,
+    "historical_documents_still_replay": true,
+    "incomplete_design_cannot_be_approved": true,
+    "new_design_does_not_inherit_a_decision": true,
+    "no_runtime_or_deployment_claim": true,
+    "previous_decision_is_flagged_for_reconsideration": true,
+    "synthetic_decision_is_marked_demonstration": true,
+    "uncovered_requirement_blocks_design": true,
+    "weak_ordinary_policy_cannot_bypass_design": true
+  },
+  "passed": 12,
+  "platform_execution": "NOT_RUN",
+  "real_human_approvals": 0,
+  "version": "0.5.0"
+}

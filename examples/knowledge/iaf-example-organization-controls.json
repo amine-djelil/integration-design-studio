@@ -1,0 +1,365 @@
+{
+ "schema": "knowledge-source/0.1",
+ "id": "iaf-example-organization-controls",
+ "kind": "organization",
+ "issuer": "Synthetic example shipped with IAF — organization controls without a public reference to established consensus",
+ "title": "Example organization pack: complementary controls",
+ "version": "0.1.0",
+ "checked_on": "2026-11-10",
+ "classification": "synthetic",
+ "reuse_limit": "Demonstration example: controls removed from the embedded base for lack of a direct public reference (D-07). An organization that adopts them becomes their source, sets their priority and cites them as its own rules.",
+ "locator": "checklists",
+ "entries": [
+  {
+   "id": "org-example.checklist.event-fanout",
+   "type": "checklist",
+   "title": "Example organization controls — event broadcast to several consumers",
+   "summary": "Reference controls for a business event consumed by several independent consumers.",
+   "styles": [
+    "event-fanout"
+   ],
+   "facets": [
+    "delivery_pattern",
+    "ordering_contract",
+    "delivery_guarantee"
+   ],
+   "tags": [
+    "checklist",
+    "event",
+    "kafka",
+    "pubsub"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "org.example.event.observability",
+     "title": "Per-consumer observability",
+     "question": "Which metrics (lag, errors, throughput) and alerts exist per consumer?",
+     "priority": "P2",
+     "required_attributes": [
+      {
+       "attribute": "observability"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "Lag without a DLQ or an alert is not observability.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.event.ack",
+     "title": "Producer receipt",
+     "question": "When is the producer acknowledged: after durable persistence or after business processing?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "ack_semantics"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "The consumer offset commit is not a business receipt.",
+     "priority_basis": "organization"
+    }
+   ],
+   "locator": "checklist.event-fanout"
+  },
+  {
+   "id": "org-example.checklist.b2b-file-edi",
+   "type": "checklist",
+   "title": "Example organization controls — B2B exchange by file/EDI then API",
+   "summary": "Reference controls for a partner → MFT/EDI → platform → ERP chain.",
+   "styles": [
+    "b2b-file-edi"
+   ],
+   "facets": [
+    "transport",
+    "partner_ack",
+    "secret_storage"
+   ],
+   "tags": [
+    "checklist",
+    "edi",
+    "b2b",
+    "mft"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "org.example.edi.segments",
+     "title": "Boundaries and responsibilities per segment",
+     "question": "What are the segments (partner, MFT, platform, ERP), their transport and the owner of each?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "transport"
+      },
+      {
+       "attribute": "segment_responsibility"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "A questionnaire answer “MFT: no” and a diagram showing MFT must be reconciled segment by segment.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.edi.volume",
+     "title": "Volumes and peaks",
+     "question": "What average volumes and peaks (month end, campaigns), and what protection for the ERP?",
+     "priority": "P2",
+     "required_attributes": [
+      {
+       "attribute": "volume"
+      },
+      {
+       "attribute": "throughput_limit"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    }
+   ],
+   "locator": "checklist.b2b-file-edi"
+  },
+  {
+   "id": "org-example.checklist.esb-ipaas-migration",
+   "type": "checklist",
+   "title": "Example organization controls — ESB to iPaaS migration",
+   "summary": "Reference controls for moving technical mediation without moving business rules.",
+   "styles": [
+    "esb-ipaas-migration"
+   ],
+   "facets": [
+    "business_validation_owner",
+    "mapping_scope",
+    "regression_contract"
+   ],
+   "tags": [
+    "checklist",
+    "migration",
+    "esb",
+    "ipaas"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "org.example.mig.owner",
+     "title": "Ownership of business rules",
+     "question": "Which validations and business rules live in the ESB, and who owns them after migration?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "business_validation_owner"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "EIP Message Translator: a transformation that applies business rules changes owner.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.mig.scope",
+     "title": "Scope of the migrated mapping",
+     "question": "Is the migrated mapping limited to format transformation, or does it embed logic?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "mapping_scope"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.mig.regression",
+     "title": "Non-regression evidence",
+     "question": "Which test data sets and which differential comparison prove the equivalence of the migrated flows?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "regression_contract"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "EIP Test Message; ISA-M quality checklist.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.mig.inventory",
+     "title": "Inventory and hidden dependencies",
+     "question": "Are all interfaces, code mappings, sequencing and implicit consumers inventoried?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "interface_inventory"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.mig.observability",
+     "title": "Operations after migration",
+     "question": "Are monitoring, recovery and alerting equivalent or better after migration?",
+     "priority": "P2",
+     "required_attributes": [
+      {
+       "attribute": "observability"
+      },
+      {
+       "attribute": "dead_letter_handling"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    }
+   ],
+   "locator": "checklist.esb-ipaas-migration"
+  },
+  {
+   "id": "org-example.checklist.reference-data-transco",
+   "type": "checklist",
+   "title": "Example organization controls — reference data and code mappings",
+   "summary": "Reference controls for a mapping table used by the mappings.",
+   "styles": [
+    "reference-data-transco"
+   ],
+   "facets": [
+    "source_of_truth",
+    "change_approval",
+    "cache_refresh_policy"
+   ],
+   "tags": [
+    "checklist",
+    "transco",
+    "reference-data"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "org.example.rd.cache",
+     "title": "Local copy and convergence",
+     "question": "If a local copy is used at run time, how is it refreshed and what divergence delay is accepted?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "cache_refresh_policy"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "rationale": "EIP Content Enricher: the enrichment source is a dependency.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.rd.type",
+     "title": "Nature of the code mapping",
+     "question": "Technical, functional or routing: who decides the business meaning?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "transco_type"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "rationale": "Technical mediation does not make a business decision.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.rd.latency",
+     "title": "Lookup latency",
+     "question": "What latency is required and how is it guaranteed without sacrificing freshness?",
+     "priority": "P2",
+     "required_attributes": [
+      {
+       "attribute": "lookup_latency"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.rd.usage",
+     "title": "Usage traceability",
+     "question": "Which flows use which version of the table?",
+     "priority": "P2",
+     "required_attributes": [
+      {
+       "attribute": "usage_traceability"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    }
+   ],
+   "locator": "checklist.reference-data-transco"
+  },
+  {
+   "id": "org-example.checklist.agentic-tooling",
+   "type": "checklist",
+   "title": "Example organization controls — tool-using LLM agent on an enterprise system",
+   "summary": "Reference controls for an agent that reads, and could write to, an ERP or a platform.",
+   "styles": [
+    "agentic-tooling"
+   ],
+   "facets": [
+    "write_authorization",
+    "agent_tool_scope",
+    "prompt_injection_defense"
+   ],
+   "tags": [
+    "checklist",
+    "agentic",
+    "llm"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "org.example.agent.audit",
+     "title": "Tool call audit",
+     "question": "Is each call, with its parameters and its result, logged with a defined retention?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "audit_events"
+      }
+     ],
+     "applies_to_styles": [
+      "agentic-tooling"
+     ],
+     "rationale": "EIP Wire Tap.",
+     "priority_basis": "organization"
+    }
+   ],
+   "locator": "checklist.agentic-tooling"
+  }
+ ]
+}

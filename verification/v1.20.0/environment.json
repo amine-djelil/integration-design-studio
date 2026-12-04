@@ -1,0 +1,10 @@
+{
+  "python": "3.13 (CPython, Linux x86_64, single run) and 3.10.12 (CPython, Linux, macOS-hosted VM, three batches test_[a-c]*/test_[d-o]*/test_[p-z]* = 171 + 403 + 171)",
+  "tests_executed": 745,
+  "tests_passed": 745,
+  "ci_steps_replayed_locally": 22,
+  "ci_steps_passed": 22,
+  "source": "IAF Studio 1.20.0 = 1.19.3 (242b616) + D-07 sourced knowledge base",
+  "independent_semantic_validation": "NOT_PERFORMED",
+  "note": "Logs carry no local paths."
+}

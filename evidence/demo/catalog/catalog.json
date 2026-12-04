@@ -1,0 +1,1 @@
+{"owner":"synthetic-example","rulesets":["rules.json"],"schema":"catalog/1.0","sources":[{"classification":"synthetic","id":"example-design","origin":"synthetic://order-delivery/specification","path":"source.txt","version":"2"}]}

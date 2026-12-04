@@ -1,0 +1,20 @@
+{
+  "schema": "integration-behavior/0.1",
+  "brief_sha256": "bec54a175b0f430e2549c182653256ea906f75c6d512b35795d9cf36e9d0295a",
+  "delivery_step": "deliver",
+  "pattern": "durable-async",
+  "end_to_end_deadline_ms": 30000,
+  "declarations": {
+    "timeout_ms": 5000,
+    "max_attempts": 3,
+    "retry_delay_ms": 1000,
+    "correlation_key": "order_id + revision",
+    "correlation_owner": "Synthetic integration owner",
+    "reconciliation_owner": "Synthetic ERP owner",
+    "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+    "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+    "receipt_boundary": "after_durable_persist",
+    "durability_mechanism": "Proposed durable channel; persistence acknowledgement must precede receipt. Not qualified on a platform."
+  },
+  "assurance": "design-declarations-not-runtime-proof"
+}

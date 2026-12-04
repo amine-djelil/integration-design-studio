@@ -1,0 +1,7 @@
+{
+  "classification": "synthetic",
+  "external_call": false,
+  "human_approval": "NOT_RECORDED",
+  "output": "/mnt/data/iaf-v113-work/llm-prompt-smoke",
+  "request_sha256": "23fd6cc8a987541783663eeebeddc99aa4ffbd34d45fdf1e5be754305bc2fdcb"
+}

@@ -1,0 +1,40 @@
+{
+ "home_buttons": [
+  "+ Design",
+  "/review#new"
+ ],
+ "list_after_design": [
+  "Création de commande synthétiqueDesign · v1 · Partial"
+ ],
+ "submit_navigation": "/review#from-project=p-0e8db262b86a4cf9a5632fc0598aab19",
+ "review_banner": "Review prepared from design dossier Création de commande synthétique (revision 1): need and alternatives carried over, pinned to this revision.",
+ "seeded": {
+  "criteria": [
+   "response",
+   "resilience",
+   "capacity"
+  ],
+  "alternatives": [
+   "request-response",
+   "durable-async"
+  ]
+ },
+ "validity_before_repin": "✗ The assessment changed: click “Recompute fingerprints” — DECISION_STALE_SOURCE : Source assessment changed: explicitly",
+ "validity_after_repin": "✓ Valid against the contract. Valid does not mean approved.",
+ "run_notice": "Review saved locally. Status REVISION_REQUIRED; human approval not recorded.",
+ "case_links": "Review derived from design dossier p-0e8db262b86a4cf9a5632fc0598aab19 (revision 1, fingerprint verified). Need: carried over as is ; alternatives : carried over as they are.Back to design",
+ "redesign_href": "/#new-from-review=r-c472d7468e4cdf6f57fce391",
+ "redesign_banner": "Prepared from review r-c472d7468e4cdf6f57fce391. Information missing from the review remains unknown: contract, pattern, retries, idempotency.",
+ "redesign_fields": {
+  "objective": "Créer une commande dans un ERP fictif, avec reprise maîtrisé",
+  "source": "Application de commandes fictive",
+  "target": "ERP fictif"
+ },
+ "redesign_saved_banner": "Dossier derived from review r-c472d7468e4cdf6f57fce391 (alternatives dossier fingerprint verified on creation).",
+ "final_list": [
+  "Création de commande synthétiqueDesign · v1 · Draft · ↳ derived from a review",
+  "Ordres EDI — cas fictif de revueReview · REVISION_REQUIRED · ↳ derived from a design",
+  "Création de commande synthétiqueDesign · v1 · Partial"
+ ],
+ "open_review_navigation": "/review#case=r-c472d7468e4cdf6f57fce391"
+}

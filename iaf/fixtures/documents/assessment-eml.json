@@ -1,0 +1,102 @@
+{
+  "claims": [
+    {
+      "attribute": "transport",
+      "evidence": [
+        {
+          "kind": "text",
+          "part": 2,
+          "quote": "Orders flow from the web shop to the ERP over HTTPS."
+        }
+      ],
+      "id": "eml-present",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "HTTPS"
+    },
+    {
+      "attribute": "fallback",
+      "evidence": [
+        {
+          "kind": "text",
+          "part": 1,
+          "quote": "archive@example.invalid"
+        }
+      ],
+      "id": "eml-not-read",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "FTP"
+    },
+    {
+      "attribute": "retries",
+      "evidence": [
+        {
+          "attachment": 2,
+          "kind": "text",
+          "page": 3,
+          "quote": "retried three times, then parked"
+        }
+      ],
+      "id": "eml-attachment",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "three"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "transport",
+      "owner": "architect",
+      "priority": "P1",
+      "question": "Which transport carries the orders to the ERP?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "checked_on": "2026-11-01",
+          "interpretation": "IAF proposal to require a documented transport; not a mandatory external policy.",
+          "locator": "Message Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Conceptual source only; architecture approval remains open.",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "transport",
+          "scope": {
+            "boundary": "erp-inbound",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Transport of the orders"
+    }
+  ],
+  "id": "synthetic-eml-orders",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "5b3c2820661924cf53f009cc421f868d7866c44a496d1629506e271a4bb9dff5",
+  "title": "Synthetic EML design - fictional review case"
+}

@@ -1,0 +1,40 @@
+{
+ "home_buttons": [
+  "+ Design",
+  "/review#new"
+ ],
+ "list_after_design": [
+  "Synthetic order creationDesign · v1 · Partial"
+ ],
+ "submit_navigation": "/review#from-project=p-eeae7baac8fa453789fc125a60d8fae2",
+ "review_banner": "Review prepared from design dossier Synthetic order creation (revision 1): need and alternatives carried over, pinned to this revision.",
+ "seeded": {
+  "criteria": [
+   "response",
+   "resilience",
+   "capacity"
+  ],
+  "alternatives": [
+   "request-response",
+   "durable-async"
+  ]
+ },
+ "validity_before_repin": "✗ The assessment changed: click “Recompute fingerprints” — DECISION_STALE_SOURCE : Source assessment changed: explicitly",
+ "validity_after_repin": "✓ Valid against the contract. Valid does not mean approved.",
+ "run_notice": "Review saved locally. Status REVISION_REQUIRED; human approval not recorded.",
+ "case_links": "Review derived from design dossier p-eeae7baac8fa453789fc125a60d8fae2 (revision 1, fingerprint verified). Need: carried over as is ; alternatives : carried over as they are.Back to design",
+ "redesign_href": "/#new-from-review=r-e0acaaf556d1d49bcb65cff7",
+ "redesign_banner": "Prepared from review r-e0acaaf556d1d49bcb65cff7. Information missing from the review remains unknown: contract, pattern, retries, idempotency.",
+ "redesign_fields": {
+  "objective": "Create an order in a fictional ERP, with controlled recovery",
+  "source": "Fictional order application",
+  "target": "Fictional ERP"
+ },
+ "redesign_saved_banner": "Dossier derived from review r-e0acaaf556d1d49bcb65cff7 (alternatives dossier fingerprint verified on creation).",
+ "final_list": [
+  "Synthetic order creationDesign · v1 · Draft · ↳ derived from a review",
+  "EDI orders — fictional review caseReview · REVISION_REQUIRED · ↳ derived from a design",
+  "Synthetic order creationDesign · v1 · Partial"
+ ],
+ "open_review_navigation": "/review#case=r-e0acaaf556d1d49bcb65cff7"
+}

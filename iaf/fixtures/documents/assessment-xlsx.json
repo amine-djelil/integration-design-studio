@@ -1,0 +1,84 @@
+{
+  "claims": [
+    {
+      "attribute": "transport",
+      "evidence": [
+        {
+          "cell": "D2",
+          "kind": "text",
+          "quote": "HTTPS",
+          "sheet": 1
+        }
+      ],
+      "id": "xlsx-present",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "HTTPS"
+    },
+    {
+      "attribute": "fallback",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "use FTP",
+          "sheet": 2
+        }
+      ],
+      "id": "xlsx-not-read",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "FTP"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "transport",
+      "owner": "architect",
+      "priority": "P1",
+      "question": "Which transport carries the orders to the ERP?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "checked_on": "2026-11-01",
+          "interpretation": "IAF proposal to require a documented transport; not a mandatory external policy.",
+          "locator": "Message Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Conceptual source only; architecture approval remains open.",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "transport",
+          "scope": {
+            "boundary": "erp-inbound",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Transport of the orders"
+    }
+  ],
+  "id": "synthetic-xlsx-orders",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "acecd1cdd0270bc13f9db3b3e7d43ea72c2e71eb891a84f6b6ca6e87fbb9eeb2",
+  "title": "Synthetic XLSX design - fictional review case"
+}

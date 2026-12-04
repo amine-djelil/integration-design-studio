@@ -1,0 +1,175 @@
+{
+  "claims": [
+    {
+      "attribute": "legacy-transform",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "legacy | legacy-transform | xslt_mapping | boundary=integration-mediator",
+          "slide": 2
+        }
+      ],
+      "id": "legacy",
+      "scope": {
+        "boundary": "integration-mediator",
+        "country": "XX",
+        "flow": "esb-migration",
+        "phase": "TO_BE"
+      },
+      "subject": "esb-migration",
+      "value": "xslt_mapping"
+    },
+    {
+      "attribute": "business-validation-owner",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "owner | business-validation-owner | owning_application | boundary=business-owner",
+          "slide": 2
+        }
+      ],
+      "id": "owner",
+      "scope": {
+        "boundary": "business-owner",
+        "country": "XX",
+        "flow": "esb-migration",
+        "phase": "TO_BE"
+      },
+      "subject": "esb-migration",
+      "value": "owning_application"
+    },
+    {
+      "attribute": "mapping-scope",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "technical | mapping-scope | format_transformation | boundary=integration-mediator",
+          "slide": 2
+        }
+      ],
+      "id": "technical",
+      "scope": {
+        "boundary": "integration-mediator",
+        "country": "XX",
+        "flow": "esb-migration",
+        "phase": "TO_BE"
+      },
+      "subject": "esb-migration",
+      "value": "format_transformation"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "business-owner",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address business-owner?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Content-Based Router",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Content-Based Router - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "business-validation-owner",
+          "scope": {
+            "boundary": "business-owner",
+            "country": "XX",
+            "flow": "esb-migration",
+            "phase": "TO_BE"
+          },
+          "subject": "esb-migration"
+        }
+      ],
+      "title": "Qualify business-owner"
+    },
+    {
+      "id": "mapping",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address mapping?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Message Transformation",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Messaging Patterns Overview - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "mapping-scope",
+          "scope": {
+            "boundary": "integration-mediator",
+            "country": "XX",
+            "flow": "esb-migration",
+            "phase": "TO_BE"
+          },
+          "subject": "esb-migration"
+        }
+      ],
+      "title": "Qualify mapping"
+    },
+    {
+      "id": "regression",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P2",
+      "question": "How does the design address regression?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Message Transformation",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Messaging Patterns Overview - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "regression-contract",
+          "scope": {
+            "boundary": "integration-mediator",
+            "country": "XX",
+            "flow": "esb-migration",
+            "phase": "TO_BE"
+          },
+          "subject": "esb-migration"
+        }
+      ],
+      "title": "Qualify regression"
+    }
+  ],
+  "id": "assess-esb-to-ipaas",
+  "notes": "Scenario deliberately contains omissions or divergent claims.",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "db3dc9d1e25d960b53b7e0e548478d711cf7d3ed198409af3eebb4db9d6d2e74",
+  "title": "ESB to iPaaS migration: rule boundaries"
+}

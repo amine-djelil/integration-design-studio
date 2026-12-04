@@ -1,0 +1,281 @@
+{
+  "classification": "synthetic",
+  "id": "cross-platform-pattern-questions",
+  "owner": "IAF reference example",
+  "rules": [
+    {
+      "applies_when": {
+        "all": [
+          {
+            "facet": "flow_domain",
+            "operator": "eq",
+            "value": "orders"
+          }
+        ],
+        "any": [
+          {
+            "facet": "interaction",
+            "operator": "in",
+            "value": [
+              "sync",
+              "async"
+            ]
+          }
+        ]
+      },
+      "authority": "external_guidance",
+      "criterion_ids": [
+        "acceptance"
+      ],
+      "governance_status": "draft",
+      "id": "ACK-SEMANTICS",
+      "limitation": "Does not prejudge the synchronous/asynchronous choice.",
+      "owner": "architecture-reviewer",
+      "question": "Does the partner expect a receipt confirmation or the ERP business result?",
+      "requested_facets": [
+        "ack_contract"
+      ],
+      "severity": "major",
+      "source_ids": [
+        "AZ-QUEUE"
+      ],
+      "title": "Contract of order acknowledgement",
+      "version": "0.1"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "facet": "delivery_semantics",
+            "operator": "eq",
+            "value": "at_least_once"
+          }
+        ],
+        "any": []
+      },
+      "authority": "external_guidance",
+      "criterion_ids": [
+        "idempotency"
+      ],
+      "governance_status": "draft",
+      "id": "DUPLICATE-DELIVERY",
+      "limitation": "Does not transfer business idempotency to a mediation component without the owner's agreement.",
+      "owner": "architecture-reviewer",
+      "question": "Who defines business uniqueness and reconciles a lost ERP response?",
+      "requested_facets": [
+        "deduplication_key",
+        "reconciliation_owner"
+      ],
+      "severity": "major",
+      "source_ids": [
+        "AZ-IDEMPOTENT"
+      ],
+      "title": "At-least-once business idempotency",
+      "version": "0.1"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "facet": "peak_profile",
+            "operator": "eq",
+            "value": "bursty"
+          },
+          {
+            "facet": "interaction",
+            "operator": "eq",
+            "value": "async"
+          }
+        ],
+        "any": []
+      },
+      "authority": "external_guidance",
+      "criterion_ids": [
+        "service"
+      ],
+      "governance_status": "draft",
+      "id": "PEAK-ISOLATION",
+      "limitation": "A queue is not appropriate if the response must be immediate.",
+      "owner": "architecture-reviewer",
+      "question": "How is the business service protected from peaks without unbounded accumulation?",
+      "requested_facets": [
+        "buffer_retention",
+        "downstream_rate_cap"
+      ],
+      "severity": "major",
+      "source_ids": [
+        "AZ-QUEUE"
+      ],
+      "title": "Burst absorption and downstream protection",
+      "version": "0.1"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "facet": "auth_scheme",
+            "operator": "eq",
+            "value": "oauth2_client_credentials"
+          }
+        ],
+        "any": []
+      },
+      "authority": "external_guidance",
+      "criterion_ids": [
+        "service"
+      ],
+      "governance_status": "draft",
+      "id": "SECRETS-CUSTODY",
+      "limitation": "Storage and responsibility are not automatically inferred from the OAuth2 protocol.",
+      "owner": "architecture-reviewer",
+      "question": "Where are secrets stored, distributed, revoked and renewed?",
+      "requested_facets": [
+        "secret_store",
+        "rotation_owner"
+      ],
+      "severity": "major",
+      "source_ids": [
+        "OWASP-SECRETS"
+      ],
+      "title": "OAuth2 client secret lifecycle",
+      "version": "0.1"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "facet": "integration_pattern",
+            "operator": "eq",
+            "value": "pubsub"
+          }
+        ],
+        "any": []
+      },
+      "authority": "external_guidance",
+      "criterion_ids": [
+        "service"
+      ],
+      "governance_status": "draft",
+      "id": "EVENT-FANOUT",
+      "limitation": "The EIP pattern describes the broadcast but not the infrastructure retention policy.",
+      "owner": "architecture-reviewer",
+      "question": "Do consumers have their own contracts, monitoring and recovery strategy?",
+      "requested_facets": [
+        "consumer_contract",
+        "replay_policy"
+      ],
+      "severity": "advisory",
+      "source_ids": [
+        "EIP-PUBSUB"
+      ],
+      "title": "Subscriber contracts and replay",
+      "version": "0.1"
+    },
+    {
+      "applies_when": {
+        "all": [
+          {
+            "facet": "integration_pattern",
+            "operator": "eq",
+            "value": "agentic"
+          },
+          {
+            "facet": "writes_business_system",
+            "operator": "eq",
+            "value": true
+          }
+        ],
+        "any": []
+      },
+      "authority": "external_guidance",
+      "criterion_ids": [
+        "service"
+      ],
+      "governance_status": "draft",
+      "id": "AGENTIC-SIDE-EFFECTS",
+      "limitation": "NIST AI RMF is voluntary; this control is a review point, not an enterprise rule.",
+      "owner": "architecture-reviewer",
+      "question": "Who arbitrates irreversible actions and the permissions granted to tools?",
+      "requested_facets": [
+        "human_gate_policy",
+        "tool_permission_scope"
+      ],
+      "severity": "major",
+      "source_ids": [
+        "NIST-RMF"
+      ],
+      "title": "Governed agentic side effects",
+      "version": "0.1"
+    }
+  ],
+  "schema": "contextual-rulebook/0.1",
+  "sources": [
+    {
+      "authors": [
+        "Microsoft"
+      ],
+      "checked_on": "2026-11-06",
+      "id": "AZ-QUEUE",
+      "interpretation": "Consider buffering when load varies and delays can be decoupled.",
+      "locator": "When to use / Problems and considerations",
+      "reuse_limit": "Does not prove that every flow needs a queue, nor an application SLA.",
+      "source_version": "Architecture Center 2026",
+      "title": "Queue-Based Load Leveling pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+    },
+    {
+      "authors": [
+        "Microsoft"
+      ],
+      "checked_on": "2026-11-06",
+      "id": "AZ-IDEMPOTENT",
+      "interpretation": "Ask for a stable business key and an owner of duplicate handling under at-least-once delivery.",
+      "locator": "Context / Choose stable deduplication key",
+      "reuse_limit": "Does not mandate a deduplication table in the iPaaS; the responsibility is sometimes a business one.",
+      "source_version": "Architecture Center 2026",
+      "title": "Idempotent Consumer pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer"
+    },
+    {
+      "authors": [
+        "OWASP"
+      ],
+      "checked_on": "2026-11-06",
+      "id": "OWASP-SECRETS",
+      "interpretation": "Qualify secret access, storage and rotation measures.",
+      "locator": "Access Control / Rotation",
+      "reuse_limit": "A public guide is not equivalent to an internal security policy.",
+      "source_version": "Cheat Sheet 2026",
+      "title": "Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet"
+    },
+    {
+      "authors": [
+        "Gregor Hohpe",
+        "Bobby Woolf"
+      ],
+      "checked_on": "2026-11-06",
+      "id": "EIP-PUBSUB",
+      "interpretation": "Verify subscriber responsibilities and consumption.",
+      "locator": "Publish-Subscribe Channel",
+      "reuse_limit": "An EIP pattern specifies neither broker guarantees nor enterprise rules.",
+      "source_version": "EIP online",
+      "title": "Publish-Subscribe Channel",
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html"
+    },
+    {
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "checked_on": "2026-11-06",
+      "id": "NIST-RMF",
+      "interpretation": "Qualify governance and human decisions for agentic actions with business effects.",
+      "locator": "Govern / Manage",
+      "reuse_limit": "Voluntary governance framework, not an integration standard nor an absolute obligation to have a human in every step.",
+      "source_version": "AI 100-1 (2023)",
+      "title": "Artificial Intelligence Risk Management Framework 1.0",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10"
+    }
+  ],
+  "version": "0.1"
+}

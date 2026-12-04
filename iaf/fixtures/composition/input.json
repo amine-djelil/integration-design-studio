@@ -1,0 +1,13 @@
+{
+  "id": "ORDER-1",
+  "items": [
+    {
+      "sku": "A",
+      "region": "EU"
+    },
+    {
+      "sku": "B",
+      "region": "DZ"
+    }
+  ]
+}

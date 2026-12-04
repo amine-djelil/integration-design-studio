@@ -1,0 +1,2 @@
+Ran 1332 tests in 327.128s
+OK (skipped=7)

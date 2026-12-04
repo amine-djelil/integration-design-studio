@@ -1,0 +1,20 @@
+{
+  "schema": "iaf-git-review/0.1",
+  "classification": "synthetic",
+  "reviewer_role": "integration-architect",
+  "id": "agentic-incident",
+  "title": "Diagnostic agentique — aucun pouvoir de remédiation",
+  "description": "Concept documentaire, IA non exécutée, gate humain non implémenté.",
+  "inputs": {
+    "need": "reviews/agentic-incident/need.json",
+    "profile": "reviews/agentic-incident/profile.json"
+  },
+  "patterns": [
+    "ai.orchestrator-workers",
+    "ai.evaluator-optimizer",
+    "ai.prompt-chaining"
+  ],
+  "contracts": {
+    "incident-envelope": "reviews/agentic-incident/contract.json"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "claims": [
+    {
+      "attribute": "agent-tool-scope",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "read | agent-tool-scope | read_status_allowed | boundary=agent-to-erp",
+          "slide": 2
+        }
+      ],
+      "id": "read",
+      "scope": {
+        "boundary": "agent-to-erp",
+        "country": "XX",
+        "flow": "agent",
+        "phase": "TO_BE"
+      },
+      "subject": "agent",
+      "value": "read_status_allowed"
+    },
+    {
+      "attribute": "audit-events",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "audit | audit-events | tool_call_tracing_declared | boundary=agent-to-erp",
+          "slide": 2
+        }
+      ],
+      "id": "audit",
+      "scope": {
+        "boundary": "agent-to-erp",
+        "country": "XX",
+        "flow": "agent",
+        "phase": "TO_BE"
+      },
+      "subject": "agent",
+      "value": "tool_call_tracing_declared"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "permission",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address permission?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "OWASP GenAI Security Project"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Excessive Agency",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "LLM06:2025 Excessive Agency - OWASP",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "write-authorization",
+          "scope": {
+            "boundary": "agent-to-erp",
+            "country": "XX",
+            "flow": "agent",
+            "phase": "TO_BE"
+          },
+          "subject": "agent"
+        }
+      ],
+      "title": "Qualify permission"
+    },
+    {
+      "id": "tools",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address tools?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "OWASP GenAI Security Project"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Excessive Agency",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "LLM06:2025 Excessive Agency - OWASP",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "agent-tool-scope",
+          "scope": {
+            "boundary": "agent-to-erp",
+            "country": "XX",
+            "flow": "agent",
+            "phase": "TO_BE"
+          },
+          "subject": "agent"
+        }
+      ],
+      "title": "Qualify tools"
+    },
+    {
+      "id": "audit",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P2",
+      "question": "How does the design address audit?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "OWASP GenAI Security Project"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Excessive Agency",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "LLM06:2025 Excessive Agency - OWASP",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "audit-events",
+          "scope": {
+            "boundary": "agent-to-erp",
+            "country": "XX",
+            "flow": "agent",
+            "phase": "TO_BE"
+          },
+          "subject": "agent"
+        }
+      ],
+      "title": "Qualify audit"
+    }
+  ],
+  "id": "assess-agentic-erp-write",
+  "notes": "Scenario deliberately contains omissions or divergent claims.",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "25fde52da53a9d34806deb37c18ceaae8b99f8d4fa2159920c713f5b2907f0a7",
+  "title": "AI agent: read tool versus ERP write"
+}

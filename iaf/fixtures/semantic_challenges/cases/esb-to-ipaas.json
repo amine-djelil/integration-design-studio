@@ -1,0 +1,18 @@
+{
+  "schema": "architecture-semantic-bridge/0.1",
+  "id": "bridge-esb-to-ipaas",
+  "classification": "synthetic",
+  "decision_sha256": "1d4835d8aa9dfb23229b9708398b2bdd1b1958887c58edeedbee7f6e9eb54e66",
+  "organization_pack_sha256": "0d94f9db63868a709f312e2540536b7e72b6734b200f1ac6e4e405dca06a5765",
+  "mappings": [
+    {
+      "policy_id": "P-BUSINESS",
+      "criterion_ids": [
+        "business-owner"
+      ],
+      "owner": "Fictional architecture board",
+      "rationale": "Synthetic reviewer mapping: the declared mandatory policy addresses this common criterion."
+    }
+  ],
+  "review_status": "HUMAN_MAPPING_NOT_AUTHENTICATED"
+}

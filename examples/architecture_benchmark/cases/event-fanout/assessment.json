@@ -1,0 +1,175 @@
+{
+  "claims": [
+    {
+      "attribute": "delivery-pattern",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "event | delivery-pattern | publish_subscribe | boundary=broker-consumers",
+          "slide": 2
+        }
+      ],
+      "id": "event",
+      "scope": {
+        "boundary": "broker-consumers",
+        "country": "XX",
+        "flow": "stock-events",
+        "phase": "TO_BE"
+      },
+      "subject": "stock-events",
+      "value": "publish_subscribe"
+    },
+    {
+      "attribute": "consumer-count",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "consumers | consumer-count | three_independent_subscribers | boundary=broker-consumers",
+          "slide": 2
+        }
+      ],
+      "id": "consumers",
+      "scope": {
+        "boundary": "broker-consumers",
+        "country": "XX",
+        "flow": "stock-events",
+        "phase": "TO_BE"
+      },
+      "subject": "stock-events",
+      "value": "three_independent_subscribers"
+    },
+    {
+      "attribute": "observability",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "monitor | observability | consumer_lag_metrics_declared | boundary=broker-consumers",
+          "slide": 2
+        }
+      ],
+      "id": "monitor",
+      "scope": {
+        "boundary": "broker-consumers",
+        "country": "XX",
+        "flow": "stock-events",
+        "phase": "TO_BE"
+      },
+      "subject": "stock-events",
+      "value": "consumer_lag_metrics_declared"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "distribution",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address distribution?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Publish-Subscribe Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Publish-Subscribe Channel - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "delivery-pattern",
+          "scope": {
+            "boundary": "broker-consumers",
+            "country": "XX",
+            "flow": "stock-events",
+            "phase": "TO_BE"
+          },
+          "subject": "stock-events"
+        }
+      ],
+      "title": "Qualify distribution"
+    },
+    {
+      "id": "ordering",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address ordering?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Publish-Subscribe Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Publish-Subscribe Channel - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "ordering-contract",
+          "scope": {
+            "boundary": "broker-consumers",
+            "country": "XX",
+            "flow": "stock-events",
+            "phase": "TO_BE"
+          },
+          "subject": "stock-events"
+        }
+      ],
+      "title": "Qualify ordering"
+    },
+    {
+      "id": "visibility",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P2",
+      "question": "How does the design address visibility?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Microsoft"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "When to use this pattern",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Queue-Based Load Leveling pattern - Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "observability",
+          "scope": {
+            "boundary": "broker-consumers",
+            "country": "XX",
+            "flow": "stock-events",
+            "phase": "TO_BE"
+          },
+          "subject": "stock-events"
+        }
+      ],
+      "title": "Qualify visibility"
+    }
+  ],
+  "id": "assess-event-fanout",
+  "notes": "Scenario deliberately contains omissions or divergent claims.",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "df02121eaafcee701ca4aa8286d04491333cb35e24090adf93963bc0d0f51b48",
+  "title": "Event distribution: pub/sub versus chaining"
+}

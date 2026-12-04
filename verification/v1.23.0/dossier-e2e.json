@@ -1,0 +1,40 @@
+{
+ "home_buttons": [
+  "+ Concevoir",
+  "/review#new"
+ ],
+ "list_after_design": [
+  "Création de commande synthétiqueConception · v1 · Partial"
+ ],
+ "submit_navigation": "/review#from-project=p-c4ed37d79d22493c80583e76c23a80a0",
+ "review_banner": "Revue préparée à partir du dossier de conception Création de commande synthétique (révision 1) : besoin et alternatives repris, épinglés à cette révision.",
+ "seeded": {
+  "criteria": [
+   "response",
+   "resilience",
+   "capacity"
+  ],
+  "alternatives": [
+   "request-response",
+   "durable-async"
+  ]
+ },
+ "validity_before_repin": "✗ La grille a changé : cliquez « Recalculer les empreintes » — DECISION_STALE_SOURCE : Source assessment changed: explic",
+ "validity_after_repin": "✓ Conforme au contrat. Conforme ne veut pas dire approuvé.",
+ "run_notice": "Revue enregistrée localement. Statut REVISION_REQUIRED ; approbation humaine non enregistrée.",
+ "case_links": "Revue issue du dossier de conception p-c4ed37d79d22493c80583e76c23a80a0 (révision 1, empreinte vérifiée). Besoin : repris tel quel ; alternatives : reprises telles quelles.Repartir en conception",
+ "redesign_href": "/#new-from-review=r-a9f924a78bc8c3799cb4e03f",
+ "redesign_banner": "Préparé à partir de la revue r-a9f924a78bc8c3799cb4e03f. Les informations absentes de la revue restent des inconnues : contrat, patron, reprises, idempotence.",
+ "redesign_fields": {
+  "objective": "Créer une commande dans un ERP fictif, avec reprise maîtrisé",
+  "source": "Application de commandes fictive",
+  "target": "ERP fictif"
+ },
+ "redesign_saved_banner": "Dossier issu de la revue r-a9f924a78bc8c3799cb4e03f (empreinte du dossier d’alternatives vérifiée à la création).",
+ "final_list": [
+  "Création de commande synthétiqueConception · v1 · Draft · ↳ issue d’une revue",
+  "Ordres EDI — cas fictif de revueRevue · REVISION_REQUIRED · ↳ issue d’une conception",
+  "Création de commande synthétiqueConception · v1 · Partial"
+ ],
+ "open_review_navigation": "/review#case=r-a9f924a78bc8c3799cb4e03f"
+}

@@ -1,0 +1,193 @@
+{
+ "unsigned": {
+  "chain": "INTACT",
+  "approvals": [
+   "DECLARED_NOT_AUTHENTICATED"
+  ],
+  "approval_text": [
+   "DECLARED_NOT_AUTHENTICATED · declared, not authenticated: IAF authenticates nobody and approves nothing."
+  ],
+  "signatures": [],
+  "signature_status": null,
+  "sign_hint": "To sign this record, run on your computer (the application never handles private keys): iaf decision-sign --root /tmp/iaf-signed-e2e-Ki8RiU --dossier p-51b83f0956e147e797b3fa74d8f905ab --record 1 --key ~/.ssh/id_ed25519 --principal you@example · SHA-256 of the bytes to sign: fdeb56563e4f56ee252e1e97bfeaed5e0c4eefaa7724ae02f6976d69257ce8e5",
+  "heads": [
+   "Decision record #1 · defer · 2026-11-16 08:10:29 · declared by root"
+  ],
+  "alert": null
+ },
+ "cli": {
+  "approval": "SIGNED_UNTRUSTED",
+  "hint": "The signature is valid but this principal and key are not listed in <root>/allowed_signers (or the dossier's): the approval shows SIGNED_UNTRUSTED until the file lists them.",
+  "proves": "Possession of a key listed in an allowed_signers file you manage; not organizational authority.",
+  "record": 2,
+  "schema": "iaf-dossier-signature/0.1",
+  "sha256": "023ca46351c4bcf247c35cafdb6b25a6d9884217d6f6ff7c61c57f417c6d089a",
+  "signature": {
+   "namespace": "iaf-decision",
+   "public_key_fingerprint": "SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY",
+   "scheme": "ssh-sig",
+   "signer_principal": "alice@example"
+  },
+  "signs": 1,
+  "verification": {
+   "fingerprint": "SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY",
+   "key_type": "ssh-ed25519",
+   "principal": "alice@example",
+   "reason": "NO_ALLOWED_SIGNERS_FILE",
+   "status": "UNTRUSTED",
+   "trusted_by": null
+  }
+ },
+ "untrusted": {
+  "chain": "INTACT",
+  "approvals": [
+   "SIGNED_UNTRUSTED"
+  ],
+  "approval_text": [
+   "SIGNED_UNTRUSTED · the signature verifies, but this principal and key are not listed in any allowed_signers file of this root or dossier."
+  ],
+  "signatures": [
+   "SIGNED_UNTRUSTED · signed by alice@example · SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY"
+  ],
+  "signature_status": "SSH signatures (namespace iaf-decision): UNTRUSTED · allowed_signers: none · a valid signature proves possession of a listed key, not organizational authority.",
+  "sign_hint": null,
+  "heads": [
+   "Decision record #1 · defer · 2026-11-16 08:10:29 · declared by root",
+   "Signature record #2 · signs decision record #1 · 2026-11-16 08:10:29"
+  ],
+  "alert": null
+ },
+ "en": {
+  "chain": "INTACT",
+  "approvals": [
+   "SIGNED_VERIFIED"
+  ],
+  "approval_text": [
+   "SIGNED_VERIFIED · the signature verifies and its key is listed for this principal in an allowed_signers file you manage. It proves possession of that key, not organizational authority."
+  ],
+  "signatures": [
+   "SIGNED_VERIFIED · signed by alice@example · SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY · listed in allowed_signers of the project root"
+  ],
+  "signature_status": "SSH signatures (namespace iaf-decision): VERIFIED · allowed_signers: project root 9303b219cfc9… (1) · a valid signature proves possession of a listed key, not organizational authority.",
+  "sign_hint": null,
+  "heads": [
+   "Decision record #1 · defer · 2026-11-16 08:10:29 · declared by root",
+   "Signature record #2 · signs decision record #1 · 2026-11-16 08:10:29"
+  ],
+  "alert": null
+ },
+ "fr": {
+  "chain": "INTACT",
+  "approvals": [
+   "SIGNED_VERIFIED"
+  ],
+  "approval_text": [
+   "SIGNED_VERIFIED · la signature est valide et sa clé est inscrite pour ce principal dans un fichier allowed_signers que vous gérez. Elle prouve la possession de cette clé, pas une autorité dans l’organisation."
+  ],
+  "signatures": [
+   "SIGNED_VERIFIED · signé par alice@example · SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY · inscrit dans allowed_signers de la racine du projet"
+  ],
+  "signature_status": "Signatures SSH (espace de noms iaf-decision) : VERIFIED · allowed_signers : racine du projet 9303b219cfc9… (1) · une signature valide prouve la possession d’une clé inscrite, pas une autorité dans l’organisation.",
+  "sign_hint": null,
+  "heads": [
+   "Enregistrement de décision #1 · defer · 2026-11-16 08:10:29 · déclaré par root",
+   "Enregistrement de signature #2 · signe l’enregistrement de décision n°1 · 2026-11-16 08:10:29"
+  ],
+  "alert": null
+ },
+ "review_cli": {
+  "approval": {
+   "authentication": "SSH_SIGNATURE_KEY_POSSESSION",
+   "declared_approval": true,
+   "latest_outcome": "approve",
+   "latest_record": "dd-f8098140bc2747ed8f8a",
+   "records": 1,
+   "signers": [
+    "alice@example"
+   ],
+   "status": "SIGNED_VERIFIED"
+  },
+  "hint": null,
+  "id": "dd-f8098140bc2747ed8f8a",
+  "outcome": "approve",
+  "proves": "Possession of a key listed in an allowed_signers file you manage; not organizational authority.",
+  "record": 1,
+  "schema": "iaf-dossier-decision/0.1",
+  "sha256": "950bf33d70518be03c69382d74f7b070f750388aefcea349f3b407957f293da0",
+  "signature": {
+   "namespace": "iaf-decision",
+   "public_key_fingerprint": "SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY",
+   "scheme": "ssh-sig",
+   "signer_principal": "alice@example"
+  },
+  "signs": 1,
+  "verification": {
+   "embedded": true,
+   "fingerprint": "SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY",
+   "key_type": "ssh-ed25519",
+   "principal": "alice@example",
+   "reason": null,
+   "seq": 1,
+   "signs": 1,
+   "status": "VERIFIED",
+   "trusted_by": "root"
+  }
+ },
+ "review_en": {
+  "chain": "INTACT",
+  "approvals": [
+   "SIGNED_VERIFIED"
+  ],
+  "approval_text": [
+   "SIGNED_VERIFIED · the signature verifies and its key is listed for this principal in an allowed_signers file you manage. It proves possession of that key, not organizational authority."
+  ],
+  "signatures": [
+   "SIGNED_VERIFIED · signed by alice@example · SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY · listed in allowed_signers of the project root"
+  ],
+  "signature_status": "SSH signatures (namespace iaf-decision): VERIFIED · allowed_signers: project root 9303b219cfc9… (1) · a valid signature proves possession of a listed key, not organizational authority.",
+  "sign_hint": null,
+  "heads": [
+   "Decision record #1 · approve · 2026-11-16 08:10:34 · declared by root"
+  ],
+  "alert": null
+ },
+ "review_fr": {
+  "chain": "INTACT",
+  "approvals": [
+   "SIGNED_VERIFIED"
+  ],
+  "approval_text": [
+   "SIGNED_VERIFIED · la signature est valide et sa clé est inscrite pour ce principal dans un fichier allowed_signers que vous gérez. Elle prouve la possession de cette clé, pas une autorité dans l’organisation."
+  ],
+  "signatures": [
+   "SIGNED_VERIFIED · signé par alice@example · SHA256:rCjPjRdvn3fn9mNA4YPhe0d8KADrdo2ydSWG5wClXfY · inscrit dans allowed_signers de la racine du projet"
+  ],
+  "signature_status": "Signatures SSH (espace de noms iaf-decision) : VERIFIED · allowed_signers : racine du projet 9303b219cfc9… (1) · une signature valide prouve la possession d’une clé inscrite, pas une autorité dans l’organisation.",
+  "sign_hint": null,
+  "heads": [
+   "Enregistrement de décision #1 · approve · 2026-11-16 08:10:34 · déclaré par root"
+  ],
+  "alert": null
+ },
+ "invalid_en": {
+  "chain": "BROKEN",
+  "approvals": [],
+  "approval_text": [],
+  "signatures": [],
+  "signature_status": "SSH signatures (namespace iaf-decision): INVALID · allowed_signers: project root 9303b219cfc9… (1) · a valid signature proves possession of a listed key, not organizational authority.",
+  "sign_hint": null,
+  "heads": [],
+  "alert": "Warning: SIGNATURE_INVALID at record #1. Its SSH signature does not verify against the record: the record or its signature was changed after signing. Only the records before it are shown, and no decision can be recorded until the dossier is restored from a backup."
+ },
+ "invalid_fr": {
+  "chain": "BROKEN",
+  "approvals": [],
+  "approval_text": [],
+  "signatures": [],
+  "signature_status": "Signatures SSH (espace de noms iaf-decision) : INVALID · allowed_signers : racine du projet 9303b219cfc9… (1) · une signature valide prouve la possession d’une clé inscrite, pas une autorité dans l’organisation.",
+  "sign_hint": null,
+  "heads": [],
+  "alert": "Attention : signature invalide (SIGNATURE_INVALID) à l’enregistrement n°1. Sa signature SSH ne correspond pas à l’enregistrement : l’enregistrement ou sa signature a été modifié après la signature. Seuls les enregistrements qui le précèdent sont affichés, et aucune décision ne peut être enregistrée tant que le dossier n’est pas restauré depuis une sauvegarde."
+ }
+}
+OK ui_signed_decision_e2e

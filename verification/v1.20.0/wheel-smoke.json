@@ -1,0 +1,10 @@
+{
+ "version": "1.20.0",
+ "wheel": "integration_architecture_framework-1.20.0-py3-none-any.whl",
+ "files": 210,
+ "packaged_controls": 30,
+ "with_example_packs": 44,
+ "isam_not_packaged_by_default": true,
+ "review-demo_exit": 0,
+ "design-demo_exit": 0
+}

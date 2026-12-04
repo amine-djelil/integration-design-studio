@@ -1,0 +1,43 @@
+{
+ "form_blocks": [
+  "1. Dossier",
+  "2. Besoin",
+  "Exigences (3)",
+  "Participants (3)",
+  "Contrats d’échange (1)",
+  "Étapes (2)",
+  "Inconnues (1)",
+  "3. Critères de comparaison (3)",
+  "4. Alternatives (2)",
+  "5. Liens de preuve",
+  "6. Question et suites"
+ ],
+ "demo_valid": true,
+ "assessment_valid": true,
+ "pack_status": "✓ Conforme au contrat. Conforme ne veut pas dire approuvé.",
+ "json_follows_form": true,
+ "rename_propagates": true,
+ "service_claim_choices": [
+  "api"
+ ],
+ "invalid_after_blank_criterion": true,
+ "invalid_message": "✗ Champ manquant ou mal formé — CONTRACT_INVALID : $.criterion_links[3].requirement_ids: insufficient items",
+ "blank_notice": "Dossier d’alternatives vide créé. Remplissez le besoin, puis les critères, les alternatives et les liens de preuve. Attention : dependencies, design_details, organization_context renvoie(nt) encore aux alternatives précédentes ; voyez leur validation.",
+ "before_repin": true,
+ "repin_notice_warns": true,
+ "after_repin_valid": true,
+ "stale_editors_flagged": [
+  "dependencies: ✗ Les dépendances renvoient à un critère ou une alternative absents du dossier — DEPENDENCIES_REFERENCE : Unknown criterion or self-dependen",
+  "design_details: ✗ Les détails de conception doivent porter sur l’option proposée du dossier — DOSSIER_OPTION : Only the exact proposed (not approved) option",
+  "organization_context: ✗ Le contexte d’organisation doit décrire exactement les alternatives du dossier — ORG_OPTIONS : Every alternative must be evaluated exactly"
+ ],
+ "run_notice": "Revue enregistrée localement. Statut REVISION_REQUIRED ; approbation humaine non enregistrée.",
+ "result_stats": [
+  "StatutREVISION_REQUIRED",
+  "Option examinéeNon définie",
+  "Risques relevés2",
+  "Lacunes HLD / DD—",
+  "EmpreintesRecalculées par le Studio (5)",
+  "Éléments issus du LLM0"
+ ]
+}

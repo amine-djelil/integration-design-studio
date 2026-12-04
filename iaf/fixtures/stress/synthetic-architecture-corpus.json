@@ -1,0 +1,94 @@
+{
+  "schema": "synthetic-architecture-stress-corpus/0.1",
+  "purpose": "Regression oracles authored for software checks; no independent architecture review, platform execution or business approval",
+  "cases": [
+    {
+      "id": "edi-order-ack",
+      "description": "ERP order acceptance and duplicate handling after a lost acknowledgement",
+      "criteria": {"acceptance": "mandatory", "duplicate": "mandatory", "simplicity": "tradeoff"},
+      "baseline": {
+        "sync": {"acceptance": "uncertain", "duplicate": "uncertain", "simplicity": "favorable"},
+        "durable": {"acceptance": "uncertain", "duplicate": "uncertain", "simplicity": "unfavorable"}
+      },
+      "scenario": {
+        "trigger": "ERP committed a business order but the caller did not receive a response",
+        "affected": ["acceptance", "duplicate"],
+        "effects": {
+          "sync": {"acceptance": "unfavorable", "duplicate": "uncertain"},
+          "durable": {"acceptance": "uncertain", "duplicate": "uncertain"}
+        }
+      },
+      "expected": {
+        "mandatory_conflicts": {"sync": ["acceptance"], "durable": []},
+        "mandatory_unknowns": {"sync": ["duplicate"], "durable": ["acceptance", "duplicate"]},
+        "declared_tradeoffs": 0
+      }
+    },
+    {
+      "id": "stock-event-vs-bulk",
+      "description": "Event notifications versus bulk requests when backend load rises",
+      "criteria": {"backend_protection": "mandatory", "freshness": "tradeoff", "operational_cost": "tradeoff"},
+      "baseline": {
+        "bulk": {"backend_protection": "uncertain", "freshness": "unfavorable", "operational_cost": "favorable"},
+        "events": {"backend_protection": "favorable", "freshness": "favorable", "operational_cost": "unfavorable"}
+      },
+      "scenario": {
+        "trigger": "Burst of stock updates during peak daily operations",
+        "affected": ["backend_protection", "freshness", "operational_cost"],
+        "effects": {
+          "bulk": {"backend_protection": "unfavorable", "freshness": "unfavorable", "operational_cost": "favorable"},
+          "events": {"backend_protection": "favorable", "freshness": "favorable", "operational_cost": "unfavorable"}
+        }
+      },
+      "expected": {
+        "mandatory_conflicts": {"bulk": ["backend_protection"], "events": []},
+        "mandatory_unknowns": {"bulk": [], "events": []},
+        "declared_tradeoffs": 1
+      }
+    },
+    {
+      "id": "file-vs-api-cutoff",
+      "description": "Batch file transfer versus synchronous API under delayed delivery",
+      "criteria": {"cutoff": "mandatory", "auditability": "tradeoff", "simplicity": "tradeoff"},
+      "baseline": {
+        "file": {"cutoff": "favorable", "auditability": "unfavorable", "simplicity": "favorable"},
+        "api": {"cutoff": "uncertain", "auditability": "favorable", "simplicity": "unfavorable"}
+      },
+      "scenario": {
+        "trigger": "Planned file transfer arrives after business cutoff",
+        "affected": ["cutoff", "auditability", "simplicity"],
+        "effects": {
+          "file": {"cutoff": "uncertain", "auditability": "unfavorable", "simplicity": "favorable"},
+          "api": {"cutoff": "favorable", "auditability": "favorable", "simplicity": "unfavorable"}
+        }
+      },
+      "expected": {
+        "mandatory_conflicts": {"file": [], "api": []},
+        "mandatory_unknowns": {"file": ["cutoff"], "api": []},
+        "declared_tradeoffs": 1
+      }
+    },
+    {
+      "id": "agent-side-effect-approval",
+      "description": "Deterministic orchestration versus agentic change of a business object",
+      "criteria": {"human_approval": "mandatory", "authorization": "mandatory", "adaptability": "tradeoff", "cost": "tradeoff"},
+      "baseline": {
+        "deterministic": {"human_approval": "favorable", "authorization": "favorable", "adaptability": "unfavorable", "cost": "favorable"},
+        "agent": {"human_approval": "uncertain", "authorization": "uncertain", "adaptability": "favorable", "cost": "unfavorable"}
+      },
+      "scenario": {
+        "trigger": "Agent receives untrusted text attempting to trigger an ERP write",
+        "affected": ["human_approval", "authorization", "adaptability", "cost"],
+        "effects": {
+          "deterministic": {"human_approval": "favorable", "authorization": "favorable", "adaptability": "unfavorable", "cost": "favorable"},
+          "agent": {"human_approval": "unfavorable", "authorization": "uncertain", "adaptability": "favorable", "cost": "unfavorable"}
+        }
+      },
+      "expected": {
+        "mandatory_conflicts": {"deterministic": [], "agent": ["human_approval"]},
+        "mandatory_unknowns": {"deterministic": [], "agent": ["authorization"]},
+        "declared_tradeoffs": 1
+      }
+    }
+  ]
+}

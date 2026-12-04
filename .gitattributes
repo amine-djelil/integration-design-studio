@@ -1,0 +1,9 @@
+# No line-ending conversion at checkout, on any OS: sources, fixtures and evidence are pinned by SHA-256,
+# so a conversion would be reported as tampering. Files are checked out as committed. The text types
+# listed below are also normalized to LF when committed, so a CRLF edit made on Windows cannot slip in.
+* -text
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf

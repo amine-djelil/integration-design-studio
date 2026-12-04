@@ -1,0 +1,617 @@
+{
+ "schema": "facet-dictionary/0.1",
+ "id": "iaf-facets",
+ "version": "0.1.0",
+ "owner": "iaf-maintainers",
+ "facets": [
+  {
+   "id": "ack_semantics",
+   "family": "interaction",
+   "type": "label",
+   "description": "What the technical response means for the business: received, persisted, validated, created in the target system.",
+   "aliases": [
+    "response-semantics",
+    "acknowledgement",
+    "ack",
+    "acceptance",
+    "receipt_boundary",
+    "response_semantics"
+   ],
+   "values": [
+    "received_not_committed",
+    "received_persisted",
+    "business_committed",
+    "unknown"
+   ]
+  },
+  {
+   "id": "interaction_mode",
+   "family": "interaction",
+   "type": "label",
+   "description": "Interaction mode of the segment: synchronous, asynchronous, event, file.",
+   "aliases": [
+    "interaction",
+    "mode",
+    "pattern",
+    "sync-pattern",
+    "interaction-mode"
+   ],
+   "values": [
+    "synchronous",
+    "asynchronous",
+    "event",
+    "file",
+    "unknown"
+   ]
+  },
+  {
+   "id": "timeout_policy",
+   "family": "resilience",
+   "type": "ms",
+   "description": "Maximum time to wait for a response and behaviour on expiry (a timeout is not a confirmed failure).",
+   "aliases": [
+    "timeout",
+    "timeout_ms",
+    "timeout-policy",
+    "deadline_ms"
+   ]
+  },
+  {
+   "id": "retry_policy",
+   "family": "resilience",
+   "type": "label",
+   "description": "Number of attempts, delay, back-off and stop conditions for retries.",
+   "aliases": [
+    "retry",
+    "retries",
+    "max_attempts",
+    "retry_delay_ms",
+    "retry-policy",
+    "reprise"
+   ]
+  },
+  {
+   "id": "idempotency_key",
+   "family": "data_integrity",
+   "type": "label",
+   "description": "Identity used to recognize a request that has already been processed.",
+   "aliases": [
+    "idempotency-key",
+    "idempotency-strategy",
+    "idempotency_strategy",
+    "correlation_key",
+    "business_key",
+    "dedup_key"
+   ]
+  },
+  {
+   "id": "idempotency_owner",
+   "family": "data_integrity",
+   "type": "label",
+   "description": "Component responsible for protection against business duplicates.",
+   "aliases": [
+    "idempotency-owner",
+    "duplicate_owner"
+   ]
+  },
+  {
+   "id": "duplicate_handling",
+   "family": "data_integrity",
+   "type": "label",
+   "description": "Behaviour on a duplicate: rejection, merge, update, content conflict.",
+   "aliases": [
+    "duplicate-handling",
+    "duplicates",
+    "upsert_policy",
+    "file_dedup"
+   ]
+  },
+  {
+   "id": "reconciliation",
+   "family": "resilience",
+   "type": "label",
+   "description": "Strategy to distinguish success, no effect, conflict and unknown outcome after a lost response.",
+   "aliases": [
+    "reconciliation_strategy",
+    "reconciliation-strategy",
+    "reconciliation_owner",
+    "hold_strategy"
+   ]
+  },
+  {
+   "id": "correlation_id",
+   "family": "observability",
+   "type": "label",
+   "description": "Propagated identifier linking request, processing and outcome.",
+   "aliases": [
+    "correlation-id",
+    "correlation",
+    "trace_id"
+   ]
+  },
+  {
+   "id": "error_contract",
+   "family": "contract",
+   "type": "label",
+   "description": "Taxonomy of the exposed errors (4xx/5xx, business codes) and their schema.",
+   "aliases": [
+    "error-contract",
+    "error_schema",
+    "error-schema",
+    "error_handling",
+    "error-handling",
+    "erreurs"
+   ]
+  },
+  {
+   "id": "api_contract",
+   "family": "contract",
+   "type": "label",
+   "description": "Named and versioned API contract (OpenAPI/OData/AsyncAPI) with an owner.",
+   "aliases": [
+    "api-contract",
+    "api-service",
+    "api_service",
+    "service",
+    "contract",
+    "endpoint"
+   ]
+  },
+  {
+   "id": "schema_versioning",
+   "family": "contract",
+   "type": "label",
+   "description": "Versioning and compatibility policy for message or API schemas.",
+   "aliases": [
+    "schema-versioning",
+    "contract_version",
+    "schema_version",
+    "compatibility",
+    "versioning"
+   ]
+  },
+  {
+   "id": "throughput_limit",
+   "family": "capacity",
+   "type": "messages_per_second",
+   "description": "Maximum throughput accepted by the target and protection mechanism (rate limit, back-pressure).",
+   "aliases": [
+    "rate_limit",
+    "rate-limit",
+    "peak_per_minute",
+    "peak",
+    "throttling",
+    "back_pressure",
+    "throughput"
+   ]
+  },
+  {
+   "id": "volume",
+   "family": "capacity",
+   "type": "count",
+   "description": "Average and peak volume expected over the reference period.",
+   "aliases": [
+    "average-volume",
+    "average_volume",
+    "volumetry",
+    "volumétrie",
+    "volume_per_day"
+   ]
+  },
+  {
+   "id": "latency_budget",
+   "family": "capacity",
+   "type": "ms",
+   "description": "End-to-end latency required by the business.",
+   "aliases": [
+    "latency",
+    "latency-budget",
+    "sla_latency",
+    "end_to_end_latency"
+   ]
+  },
+  {
+   "id": "availability_target",
+   "family": "capacity",
+   "type": "label",
+   "description": "Required availability level and consequences of the target being unavailable.",
+   "aliases": [
+    "availability",
+    "availability-target",
+    "sla_availability"
+   ]
+  },
+  {
+   "id": "delivery_pattern",
+   "family": "event",
+   "type": "label",
+   "description": "Delivery mode: publish/subscribe, point-to-point, sequential chaining.",
+   "aliases": [
+    "delivery-pattern",
+    "distribution",
+    "broadcast_pattern"
+   ]
+  },
+  {
+   "id": "consumer_topology",
+   "family": "event",
+   "type": "label",
+   "description": "Consumer organization: independent subscriptions, sequential chain, single consumer.",
+   "aliases": [
+    "consumer-topology",
+    "consumer-count",
+    "consumer_count",
+    "consumers"
+   ]
+  },
+  {
+   "id": "ordering_contract",
+   "family": "event",
+   "type": "label",
+   "description": "Promised ordering guarantee and the partition key that carries it.",
+   "aliases": [
+    "ordering-contract",
+    "ordering",
+    "partition_key",
+    "event_order"
+   ]
+  },
+  {
+   "id": "delivery_guarantee",
+   "family": "event",
+   "type": "label",
+   "description": "Delivery guarantee: at-most-once, at-least-once, exactly-once.",
+   "aliases": [
+    "delivery-guarantee",
+    "qos",
+    "guarantee",
+    "at_least_once"
+   ]
+  },
+  {
+   "id": "replay_capability",
+   "family": "event",
+   "type": "label",
+   "description": "Replay or re-consumption capability per consumer and its retention.",
+   "aliases": [
+    "replay",
+    "replay-capability",
+    "retention",
+    "reconsumption"
+   ]
+  },
+  {
+   "id": "consumer_idempotency",
+   "family": "event",
+   "type": "label",
+   "description": "Protection of each consumer against repeated deliveries.",
+   "aliases": [
+    "consumer-idempotency",
+    "idempotent_consumer"
+   ]
+  },
+  {
+   "id": "dead_letter_handling",
+   "family": "event",
+   "type": "label",
+   "description": "Handling of failed messages: DLQ, alert, replay, owner.",
+   "aliases": [
+    "dlq",
+    "dead-letter",
+    "dead_letter",
+    "poison_message"
+   ]
+  },
+  {
+   "id": "observability",
+   "family": "observability",
+   "type": "label",
+   "description": "Metrics, logs, traces and alerts declared per segment and per consumer.",
+   "aliases": [
+    "monitoring",
+    "monitor",
+    "visibility",
+    "observability_plan",
+    "lag_metrics"
+   ]
+  },
+  {
+   "id": "secret_storage",
+   "family": "security",
+   "type": "label",
+   "description": "Location and mechanism for storing secrets (vault, file, shared document).",
+   "aliases": [
+    "secret-storage",
+    "secret_store",
+    "secrets",
+    "credential_storage",
+    "vault"
+   ]
+  },
+  {
+   "id": "authentication",
+   "family": "security",
+   "type": "label",
+   "description": "Authentication mechanism between segments (OAuth2, mTLS, keys).",
+   "aliases": [
+    "auth",
+    "authn",
+    "authentication_mechanism"
+   ]
+  },
+  {
+   "id": "authorization_scope",
+   "family": "security",
+   "type": "label",
+   "description": "Scope of the rights granted to the calling component.",
+   "aliases": [
+    "authz",
+    "scopes",
+    "permissions"
+   ]
+  },
+  {
+   "id": "data_classification",
+   "family": "security",
+   "type": "label",
+   "description": "Classification of the transported data and the associated constraints.",
+   "aliases": [
+    "classification",
+    "data-classification",
+    "pii"
+   ]
+  },
+  {
+   "id": "transport",
+   "family": "transport",
+   "type": "label",
+   "description": "Transport protocol or channel of a segment (MFT/SFTP, REST, messaging, file).",
+   "aliases": [
+    "transport-mft",
+    "transport_mft",
+    "protocol",
+    "channel",
+    "mft"
+   ]
+  },
+  {
+   "id": "business_validation_owner",
+   "family": "ownership",
+   "type": "label",
+   "description": "Component that carries the business validation rules.",
+   "aliases": [
+    "business-validation-owner",
+    "validation_owner",
+    "business_rules_owner",
+    "owner"
+   ]
+  },
+  {
+   "id": "mapping_scope",
+   "family": "mapping",
+   "type": "label",
+   "description": "Scope of the mapping: format transformation only, or business logic.",
+   "aliases": [
+    "mapping-scope",
+    "legacy-transform",
+    "legacy_transform",
+    "transformation_scope",
+    "technical"
+   ]
+  },
+  {
+   "id": "regression_contract",
+   "family": "quality",
+   "type": "label",
+   "description": "Non-regression evidence for migrated mappings and flows (test data sets, differential comparison).",
+   "aliases": [
+    "regression-contract",
+    "regression",
+    "test_evidence",
+    "non_regression"
+   ]
+  },
+  {
+   "id": "cutover_strategy",
+   "family": "migration",
+   "type": "label",
+   "description": "Cutover strategy: waves, coexistence, versioning, rollback.",
+   "aliases": [
+    "cutover",
+    "cutover-strategy",
+    "coexistence",
+    "rollback"
+   ]
+  },
+  {
+   "id": "interface_inventory",
+   "family": "migration",
+   "type": "label",
+   "description": "Inventory of migrated interfaces and their hidden dependencies.",
+   "aliases": [
+    "inventory",
+    "interface-inventory",
+    "dependencies"
+   ]
+  },
+  {
+   "id": "source_of_truth",
+   "family": "reference_data",
+   "type": "label",
+   "description": "Master system of a reference data item or a code mapping.",
+   "aliases": [
+    "source-of-truth",
+    "master",
+    "transco_master",
+    "transco-master",
+    "sot"
+   ]
+  },
+  {
+   "id": "change_approval",
+   "family": "reference_data",
+   "type": "label",
+   "description": "Approval process for reference data changes and functional owner.",
+   "aliases": [
+    "change-approval",
+    "approval",
+    "functional_owner"
+   ]
+  },
+  {
+   "id": "cache_refresh_policy",
+   "family": "reference_data",
+   "type": "label",
+   "description": "Refresh policy of a local copy and accepted convergence delay.",
+   "aliases": [
+    "cache_refresh",
+    "convergence",
+    "refresh_policy",
+    "local_copy_policy"
+   ]
+  },
+  {
+   "id": "lookup_latency",
+   "family": "reference_data",
+   "type": "ms",
+   "description": "Lookup latency required for a mapping table.",
+   "aliases": [
+    "lookup-requirement",
+    "lookup_requirement",
+    "lookup-latency",
+    "latency_lookup"
+   ]
+  },
+  {
+   "id": "transco_type",
+   "family": "reference_data",
+   "type": "label",
+   "description": "Nature of the code mapping: technical, functional, routing.",
+   "aliases": [
+    "transco-type",
+    "mapping_type"
+   ]
+  },
+  {
+   "id": "usage_traceability",
+   "family": "reference_data",
+   "type": "label",
+   "description": "Usage traceability: which flow uses which version of the reference data.",
+   "aliases": [
+    "usage-traceability",
+    "lineage"
+   ]
+  },
+  {
+   "id": "agent_tool_scope",
+   "family": "agentic",
+   "type": "label",
+   "description": "Tools exposed to the agent and their nature (read, write, irreversible effects).",
+   "aliases": [
+    "agent-tool-scope",
+    "tool_scope",
+    "tools"
+   ]
+  },
+  {
+   "id": "write_authorization",
+   "family": "agentic",
+   "type": "label",
+   "description": "Authorization required before any write triggered by an agent (human gate, policy).",
+   "aliases": [
+    "write-authorization",
+    "agent_write_approval",
+    "human_gate",
+    "permission"
+   ]
+  },
+  {
+   "id": "audit_events",
+   "family": "agentic",
+   "type": "label",
+   "description": "Logging of tool calls, their parameters and their results.",
+   "aliases": [
+    "audit-events",
+    "audit",
+    "tool_call_tracing"
+   ]
+  },
+  {
+   "id": "prompt_injection_defense",
+   "family": "agentic",
+   "type": "label",
+   "description": "Protection against instructions injected through the data read by the agent.",
+   "aliases": [
+    "prompt-injection",
+    "injection_defense",
+    "untrusted_content"
+   ]
+  },
+  {
+   "id": "agent_identity",
+   "family": "agentic",
+   "type": "label",
+   "description": "Technical identity of the agent, distinct from the user, and its permissions.",
+   "aliases": [
+    "agent-identity",
+    "service_identity",
+    "agent_credentials"
+   ]
+  },
+  {
+   "id": "effect_reversibility",
+   "family": "agentic",
+   "type": "label",
+   "description": "Reversibility of the effects of the agent's actions (staging, compensation, sandbox).",
+   "aliases": [
+    "reversibility",
+    "compensation",
+    "sandbox"
+   ]
+  },
+  {
+   "id": "edi_format",
+   "family": "b2b",
+   "type": "label",
+   "description": "Standard and version of the EDI message (X12 850, EDIFACT ORDERS…).",
+   "aliases": [
+    "edi-format",
+    "format",
+    "message_standard"
+   ]
+  },
+  {
+   "id": "partner_ack",
+   "family": "b2b",
+   "type": "label",
+   "description": "Functional or technical acknowledgement returned to the partner (997/CONTRL, application-level).",
+   "aliases": [
+    "partner-ack",
+    "functional_ack",
+    "997",
+    "contrl"
+   ]
+  },
+  {
+   "id": "segment_responsibility",
+   "family": "b2b",
+   "type": "label",
+   "description": "Owner of each segment (partner, MFT, platform, ERP) and recovery boundaries.",
+   "aliases": [
+    "segment-responsibility",
+    "boundary_owner",
+    "responsibility"
+   ]
+  },
+  {
+   "id": "partner_onboarding",
+   "family": "b2b",
+   "type": "label",
+   "description": "Onboarding process for a new partner and management of its variants.",
+   "aliases": [
+    "partner-onboarding",
+    "onboarding"
+   ]
+  }
+ ]
+}

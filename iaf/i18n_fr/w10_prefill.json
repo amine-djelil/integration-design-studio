@@ -1,0 +1,9 @@
+{
+ "Proposed answers: {proposed}; verified quotation: **{verified}**; quotation not found: {missing} (acceptable only with a recorded override); transcriptions to confirm: {visual}; refused: {refused}; questions left unknown: {unknown}.": "Réponses proposées : {proposed} ; citation vérifiée : **{verified}** ; citation non trouvée : {missing} (acceptable uniquement avec un passage outre enregistré) ; transcriptions à confirmer : {visual} ; refusées : {refused} ; questions laissées inconnues : {unknown}.",
+ "Nothing is applied: each answer enters the need only when the architect accepts it in the Studio; an unanswered question stays unknown.": "Rien n'est appliqué : chaque réponse n'entre dans le besoin que lorsque l'architecte l'accepte dans le Studio ; une question sans réponse reste inconnue.",
+ "| Question | Proposed value | Location | Quotation | State | Confidence |": "| Question | Valeur proposée | Emplacement | Citation | État | Confiance |",
+ "Refused proposals": "Propositions refusées",
+ "## Answers accepted from document proposals": "## Réponses acceptées depuis des propositions du document",
+ "| Question | Value | Decision | Quotation | Location | Quotation state | Override |": "| Question | Valeur | Décision | Citation | Emplacement | État de la citation | Passage outre |",
+ "Document {name} (SHA-256 `{document}…`), request `{request}…`, response `{response}…`; model call: {call}; rejected proposals: {rejected}.": "Document {name} (SHA-256 `{document}…`), requête `{request}…`, réponse `{response}…` ; appel de modèle : {call} ; propositions rejetées : {rejected}."
+}

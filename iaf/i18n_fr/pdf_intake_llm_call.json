@@ -1,0 +1,11 @@
+{
+  "The PDF intake reads the text that the pages carry (text operators decoded through the fonts). The content counted below was **not extracted**: no quotation can be verified in it and IAF did not interpret it. A page without text is most often a scanned page (no OCR is performed). Check it on the page itself.": "L'ingestion PDF lit le texte que portent les pages (opérateurs de texte décodés par les polices). Le contenu compté ci-dessous **n'a pas été extrait** : aucune citation ne peut y être vérifiée et IAF ne l'a pas interprété. Une page sans texte est le plus souvent une page numérisée (aucune OCR n'est effectuée). Vérifiez-le sur la page elle-même.",
+  "| Page | Text extracted | Likely scanned | Not extracted |": "| Page | Texte extrait | Probablement numérisée | Non extrait |",
+  "| Claim | Claimed fact | Page | Quotation | Verification | Value in the quotation |": "| Affirmation | Fait revendiqué | Page | Citation | Vérification | Valeur dans la citation |",
+  "Claims citing a page without extractable text: {ids}.": "Affirmations citant une page sans texte extractible : {ids}.",
+  "Active content present in the PDF and never processed (not executed, not read): {kinds}.": "Contenu actif présent dans le PDF et jamais traité (ni exécuté, ni lu) : {kinds}.",
+  "Source PDF SHA-256: `{sha256}`": "Source PDF SHA-256 : `{sha256}`",
+  "PDF pages: {count}; pages with extractable text: {text}": "Pages du PDF : {count} ; pages avec texte extractible : {text}",
+  "**Model calls made by the local Studio server: {count}** (recorded in `inputs/llm-call-provenance.json`; credentials from the server environment, consent given per call).": "**Appels de modèle faits par le serveur local du Studio : {count}** (consignés dans `inputs/llm-call-provenance.json` ; identifiants issus de l'environnement du serveur, consentement donné à chaque appel).",
+  "request `{sha}`": "requête `{sha}`"
+}

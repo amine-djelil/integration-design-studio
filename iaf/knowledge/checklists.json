@@ -1,0 +1,1173 @@
+{
+ "schema": "knowledge-source/0.1",
+ "id": "iaf-reference-checklists",
+ "kind": "market_reference",
+ "issuer": "IAF maintainers — controls linked to neutral references (IETF, W3C, OWASP, CNCF, OpenAPI Initiative, ASC X12, UN/CEFACT, reference books and articles)",
+ "title": "Reference control checklists by integration style",
+ "version": "0.2.0",
+ "checked_on": "2026-11-10",
+ "classification": "public",
+ "reuse_limit": "Questions and titles written by IAF; each control cites its references, checked online on 2026-11-10. Priorities are proposed by IAF (no source sets them): an organization adopts or overrides them in its own pack.",
+ "locator": "checklists",
+ "entries": [
+  {
+   "id": "checklist.erp-sync-api",
+   "type": "checklist",
+   "title": "Checklist — synchronous API to an ERP (write)",
+   "summary": "Reference controls for a synchronous call that creates or modifies a business object in an ERP.",
+   "styles": [
+    "erp-sync-api"
+   ],
+   "facets": [
+    "ack_semantics",
+    "timeout_policy",
+    "idempotency_key",
+    "error_contract"
+   ],
+   "tags": [
+    "checklist",
+    "erp",
+    "sap",
+    "synchronous"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "ref.erp.ack",
+     "title": "Response semantics",
+     "question": "What exactly does a 2xx response mean: received, persisted, business-validated, created? What status can the requester infer from it?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "ack_semantics"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "EIP Request-Reply: the technical response is not the business outcome.",
+     "references": [
+      {
+       "title": "RFC 9110 HTTP Semantics",
+       "issuer": "IETF",
+       "nature": "standard",
+       "status": "Internet Standard (STD 97), juin 2022",
+       "locator": "§15.3.2 201 Created, §15.3.3 202 Accepted",
+       "url": "https://www.rfc-editor.org/rfc/rfc9110",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Request-Reply",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Request-Reply »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.timeout",
+     "title": "Timeout and unknown outcome",
+     "question": "What timeout bounds the wait, and what does the requester do when it expires, given that the write may have succeeded?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "timeout_policy"
+      },
+      {
+       "attribute": "reconciliation"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "A timeout is not a confirmed failure: plan for HOLD, a read-back by external key, or reconciliation.",
+     "references": [
+      {
+       "title": "Release It! (2e éd., 2018)",
+       "issuer": "Michael T. Nygard, Pragmatic Bookshelf",
+       "nature": "reference_book",
+       "locator": "ch. 5 Stability Patterns — Timeouts",
+       "url": "https://pragprog.com/titles/mnee2/release-it-second-edition/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Request-Reply",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Request-Reply »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.idempotency",
+     "title": "Identity and idempotency",
+     "question": "Which stable business key identifies the request; who owns deduplication; what happens to a duplicate with different content?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "idempotency_key"
+      },
+      {
+       "attribute": "idempotency_owner"
+      },
+      {
+       "attribute": "duplicate_handling"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "EIP Idempotent Receiver: a transmission key is not a business identity.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Idempotent Receiver",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Idempotent Receiver »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "RFC 9110 HTTP Semantics",
+       "issuer": "IETF",
+       "nature": "standard",
+       "status": "Internet Standard (STD 97), juin 2022",
+       "locator": "§9.2.2 Idempotent Methods",
+       "url": "https://www.rfc-editor.org/rfc/rfc9110",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "The Idempotency-Key HTTP Header Field",
+       "issuer": "IETF httpapi WG",
+       "nature": "draft_standard",
+       "status": "Internet-Draft draft-ietf-httpapi-idempotency-key-header-07 (octobre 2025), pas une RFC",
+       "locator": "Document entier",
+       "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+       "checked_on": "2026-11-10",
+       "informative": true
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.errors",
+     "title": "Error contract",
+     "question": "Which codes and which schema distinguish business rejection, data error and technical incident; which ones are replayable?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "error_contract"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "Without an error taxonomy, automatic retry cannot be designed.",
+     "references": [
+      {
+       "title": "RFC 9457 Problem Details for HTTP APIs",
+       "issuer": "IETF",
+       "nature": "standard",
+       "status": "Proposed Standard, juillet 2023 (remplace RFC 7807)",
+       "locator": "Document entier",
+       "url": "https://www.rfc-editor.org/rfc/rfc9457",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.contract",
+     "title": "Named and versioned API contract",
+     "question": "Which contract (OData/REST/BAPI) is called, in which version, with which owner and which compatibility policy?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "api_contract"
+      },
+      {
+       "attribute": "schema_versioning"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "ISA-M API-managed: the contract is the unit of governance.",
+     "references": [
+      {
+       "title": "OpenAPI Specification 3.2.0",
+       "issuer": "OpenAPI Initiative (Linux Foundation)",
+       "nature": "standard",
+       "status": "Publiée le 2025-09-19",
+       "locator": "Spécification",
+       "url": "https://spec.openapis.org/oas/v3.2.0.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.throughput",
+     "title": "Target protection",
+     "question": "What throughput does the target accept; which mechanism (throttling, back-pressure, queue) protects the ERP from peaks?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "throughput_limit"
+      },
+      {
+       "attribute": "volume"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "An unregulated peak on a synchronous ERP degrades every caller.",
+     "references": [
+      {
+       "title": "Release It! (2e éd., 2018)",
+       "issuer": "Michael T. Nygard, Pragmatic Bookshelf",
+       "nature": "reference_book",
+       "locator": "ch. 5 Stability Patterns — Shed Load, Create Back Pressure",
+       "url": "https://pragprog.com/titles/mnee2/release-it-second-edition/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "OWASP API Security Top 10 – 2023",
+       "issuer": "OWASP",
+       "nature": "community_guidance",
+       "locator": "API4:2023 Unrestricted Resource Consumption",
+       "url": "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.retry",
+     "title": "Retry policy",
+     "question": "How many attempts, what delay, which errors are replayable, and how is a double effect avoided?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "retry_policy"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "Retrying without idempotency creates duplicates.",
+     "references": [
+      {
+       "title": "Release It! (2e éd., 2018)",
+       "issuer": "Michael T. Nygard, Pragmatic Bookshelf",
+       "nature": "reference_book",
+       "locator": "ch. 5 Stability Patterns — Circuit Breaker",
+       "url": "https://pragprog.com/titles/mnee2/release-it-second-edition/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "RFC 9110 HTTP Semantics",
+       "issuer": "IETF",
+       "nature": "standard",
+       "status": "Internet Standard (STD 97), juin 2022",
+       "locator": "§9.2.2 Idempotent Methods",
+       "url": "https://www.rfc-editor.org/rfc/rfc9110",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.observability",
+     "title": "Correlation and observability",
+     "question": "Which correlation identifier crosses the segments, and which metrics/alerts cover failures and delays?",
+     "priority": "P2",
+     "required_attributes": [
+      {
+       "attribute": "correlation_id"
+      },
+      {
+       "attribute": "observability"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "EIP Correlation Identifier, Control Bus.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Correlation Identifier",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Correlation Identifier »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Trace Context",
+       "issuer": "W3C",
+       "nature": "standard",
+       "status": "W3C Recommendation",
+       "locator": "En-têtes traceparent et tracestate",
+       "url": "https://www.w3.org/TR/trace-context/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.erp.security",
+     "title": "Authentication and secrets",
+     "question": "Which authentication mechanism is used and where are the secrets stored?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "authentication"
+      },
+      {
+       "attribute": "secret_storage"
+      }
+     ],
+     "applies_to_styles": [
+      "erp-sync-api"
+     ],
+     "rationale": "Secrets kept outside a vault are the most frequent flaw in General Designs.",
+     "references": [
+      {
+       "title": "OWASP API Security Top 10 – 2023",
+       "issuer": "OWASP",
+       "nature": "community_guidance",
+       "locator": "API2:2023 Broken Authentication",
+       "url": "https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Secrets Management Cheat Sheet",
+       "issuer": "OWASP Cheat Sheet Series",
+       "nature": "community_guidance",
+       "locator": "Cheat sheet entière",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    }
+   ],
+   "locator": "checklist.erp-sync-api"
+  },
+  {
+   "id": "checklist.event-fanout",
+   "type": "checklist",
+   "title": "Checklist — event broadcast to several consumers",
+   "summary": "Reference controls for a business event consumed by several independent consumers.",
+   "styles": [
+    "event-fanout"
+   ],
+   "facets": [
+    "delivery_pattern",
+    "ordering_contract",
+    "delivery_guarantee"
+   ],
+   "tags": [
+    "checklist",
+    "event",
+    "kafka",
+    "pubsub"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "ref.event.topology",
+     "title": "Consumer independence",
+     "question": "Does each consumer receive its copy independently; does a slow or failed consumer affect the others?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "delivery_pattern"
+      },
+      {
+       "attribute": "consumer_topology"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "EIP Publish-Subscribe Channel vs sequential chaining.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Publish-Subscribe Channel",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Publish-Subscribe Channel »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.event.ordering",
+     "title": "Ordering contract",
+     "question": "Which order is guaranteed, by which partition key, and which consumers depend on it?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "ordering_contract"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "EIP Competing Consumers / Resequencer: global order does not exist without partitioning.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Resequencer",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Resequencer »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Competing Consumers",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Competing Consumers »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.event.guarantee",
+     "title": "Delivery guarantee and consumer idempotency",
+     "question": "At-least-once or exactly-once; how does each consumer tolerate a repeated delivery?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "delivery_guarantee"
+      },
+      {
+       "attribute": "consumer_idempotency"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "EIP Guaranteed Delivery implies Idempotent Receiver.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Guaranteed Delivery",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Guaranteed Delivery »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Idempotent Receiver",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Idempotent Receiver »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.event.schema",
+     "title": "Event schema versioning",
+     "question": "Which compatibility policy (backward/forward) and which registry carry the versions?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "schema_versioning"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "EIP Datatype Channel; an incompatible change breaks every consumer.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Datatype Channel",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Datatype Channel »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "CloudEvents 1.0",
+       "issuer": "CNCF",
+       "nature": "standard",
+       "status": "Projet CNCF gradué (janvier 2024)",
+       "locator": "Attributs dataschema et specversion",
+       "url": "https://cloudevents.io/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "AsyncAPI Specification 3.0.0",
+       "issuer": "AsyncAPI Initiative (Linux Foundation)",
+       "nature": "standard",
+       "locator": "Spécification",
+       "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.event.replay",
+     "title": "Replay and retention",
+     "question": "How long are events retained and how does a consumer replay them?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "replay_capability"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "EIP Durable Subscriber, Message Store.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Durable Subscriber",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Durable Subscriber »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Message Store",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Message Store »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.event.dlq",
+     "title": "Consumption failures",
+     "question": "Where do failed events go, who is alerted, who replays them?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "dead_letter_handling"
+      }
+     ],
+     "applies_to_styles": [
+      "event-fanout"
+     ],
+     "rationale": "EIP Dead Letter Channel without an owner = silent loss.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Dead Letter Channel",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Dead Letter Channel »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Invalid Message Channel",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Invalid Message Channel »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/InvalidMessageChannel.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    }
+   ],
+   "locator": "checklist.event-fanout"
+  },
+  {
+   "id": "checklist.b2b-file-edi",
+   "type": "checklist",
+   "title": "Checklist — B2B exchange by file/EDI then API",
+   "summary": "Reference controls for a partner → MFT/EDI → platform → ERP chain.",
+   "styles": [
+    "b2b-file-edi"
+   ],
+   "facets": [
+    "transport",
+    "partner_ack",
+    "secret_storage"
+   ],
+   "tags": [
+    "checklist",
+    "edi",
+    "b2b",
+    "mft"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "ref.edi.ack",
+     "title": "Acknowledgements at each boundary",
+     "question": "Which acknowledgement is returned to the partner (technical 997/CONTRL, functional, ERP creation) and when?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "partner_ack"
+      },
+      {
+       "attribute": "ack_semantics"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "Three different acknowledgements coexist; confusing receipt with ERP creation is the classic mistake.",
+     "references": [
+      {
+       "title": "ASC X12 — accusés de réception",
+       "issuer": "Accredited Standards Committee X12",
+       "nature": "standard",
+       "locator": "TA1 Interchange Acknowledgment, 997 Functional Acknowledgment, 999 Implementation Acknowledgment",
+       "url": "https://x12.org/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "ISO 9735-4 / UN/EDIFACT — Syntax and service report message (CONTRL)",
+       "issuer": "UN/CEFACT, ISO",
+       "nature": "standard",
+       "locator": "Partie 4, message CONTRL",
+       "url": "https://digitallibrary.un.org/record/239747",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.edi.format",
+     "title": "EDI standard and version",
+     "question": "Which standard, which version and which partner variants are supported?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "edi_format"
+      },
+      {
+       "attribute": "partner_onboarding"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "ISA-M B2B.",
+     "references": [
+      {
+       "title": "ASC X12 — standards EDI",
+       "issuer": "Accredited Standards Committee X12",
+       "nature": "standard",
+       "locator": "Versions et transaction sets",
+       "url": "https://x12.org/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "ISO 9735 / UN/EDIFACT — règles de syntaxe",
+       "issuer": "UN/CEFACT, ISO",
+       "nature": "standard",
+       "locator": "Règles de syntaxe et répertoires",
+       "url": "https://digitallibrary.un.org/record/239747",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.edi.duplicates",
+     "title": "Duplicate files and orders",
+     "question": "How is a retransmitted file or a repeated order recognized and handled?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "duplicate_handling"
+      },
+      {
+       "attribute": "idempotency_key"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "EIP Idempotent Receiver applied to the file and to the order.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Idempotent Receiver",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Idempotent Receiver »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.edi.reprise",
+     "title": "Per-segment recovery",
+     "question": "How can one segment be replayed without replaying the whole chain; where are messages stored?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "reconciliation"
+      },
+      {
+       "attribute": "replay_capability"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "EIP Message Store.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Message Store",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Message Store »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.edi.secrets",
+     "title": "Secrets and authentication towards the ERP",
+     "question": "Where are the call secrets stored (vault or document) and which authentication mechanism is used?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "secret_storage"
+      },
+      {
+       "attribute": "authentication"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "A secret in a shared document is not secret storage.",
+     "references": [
+      {
+       "title": "Secrets Management Cheat Sheet",
+       "issuer": "OWASP Cheat Sheet Series",
+       "nature": "community_guidance",
+       "locator": "Cheat sheet entière",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.edi.errors",
+     "title": "Format errors vs processing errors",
+     "question": "How are format rejections (partner) separated from processing errors (ERP), and who fixes what?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "error_contract"
+      }
+     ],
+     "applies_to_styles": [
+      "b2b-file-edi"
+     ],
+     "rationale": "EIP Invalid Message Channel.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Invalid Message Channel",
+       "issuer": "Gregor Hohpe, Bobby Woolf (Addison-Wesley, 2003)",
+       "nature": "reference_book",
+       "locator": "Pattern « Invalid Message Channel »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/InvalidMessageChannel.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "ASC X12 — accusés de réception",
+       "issuer": "Accredited Standards Committee X12",
+       "nature": "standard",
+       "locator": "TA1 Interchange Acknowledgment, 997 Functional Acknowledgment, 999 Implementation Acknowledgment",
+       "url": "https://x12.org/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "ISO 9735-4 / UN/EDIFACT — Syntax and service report message (CONTRL)",
+       "issuer": "UN/CEFACT, ISO",
+       "nature": "standard",
+       "locator": "Partie 4, message CONTRL",
+       "url": "https://digitallibrary.un.org/record/239747",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    }
+   ],
+   "locator": "checklist.b2b-file-edi"
+  },
+  {
+   "id": "checklist.esb-ipaas-migration",
+   "type": "checklist",
+   "title": "Checklist — ESB to iPaaS migration",
+   "summary": "Reference controls for moving technical mediation without moving business rules.",
+   "styles": [
+    "esb-ipaas-migration"
+   ],
+   "facets": [
+    "business_validation_owner",
+    "mapping_scope",
+    "regression_contract"
+   ],
+   "tags": [
+    "checklist",
+    "migration",
+    "esb",
+    "ipaas"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "ref.mig.cutover",
+     "title": "Cutover strategy",
+     "question": "Waves, coexistence, versioning, rollback: how is the cutover done and how is it reverted?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "cutover_strategy"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "references": [
+      {
+       "title": "Strangler Fig Application",
+       "issuer": "Martin Fowler",
+       "nature": "reference_paper",
+       "locator": "Article (origine du terme)",
+       "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.mig.contracts",
+     "title": "Contract compatibility",
+     "question": "Do the contracts exposed to consumers remain compatible; what is the versioning policy?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "schema_versioning"
+      },
+      {
+       "attribute": "api_contract"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "references": [
+      {
+       "title": "Semantic Versioning 2.0.0",
+       "issuer": "semver.org",
+       "nature": "community_guidance",
+       "locator": "Règles MAJOR.MINOR.PATCH",
+       "url": "https://semver.org/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "OpenAPI Specification 3.2.0",
+       "issuer": "OpenAPI Initiative (Linux Foundation)",
+       "nature": "standard",
+       "status": "Publiée le 2025-09-19",
+       "locator": "Spécification",
+       "url": "https://spec.openapis.org/oas/v3.2.0.html",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "AsyncAPI Specification 3.0.0",
+       "issuer": "AsyncAPI Initiative (Linux Foundation)",
+       "nature": "standard",
+       "locator": "Spécification",
+       "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    }
+   ],
+   "locator": "checklist.esb-ipaas-migration"
+  },
+  {
+   "id": "checklist.reference-data-transco",
+   "type": "checklist",
+   "title": "Checklist — reference data and code mappings",
+   "summary": "Reference controls for a mapping table used by the mappings.",
+   "styles": [
+    "reference-data-transco"
+   ],
+   "facets": [
+    "source_of_truth",
+    "change_approval",
+    "cache_refresh_policy"
+   ],
+   "tags": [
+    "checklist",
+    "transco",
+    "reference-data"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "ref.rd.sot",
+     "title": "Source of truth",
+     "question": "Which system is the master of the code mapping and who is its functional owner?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "source_of_truth"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "rationale": "A local iPaaS table must not become the de facto master.",
+     "references": [
+      {
+       "title": "DAMA-DMBOK (2e éd.)",
+       "issuer": "DAMA International",
+       "nature": "reference_book",
+       "locator": "Chapitre « Reference and Master Data »",
+       "url": "https://www.dama.org/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.rd.approval",
+     "title": "Change approval",
+     "question": "Which process approves a mapping change and propagates it?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "change_approval"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "references": [
+      {
+       "title": "DAMA-DMBOK (2e éd.)",
+       "issuer": "DAMA International",
+       "nature": "reference_book",
+       "locator": "Chapitre « Reference and Master Data »",
+       "url": "https://www.dama.org/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    }
+   ],
+   "locator": "checklist.reference-data-transco"
+  },
+  {
+   "id": "checklist.agentic-tooling",
+   "type": "checklist",
+   "title": "Checklist — tool-using LLM agent on an enterprise system",
+   "summary": "Reference controls for an agent that reads, and could write to, an ERP or a platform.",
+   "styles": [
+    "agentic-tooling"
+   ],
+   "facets": [
+    "write_authorization",
+    "agent_tool_scope",
+    "prompt_injection_defense"
+   ],
+   "tags": [
+    "checklist",
+    "agentic",
+    "llm"
+   ],
+   "lifecycle": "proposed",
+   "controls": [
+    {
+     "id": "ref.agent.write",
+     "title": "Write authorization",
+     "question": "Which human or policy authorization precedes any write triggered by the agent?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "write_authorization"
+      }
+     ],
+     "applies_to_styles": [
+      "agentic-tooling"
+     ],
+     "references": [
+      {
+       "title": "OWASP Top 10 for LLM Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "LLM03:2026 Excessive Agency",
+       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "OWASP Top 10 for Agentic Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "ASI02 Tool Misuse and Exploitation",
+       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.agent.tools",
+     "title": "Tool scope",
+     "question": "Which tools are exposed, which have irreversible effects, and is read-only the default?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "agent_tool_scope"
+      }
+     ],
+     "applies_to_styles": [
+      "agentic-tooling"
+     ],
+     "references": [
+      {
+       "title": "OWASP Top 10 for Agentic Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "ASI02 Tool Misuse and Exploitation",
+       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "OWASP Top 10 for LLM Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "LLM03:2026 Excessive Agency",
+       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.agent.injection",
+     "title": "Injection through data read",
+     "question": "How is the agent protected against instructions contained in the data it reads?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "prompt_injection_defense"
+      }
+     ],
+     "applies_to_styles": [
+      "agentic-tooling"
+     ],
+     "rationale": "Agent-specific risk: content that is read is never an instruction.",
+     "references": [
+      {
+       "title": "OWASP Top 10 for LLM Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "LLM01:2026 Prompt Injection",
+       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+       "checked_on": "2026-11-10"
+      },
+      {
+       "title": "OWASP Top 10 for Agentic Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "ASI01 Agent Goal Hijack",
+       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.agent.identity",
+     "title": "Agent identity and permissions",
+     "question": "Does the agent have a technical identity distinct from the user, with minimal rights?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "agent_identity"
+      },
+      {
+       "attribute": "authorization_scope"
+      }
+     ],
+     "applies_to_styles": [
+      "agentic-tooling"
+     ],
+     "references": [
+      {
+       "title": "OWASP Top 10 for Agentic Applications 2026",
+       "issuer": "OWASP GenAI Security Project",
+       "nature": "community_guidance",
+       "locator": "ASI03 Identity and Privilege Abuse",
+       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.agent.reversibility",
+     "title": "Reversibility of effects",
+     "question": "Are writes staged, compensable or executed in a sandbox?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "effect_reversibility"
+      }
+     ],
+     "applies_to_styles": [
+      "agentic-tooling"
+     ],
+     "rationale": "EIP Process Manager: explicit compensation.",
+     "references": [
+      {
+       "title": "Sagas",
+       "issuer": "H. Garcia-Molina, K. Salem — ACM SIGMOD 1987, p. 249-259",
+       "nature": "reference_paper",
+       "locator": "Transactions de compensation",
+       "url": "https://doi.org/10.1145/38713.38742",
+       "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    }
+   ],
+   "locator": "checklist.agentic-tooling"
+  }
+ ]
+}

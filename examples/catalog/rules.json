@@ -1,0 +1,151 @@
+{
+  "schema": "rule-bundle/1.1",
+  "id": "synthetic-policy",
+  "version": "1.0",
+  "owner": "synthetic-example",
+  "rules": [
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "generic",
+      "severity": "error",
+      "mandatory": true,
+      "waivable": false,
+      "method": "deterministic",
+      "applies": [],
+      "id": "example-source",
+      "description": "Synthetic dossier must cite a source",
+      "predicate": {
+        "path": "dossier.content.sources",
+        "op": "min_count",
+        "value": 1
+      }
+    },
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "generic",
+      "severity": "error",
+      "mandatory": true,
+      "waivable": false,
+      "method": "deterministic",
+      "applies": [
+        {
+          "path": "context.content.public_exposure",
+          "equals": true
+        }
+      ],
+      "id": "example-auth",
+      "description": "Public exposure requires an authentication declaration in this profile",
+      "predicate": {
+        "path": "flow.content.authentication.method",
+        "op": "nonempty"
+      }
+    },
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "generic",
+      "severity": "error",
+      "mandatory": true,
+      "waivable": false,
+      "method": "deterministic",
+      "applies": [
+        {
+          "path": "flow.content.pattern",
+          "equals": "event"
+        }
+      ],
+      "id": "example-idempotency",
+      "description": "Event delivery declares where idempotency is owned",
+      "predicate": {
+        "path": "flow.content.transport.idempotency",
+        "op": "in",
+        "value": [
+          "target",
+          "mediator"
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "generic",
+      "severity": "error",
+      "mandatory": true,
+      "waivable": false,
+      "method": "deterministic",
+      "applies": [
+        {
+          "path": "flow.content.pattern",
+          "equals": "event"
+        }
+      ],
+      "id": "example-retry",
+      "description": "This synthetic transport profile does not retry 4xx",
+      "predicate": {
+        "path": "flow.content.transport.retry_4xx",
+        "op": "equals",
+        "value": false
+      }
+    },
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "generic",
+      "severity": "error",
+      "mandatory": true,
+      "waivable": false,
+      "method": "deterministic",
+      "applies": [
+        {
+          "path": "context.content.tags",
+          "contains": "financial"
+        }
+      ],
+      "id": "example-decimal",
+      "description": "Financial mapping specifies decimal strategy",
+      "predicate": {
+        "path": "flow.content.mapping.decimal_strategy",
+        "op": "nonempty"
+      }
+    },
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "organization",
+      "severity": "error",
+      "mandatory": true,
+      "waivable": true,
+      "method": "human",
+      "applies": [
+        {
+          "path": "context.content.organization",
+          "equals": "synthetic-regulated"
+        }
+      ],
+      "id": "example-human",
+      "description": "Synthetic regulated context needs a human architecture judgment",
+      "predicate": {
+        "path": "context.content.organization",
+        "op": "present"
+      }
+    },
+    {
+      "version": "1.0",
+      "owner": "synthetic-example",
+      "scope": "generic",
+      "severity": "warning",
+      "mandatory": false,
+      "waivable": true,
+      "method": "assisted",
+      "applies": [],
+      "id": "example-advice",
+      "description": "Optional advisory review of mapping assumptions",
+      "predicate": {
+        "path": "flow.content.mapping",
+        "op": "present"
+      }
+    }
+  ]
+}

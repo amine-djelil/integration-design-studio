@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAF Studio — Architecture review workbench</title>
+<link rel="stylesheet" href="/review.css"><script src="/i18n.js" defer></script><script src="/source-links.js" defer></script><script src="/review.js" defer></script><script src="/review-forms.js" defer></script><script src="/review-forms-org.js" defer></script><script src="/review-forms-design.js" defer></script><script src="/review-forms-risk.js" defer></script><script src="/dossier-store.js" defer></script>
+</head><body>
+<header class="topbar"><a href="/" class="identity">IAF<span>STUDIO</span></a><span class="top-subtitle">Architecture review workbench</span><a class="top-link" href="/">Back to the Studio</a></header>
+<div class="shell">
+<aside class="sidebar">
+  <a href="/" class="back-link">← My dossiers (design and review)</a>
+  <div class="sidebar-heading"><span class="eyebrow">LOCAL · VERSIONED</span><h2>My reviews</h2></div>
+  <button id="load-demo" class="primary" type="button">Explore a fictional case</button>
+  <button id="clear-review" class="outline" type="button">New review</button><label class="bundle-import">Reimport an IAF ZIP with sources<input id="bundle-import" type="file" accept=".zip"></label>
+  <div class="hint">Dossiers stay on this computer. No document is sent to an LLM provider.</div>
+  <div id="saved-cases" class="cases" aria-label="Saved reviews"></div>
+  <details id="archived-cases-box" class="archived"><summary>Archived reviews</summary><div id="archived-cases"></div></details>
+</aside>
+<main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <div class="hero"><div><span class="eyebrow">FROM SOURCE TO BOARD</span><h1>Review an architecture,<br>from dossier to decisions.</h1><p>PowerPoint and verified facts, requirements, alternatives, organisation rules, HLD and Detailed Design. Judgements remain with the architect.</p></div><div class="hero-tag"><span>IAF</span><strong>Review<br>Workbench</strong><small>Local / no external call</small></div></div>
+  <div class="progress" aria-label="Review steps">
+    <button data-step="source" class="active"><b>01</b> Source</button>
+    <button data-step="assessment"><b>02</b> Facts &amp; controls</button>
+    <button data-step="decision"><b>03</b> Alternatives</button>
+    <button data-step="organization"><b>04</b> Organisation</button>
+    <button data-step="design"><b>05</b> Design</button>
+    <button data-step="results"><b>06</b> Results</button>
+  </div>
+  <section class="panel" id="step-source">
+    <div class="panel-heading"><div><span class="eyebrow">01 / SOURCE</span><h2>Document to examine</h2></div><span class="chip">No automatic interpretation</span></div>
+    <p>Import a PowerPoint file <strong>.pptx</strong> (8 MiB maximum). IAF indexes the slide text and computes its fingerprint, without deducing business facts or reading image content.</p>
+    <p class="hint" id="pdf-intake-hint">A PDF (.pdf, 8 MiB maximum) is also accepted: its pages are the units, quotations are checked on the page text. A page without extractable text (most often a scanned page) is reported as not read; no OCR is performed.</p>
+    <p class="hint" id="formats-intake-hint">Also accepted (8 MiB maximum): Word (.docx), Markdown, plain text, HTML (wiki or Confluence export), OpenDocument (.odt, .odp, .ods) and Excel (.xlsx). Units follow the document: sections between headings, blocks of text, slides, or sheets (cited by row or cell). The type is checked against the content; what the intake does not read (pictures, hidden sheets or slides, formulas without a stored value, scripts...) is listed.</p>
+    <p class="hint" id="email-intake-hint">Email messages (.eml, .msg) are accepted too: part 1 holds the header fields (From, To, Cc, Date, Subject, shown as document data; Bcc is never shown), part 2 the body, and each attachment is read as its own document, cited by its number and its own unit (attachment 2, page 3). Remote pictures are never fetched; encrypted parts are not read; signatures are not verified.</p>
+    <label class="field">Choose a General Design (PPTX, PDF, Word, Markdown, text, HTML, OpenDocument or Excel)<input type="file" id="source-file" accept=".docx,.pdf,.pptx,.md,.markdown,.txt,.html,.htm,.odt,.odp,.ods,.xlsx,.eml,.msg"></label>
+    <div id="source-link" hidden></div>
+    <div id="source-summary" class="source-summary muted">No document selected.</div>
+    <div class="actions"><button id="index-source" class="outline" type="button">Index the slides</button><button id="make-draft" class="outline" type="button">Create an empty review assessment</button></div>
+    <label class="field">Declared integration style (enables reference controls: what the dossier does not ask)<select id="style"><option value="">Not declared</option></select></label>
+    <div id="style-summary" class="hint"></div>
+    <div id="source-index" class="slide-index" aria-live="polite"></div>
+  </section>
+  <section class="panel" id="step-assessment" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">02 / EVIDENCE</span><h2>Facts, quotations and controls</h2></div><span class="chip">Source required</span></div>
+    <p>Each claim is linked to a slide number and, for text, to an exact quotation. Controls include their references and interpretation limits. An empty assessment is a <strong>unqualified draft</strong>.</p>
+    <details class="guided"><summary>Entry assistant: add a fact and its control without writing JSON</summary>
+      <div class="guided-section"><h3>1. Declare a fact from a slide</h3>
+        <div class="guided-grid">
+          <label class="field">Slide (page for a PDF)<input id="fact-slide" type="number" min="1" value="1"></label>
+          <label class="field" id="fact-attachment-field" hidden>Attachment (optional, emails only: 2, or 2.1 for an attachment of an attached email)<input id="fact-attachment" type="text"></label>
+          <label class="field" id="fact-row-field" hidden>Row or cell (optional, sheets only: 5 or B5)<input id="fact-row" type="text"></label>
+          <span id="fact-unit-hint" class="hint"></span>
+          <label class="field">Object / flow (identifier)<input id="fact-subject" placeholder="orders"></label>
+          <label class="field">Property (identifier)<input id="fact-attribute" placeholder="transport"></label>
+          <label class="field">Observed value<input id="fact-value" placeholder="mft"></label>
+          <label class="field">Phase<input id="fact-phase" value="TO_BE" placeholder="TO_BE"></label>
+          <label class="field">Flow<input id="fact-flow" placeholder="edi-orders"></label>
+          <label class="field">Boundary<input id="fact-boundary" placeholder="partner-to-platform"></label>
+          <label class="field">Country (optional)<input id="fact-country" placeholder="PE"></label>
+        </div>
+        <label class="field">Exact quotation (copied from the slide text)<textarea id="fact-quote" rows="3" placeholder="Paste the sentence to check."></textarea></label>
+        <button id="add-fact" class="outline" type="button">Add this fact to the assessment</button>
+        <p class="hint">The addition is declarative: the text will be checked at run time, and its interpretation will remain to be qualified.</p>
+      </div>
+      <div class="guided-section"><h3>2. Attach an architecture control and its reference</h3>
+        <div class="guided-grid">
+          <label class="field">Fact to examine<select id="control-fact"><option value="">Create a fact first</option></select></label>
+          <label class="field">Priority<select id="control-priority"><option>P0</option><option selected>P1</option><option>P2</option></select></label>
+          <label class="field">Control title<input id="control-title" placeholder="Contrat d'acquittement"></label>
+          <label class="field">Owner<input id="control-owner" placeholder="Integration architect"></label>
+        </div>
+        <label class="field">Precise question to investigate<textarea id="control-question" rows="2" placeholder="Which boundary guarantees the acknowledgement?"></textarea></label>
+        <div class="guided-grid">
+          <label class="field">Source / title<input id="reference-title" placeholder="Guide officiel de conception"></label>
+          <label class="field">Author(s), comma separated<input id="reference-authors" placeholder="Architecture team"></label>
+          <label class="field">Source HTTPS URL<input id="reference-url" type="url" placeholder="https://…"></label>
+          <label class="field">Section / locator<input id="reference-locator" placeholder="Section 3.2"></label>
+          <label class="field">Source version<input id="reference-version" placeholder="2026.1"></label>
+          <label class="field">Reference type<select id="reference-relationship"><option value="conceptual-reference">General good practice</option><option value="organizational-policy">Organisation policy</option><option value="iaf-proposal">IAF proposal</option></select></label>
+        </div>
+        <label class="field">Proposed interpretation (to check)<textarea id="reference-interpretation" rows="2"></textarea></label>
+        <label class="field">Reuse limits of this source<textarea id="reference-limit" rows="2"></textarea></label>
+        <button id="add-control" class="outline" type="button">Add this sourced control</button>
+      </div>
+    </details>
+    <label class="field">Load an evaluation assessment JSON<input data-import="assessment" type="file" accept=".json"></label>
+      <details class="assist" id="assist-panel">
+        <summary>Upstream LLM assistant — proposals to validate (fact extraction, missing controls)</summary>
+        <p class="hint">The model reads and proposes; you validate; IAF checks every quotation and every source. This page makes no network call: copy the prompt into your LLM tool (or use <code>iaf llm-assist-call</code>), then paste the JSON response.</p>
+        <p class="hint" id="assist-banner"><strong>Dossier classification: <span id="assist-classification">—</span>.</strong> The extraction prompt contains the full text of the slides and notes: only paste it into a tool authorised for this classification. A <code>restricted</code> requires explicit confirmation.</p><label class="field">Patterns to redact before inclusion in the prompt (one regex per line, replaced by [REDACTED] — customer names, identifiers, internal URLs…)<textarea id="assist-redact" class="json" rows="2" placeholder="ClientName\n[A-Z]{2}-[0-9]{4,}"></textarea></label>
+        <label class="field">Read visuals with the LLM (fact extraction)<select id="assist-visuals"><option value="none">None: text only</option><option value="embedded">Embedded pictures</option><option value="rendered">Rendered slides (LibreOffice)</option></select></label>
+        <p class="hint" id="assist-visuals-rule">Images leave the machine with the prompt when you attach them to your LLM tool. Public tools: synthetic documents only; internal or restricted documents: only a private endpoint authorised for that classification. Redaction does not apply to images. What the model reads in an image is a transcription to confirm, never a verified quotation.</p>
+        <div class="actions"><button id="assist-extract" class="outline" type="button">1. Prepare fact extraction</button><button id="assist-challenge" class="outline" type="button">1. Prepare missing controls</button></div>
+        <div id="assist-semantic-box" hidden><label class="with-source"><input type="checkbox" id="assist-semantic"> <span>Search by meaning</span></label>
+          <p class="hint" id="assist-semantic-info" role="status"></p></div>
+        <p class="hint warning" id="assist-injection" role="status" hidden></p>
+        <label class="field">Prepared prompt (to copy)<textarea id="assist-prompt" class="json" rows="8" readonly></textarea></label>
+        <div class="hint warning" id="assist-visuals-box" role="status" hidden><p id="assist-visuals-summary"></p><ul id="assist-visuals-files"></ul></div>
+        <div id="assist-call-box" class="assist-call" hidden>
+          <h3>Or call the model from the local server</h3>
+          <p class="hint">Enabled by the person who started this application (iaf app --allow-llm-calls). The server sends the prepared request with the guards of iaf llm-assist-call: credentials come from its environment, never from this page; public providers accept synthetic documents only; internal or restricted documents only go to the private endpoint. Nothing is sent until you consent below, for this call only. The response is validated like a pasted one and nothing is added to the dossier without your confirmation.</p>
+          <div class="subgrid"><label class="field">Provider<select id="assist-call-provider"></select></label>
+          <label class="field">Model (identifier)<input id="assist-call-model" placeholder="model-identifier" autocomplete="off"></label></div>
+          <p id="assist-call-target" class="hint warning" role="status"></p>
+          <label class="with-source"><input type="checkbox" id="assist-call-consent"> <span>I consent to sending this request, as shown above, to this host for this call.</span></label>
+          <label class="with-source" id="assist-call-unredacted-row" hidden><input type="checkbox" id="assist-call-unredacted"> <span>I confirm again that the images leave unredacted.</span></label>
+          <div class="actions"><button id="assist-call" class="outline" type="button" disabled>2. Call the model now</button></div>
+        </div>
+        <label class="field">Model JSON response (to paste)<textarea id="assist-response" class="json" rows="8" placeholder='{"schema": "...", "request_sha256": "...", ...}'></textarea></label>
+        <div class="actions"><button id="assist-validate" class="outline" type="button">2. Validate the response</button><button id="assist-apply" class="outline" type="button" disabled>3. Add the verified proposals to the draft</button></div>
+        <pre id="assist-result" class="report-view" hidden></pre>
+        <div id="assist-visual-claims" hidden><h3>Claims read in images: confirm each transcription against the image</h3><ul id="assist-visual-list"></ul></div>
+      </details>
+    <label class="field">Document assessment (<code>architecture-assessment/0.1</code>)<textarea class="json" id="assessment" spellcheck="false" rows="18" placeholder="Import a JSON, start from the empty assessment or open the fictional example."></textarea></label>
+    <p class="hint">Quotations are checked against the original file. The validity of their interpretation is not presumed.</p>
+  </section>
+  <section class="panel" id="step-decision" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">03 / CHOICE</span><h2>Requirements and alternatives</h2></div><span class="chip">Optional for a document-only review</span></div>
+    <p>Add the structured need, the candidate options and the criteria linked to the source controls. Without these data, IAF only produces the document review.</p>
+    <label class="field">Load an alternatives dossier JSON<input data-import="decision" type="file" accept=".json"></label>
+    <details class="assist"><summary>Generate a skeleton alternatives dossier from the declared style</summary>
+      <p class="hint">Candidates come from the style × pattern table (cited EIP patterns; vendor or organisation packs if loaded), criteria from the reference controls <em>actually covered</em> by your assessment, the assessments remain <code>uncertain</code>, no evidence is linked. A <code>design-brief/0.1</code> is required.</p>
+      <label class="field">Topology starter (optional)<select id="skeleton-starter"><option value="">None: paste your own brief</option></select></label>
+      <p class="hint" id="skeleton-starter-note">A starter only structures the need; replace its placeholder contracts and answer its questions.</p>
+      <label class="field">Structured need (<code>design-brief/0.1</code>)<textarea class="json" id="skeleton-brief" rows="8" spellcheck="false" placeholder='{"schema": "design-brief/0.1", ...}'></textarea></label>
+      <div class="actions"><button id="make-skeleton" class="outline" type="button">Generate the skeleton in the editor below</button></div>
+    </details>
+    <div class="actions"><button id="repin" class="outline" type="button">Recompute chained fingerprints (repin)</button><span class="hint">After any JSON change: recomputes assessment_sha256, decision_sha256 and dependent pins without approving anything.</span></div>
+    <details class="assist guided" id="decision-form-panel" open><summary>Guided form: need, criteria, alternatives, evidence</summary>
+      <p class="hint">The form reads and writes the JSON below; you can switch between them at any time. Validation is shown under each editor. After changing the need or the assessment, click “Recompute fingerprints”. Nothing is approved: every value remains your declaration.</p>
+      <div class="actions"><button id="form-reload" class="outline small" type="button">Reload the JSON</button></div>
+      <div id="decision-form"></div>
+    </details>
+    <details><summary>Alternatives dossier JSON (<code>architecture-decision-evaluation/0.1</code>)</summary>
+    <label class="field">Alternatives dossier<textarea class="json" id="decision" rows="18" spellcheck="false" placeholder="Leave empty for a document-only review."></textarea></label>
+    </details>
+    <details id="risk-forms-panel"><summary>Risk scenarios, dependencies and technical constraints (optional)</summary>
+      <div id="stress-form" class="guided"></div><div id="dependencies-form" class="guided"></div><div id="technical_warrants-form" class="guided"></div>
+      <div class="subgrid"><label class="field">Stress cases JSON<input data-import="stress" type="file" accept=".json"><textarea class="json" id="stress" rows="6"></textarea></label>
+      <label class="field">Dependencies JSON<input data-import="dependencies" type="file" accept=".json"><textarea class="json" id="dependencies" rows="6"></textarea></label>
+      <label class="field">Technical constraints JSON<input data-import="technical_warrants" type="file" accept=".json"><textarea class="json" id="technical_warrants" rows="6"></textarea></label></div>
+    </details>
+  </section>
+  <section class="panel" id="step-organization" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">04 / GOVERNANCE</span><h2>Organisation rules</h2></div><span class="chip">Optional · provide as a pair</span></div>
+    <p>Internal standards, ADRs and exceptions are <strong>versioned sources</strong>. Their scope, status and source are checked; a declared approval is never authenticated by the Studio.</p>
+    <div id="org-form"></div>
+    <div class="subgrid">
+      <label class="field">Policy pack JSON<input data-import="organization_pack" type="file" accept=".json"><textarea id="organization_pack" class="json" rows="12" spellcheck="false"></textarea></label>
+      <label class="field">Project context JSON<input data-import="organization_context" type="file" accept=".json"><textarea id="organization_context" class="json" rows="12" spellcheck="false"></textarea></label>
+    </div>
+    <label class="field">Snapshots of organisational sources — JSON object <code>{"sources/name.md": "content"}</code><textarea class="json" id="organization_sources" rows="9" spellcheck="false" placeholder="{}"></textarea></label>
+    <p class="hint">Files must come from an authorised internal process and stay on this computer. Never enter keys or secrets.</p>
+  </section>
+  <section class="panel" id="step-design" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">05 / DELIVERABLES</span><h2>HLD and Detailed Design</h2></div><span class="chip">Optional · no invented data</span></div>
+    <p>Enter the actual details of the candidate solution. IAF uses these declarations to produce the HLD/DD and explicitly states missing or unqualified information.</p>
+    <div id="design-form-panel"></div>
+    <label class="field">Load design details JSON<input data-import="design_details" type="file" accept=".json"></label>
+    <label class="field">Details (<code>architecture-design-details/0.1</code>)<textarea class="json" id="design_details" rows="20" spellcheck="false"></textarea></label>
+    <p class="hint">Without these details, options can still be compared; the full HLD/DD simply will not be generated.</p>
+  </section>
+  <section class="panel" id="step-results" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">06 / REPORT</span><h2>Results and documents</h2></div><span class="chip">Human decision required</span></div>
+    <p class="hint scope-notice" id="scope-notice"><strong>Scope.</strong> IAF checks the consistency and traceability of declarations; it makes no architectural judgement. Assessments are the author’s and no approval follows from them.</p>
+    <div id="dossier-links" class="dossier-links" role="status" hidden></div>
+    <div id="result-summary" class="result-summary muted">Run a review to display the results.</div>
+    <div class="actions"><button id="download-report" class="outline" disabled>Export reports as ZIP</button><label class="with-source"><input type="checkbox" id="include-source"> Also include the original PowerPoint in the ZIP</label></div>
+    <p class="hint">The ZIP contains the dossier’s facts and constraints: check its classification before sharing. The original PowerPoint is excluded by default.</p>
+    <div id="report-switcher" class="report-switcher"></div>
+    <pre id="report-view" class="report-view" hidden></pre>
+  </section>
+  <div class="footer-actions"><button id="prev-step" type="button" class="outline">Previous step</button><button id="next-step" type="button" class="outline">Next step</button><button id="run-review" type="button" class="primary">Run the review</button></div>
+  <footer class="legal">IAF Studio · Local, advisory review · Document and architecture controls based on qualified inputs · No automatic decision.</footer>
+</main></div>
+</body></html>

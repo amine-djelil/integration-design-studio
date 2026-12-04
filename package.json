@@ -1,0 +1,7 @@
+{
+  "name": "iaf-local-studio",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m iaf app --root /tmp/iaf-studio-compose-preview --demo --preview"
+  }
+}

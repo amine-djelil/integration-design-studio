@@ -1,0 +1,83 @@
+{
+  "claims": [
+    {
+      "attribute": "transport",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "Orders flow from the web shop to the ERP over HTTPS.",
+          "section": 1
+        }
+      ],
+      "id": "html-present",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "HTTPS"
+    },
+    {
+      "attribute": "fallback",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "use FTP instead",
+          "section": 1
+        }
+      ],
+      "id": "html-not-read",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "FTP"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "transport",
+      "owner": "architect",
+      "priority": "P1",
+      "question": "Which transport carries the orders to the ERP?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "checked_on": "2026-11-01",
+          "interpretation": "IAF proposal to require a documented transport; not a mandatory external policy.",
+          "locator": "Message Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Conceptual source only; architecture approval remains open.",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "transport",
+          "scope": {
+            "boundary": "erp-inbound",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Transport of the orders"
+    }
+  ],
+  "id": "synthetic-html-orders",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "7aabbe9ad9f2e5d693884beb8648bdac701b1c22770ca6698b5096f64662dfa8",
+  "title": "Synthetic HTML design - fictional review case"
+}

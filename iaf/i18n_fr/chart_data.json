@@ -1,0 +1,4 @@
+{
+ "chart data": "données de graphique",
+ "Charts are read from the data cache stored in the chart part. A chart counted here could not be read (status in brackets; CHART_CACHE_MISSING: no cached data, the embedded workbook is not opened): no quotation can be verified in it.": "Les graphiques sont lus depuis le cache de données stocké dans leur partie XML. Un graphique compté ici n'a pas pu être lu (statut entre parenthèses ; CHART_CACHE_MISSING : pas de données en cache, le classeur incorporé n'est pas ouvert) : aucune citation n'y est vérifiable."
+}

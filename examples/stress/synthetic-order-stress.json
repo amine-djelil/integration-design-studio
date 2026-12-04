@@ -1,0 +1,115 @@
+{
+  "classification": "synthetic",
+  "decision_request_sha256": "db42dcffb922cb7a30c0532adf65ed88265e631a4eeb73e352c7a0552f0fc376",
+  "id": "synthetic-order-stress",
+  "scenarios": [
+    {
+      "affected_criterion_ids": [
+        "acceptance",
+        "idempotency"
+      ],
+      "effects": [
+        {
+          "assessment": "unfavorable",
+          "criterion_id": "acceptance",
+          "option_id": "sync",
+          "rationale": "Explicit hypothetical lost-response: sync/acceptance; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "uncertain",
+          "criterion_id": "idempotency",
+          "option_id": "sync",
+          "rationale": "Explicit hypothetical lost-response: sync/idempotency; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "uncertain",
+          "criterion_id": "acceptance",
+          "option_id": "durable",
+          "rationale": "Explicit hypothetical lost-response: durable/acceptance; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "uncertain",
+          "criterion_id": "idempotency",
+          "option_id": "durable",
+          "rationale": "Explicit hypothetical lost-response: durable/idempotency; reviewer must substantiate this claim."
+        }
+      ],
+      "hypotheses": [
+        "The sender retries after a missed acknowledgement",
+        "ERP identity and duplicate handling require explicit qualification"
+      ],
+      "id": "lost-response",
+      "owner": "architecture-owner",
+      "title": "Business order written to ERP but acknowledgement lost",
+      "trigger": "Partner resends a business order after a timeout"
+    },
+    {
+      "affected_criterion_ids": [
+        "acceptance",
+        "service"
+      ],
+      "effects": [
+        {
+          "assessment": "unfavorable",
+          "criterion_id": "acceptance",
+          "option_id": "sync",
+          "rationale": "Explicit hypothetical outage-spike: sync/acceptance; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "uncertain",
+          "criterion_id": "service",
+          "option_id": "sync",
+          "rationale": "Explicit hypothetical outage-spike: sync/service; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "uncertain",
+          "criterion_id": "acceptance",
+          "option_id": "durable",
+          "rationale": "Explicit hypothetical outage-spike: durable/acceptance; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "uncertain",
+          "criterion_id": "service",
+          "option_id": "durable",
+          "rationale": "Explicit hypothetical outage-spike: durable/service; reviewer must substantiate this claim."
+        }
+      ],
+      "hypotheses": [
+        "The order inflow is above the nominal rate",
+        "Buffering and retry durability have not been proven by an operational test"
+      ],
+      "id": "outage-spike",
+      "owner": "integration-owner",
+      "title": "ERP unavailable during a concentrated order arrival",
+      "trigger": "Backend is temporarily unavailable as purchase orders arrive in a peak"
+    },
+    {
+      "affected_criterion_ids": [
+        "acceptance"
+      ],
+      "effects": [
+        {
+          "assessment": "uncertain",
+          "criterion_id": "acceptance",
+          "option_id": "sync",
+          "rationale": "Explicit hypothetical acceptance-required: sync/acceptance; reviewer must substantiate this claim."
+        },
+        {
+          "assessment": "unfavorable",
+          "criterion_id": "acceptance",
+          "option_id": "durable",
+          "rationale": "Explicit hypothetical acceptance-required: durable/acceptance; reviewer must substantiate this claim."
+        }
+      ],
+      "hypotheses": [
+        "This acceptance requirement is hypothetical and has not been approved",
+        "Receipt and business acceptance must be distinguished"
+      ],
+      "id": "acceptance-required",
+      "owner": "business-owner",
+      "title": "Partner requires a confirmed ERP business outcome",
+      "trigger": "A stakeholder says only SAP persistence constitutes a successful acknowledgement"
+    }
+  ],
+  "schema": "architecture-stress-cases/0.1"
+}

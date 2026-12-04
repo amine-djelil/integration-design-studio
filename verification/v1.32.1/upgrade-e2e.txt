@@ -1,0 +1,22 @@
+{
+ "expected": "IDENTICAL_UNDER_CURRENT_ENGINE",
+ "list_label": "Synthetic order creationv1 · Partial",
+ "load_notice": "Version 1 loaded. Changes create a new review.",
+ "replay_text": "Result produced by an earlier engine version; the current version recomputes it identically. You can decide on this dossier.",
+ "rerun_offered": true,
+ "decision_form_hidden": false
+}
+1
+{
+ "expected": "CHANGED_UNDER_CURRENT_ENGINE",
+ "list_label": "Synthetic order creationv1 · Partial · to replay",
+ "load_notice": "Version 1 loaded. Changes create a new review.",
+ "replay_text": "Archived result as recorded by an earlier engine version: the current version computes a different result. The dossier remains readable and exportable, but a new decision requires replaying it (new version, same data).",
+ "rerun_offered": true,
+ "decision_form_hidden": true,
+ "rerun_confirm_asked": true,
+ "rerun_notice": "Version 2 created by replay: Result produced by the current engine.",
+ "after_rerun_offered": false,
+ "after_rerun_form_hidden": false,
+ "history_mentions_rerun": true
+}

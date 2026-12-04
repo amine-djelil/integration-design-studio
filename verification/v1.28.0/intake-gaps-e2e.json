@@ -1,0 +1,58 @@
+{
+ "en": {
+  "slides": 33,
+  "box": "Source content not read by the intakeThe intake reads the text of slide shapes, groups and tables only. Pictures (including text inside images), charts, SmartArt, embedded objects, alt text and speaker notes were not extracted: no quotation can be verified in them and IAF did not interpret them. IAF does not OCR images. Check these parts visually on the slides themselves.Slides concerned: 5, 8, 9, 10, 11, 17, 18, 21, 27, 31, 32Hidden slides are extracted like visible ones; a quotation found there may describe a discarded option.Speaker notes are not evidence text: a quotation taken from the notes is reported QUOTE_NOT_FOUND.",
+  "concerned": "Slides concerned: 5, 8, 9, 10, 11, 17, 18, 21, 27, 31, 32",
+  "badges": {
+   "4": [],
+   "5": [
+    "not read: speaker notes"
+   ],
+   "8": [
+    "not read: 1 chart(s)"
+   ],
+   "9": [
+    "hidden slide"
+   ],
+   "11": [
+    "not read: 1 alt text(s), 1 picture(s)"
+   ],
+   "17": [
+    "not read: 1 picture(s)",
+    "no text"
+   ],
+   "18": [
+    "no text"
+   ]
+  }
+ },
+ "fr": {
+  "box": "Contenu de la source non lu par l'ingestionL'ingestion ne lit que le texte des formes, groupes et tableaux des diapositives. Les images (y compris le texte contenu dans les images), graphiques, SmartArt, objets incorporés, textes de remplacement et notes de l'orateur n'ont pas été extraits : aucune citation n'y est vérifiable et IAF ne les a pas interprétés. IAF ne fait pas d'OCR des images. Vérifiez ces parties visuellement sur les diapositives elles-mêmes.Diapositives concernées : 5, 8, 9, 10, 11, 17, 18, 21, 27, 31, 32Les diapositives masquées sont extraites comme les visibles ; une citation trouvée là peut décrire une option abandonnée.Les notes de l'orateur ne sont pas du texte de preuve : une citation prise dans les notes est signalée QUOTE_NOT_FOUND.",
+  "badges": {
+   "8": [
+    "non lu : 1 graphique(s)"
+   ],
+   "9": [
+    "diapositive masquée"
+   ],
+   "11": [
+    "non lu : 1 texte(s) de remplacement, 1 image(s)"
+   ],
+   "17": [
+    "non lu : 1 image(s)",
+    "aucun texte"
+   ]
+  }
+ },
+ "demo_en": {
+  "slides": 6,
+  "box": false,
+  "badges": 0
+ },
+ "demo_fr": {
+  "slides": 6,
+  "box": false,
+  "badges": 0
+ }
+}
+OK ui_intake_gaps_e2e

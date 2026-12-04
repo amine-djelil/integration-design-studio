@@ -1,0 +1,47 @@
+{
+ "empty_hint": "Risk scenariosDeclare an alternatives dossier first (criteria and alternatives): the choices of this form come from it.",
+ "demo_dependencies_valid": true,
+ "effect_pairs": [
+  "sync × idempotency (baseline: uncertain)",
+  "durable × idempotency (baseline: uncertain)"
+ ],
+ "stress_effects": [
+  "sync/idempotency=unfavorable",
+  "durable/idempotency=uncertain"
+ ],
+ "self_dependency_hint": true,
+ "requirement_prefilled": "order-identity",
+ "claims_offered": [
+  "duplicate-a"
+ ],
+ "typed_values": [
+  "number",
+  "number",
+  true
+ ],
+ "stale_before_repin": true,
+ "stress_valid": true,
+ "dependencies_valid": true,
+ "technical_warrants_valid": true,
+ "pins_shown": true,
+ "scenario_kept_after_repin": true,
+ "run_notice": "Review saved locally. Status REVISION_REQUIRED; human approval not recorded.",
+ "reports": [
+  "DECISION-REVIEW.md",
+  "ORGANIZATION-GOVERNANCE.md",
+  "HLD-DRAFT.md",
+  "DETAILED-DESIGN-DRAFT.md",
+  "DESIGN-COVERAGE.md",
+  "ADR-DRAFT.md",
+  "ARCHITECTURE-DESIGN-ANNEX.md",
+  "CALM-REVIEW.json",
+  "DEPENDENCY-REVIEW.md",
+  "STRESS-REVIEW.md",
+  "TECHNICAL-WARRANTS.md"
+ ],
+ "stress_report_mentions": true,
+ "dependency_report_mentions": true,
+ "warrant_report": [
+  "TECHNICAL-WARRANTS.md"
+ ]
+}

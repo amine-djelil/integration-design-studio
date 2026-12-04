@@ -1,0 +1,285 @@
+{
+ "schema": "knowledge-source/0.1",
+ "id": "sap-isa-m",
+ "kind": "vendor_reference",
+ "issuer": "SAP — Integration Solution Advisory Methodology (ISA-M)",
+ "title": "ISA-M — vocabulary of domains, styles, use cases and phases",
+ "version": "Help Portal, current version accessed 2026-11-09",
+ "checked_on": "2026-11-10",
+ "classification": "public",
+ "reuse_limit": "Public vocabulary reused through its titles; descriptions rephrased by IAF; no SAP template or questionnaire copied. This is not an official implementation of ISA-M. Optional pack (vendor reference), outside the embedded base since IAF 1.20.0; load it with --knowledge examples/knowledge. Correction 1.20.0: Process, Data, Analytics, User and Thing Integration are ISA-M integration styles, not domains.",
+ "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+ "locator": "Phases of ISA-M",
+ "entries": [
+  {
+   "id": "isam.style.analytics",
+   "type": "vocabulary",
+   "title": "Style: Analytics Integration",
+   "summary": "Feeding analytics and reporting platforms.",
+   "facets": [
+    "volume",
+    "latency_budget"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "isam",
+    "domain"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.style.user",
+   "type": "vocabulary",
+   "title": "Style: User Integration",
+   "summary": "Integration at the level of user interfaces and composite experiences.",
+   "facets": [
+    "authentication"
+   ],
+   "styles": [],
+   "tags": [
+    "isam",
+    "domain"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.style.thing",
+   "type": "vocabulary",
+   "title": "Style: Thing Integration",
+   "summary": "Integration of devices and sensors (IoT).",
+   "facets": [
+    "throughput_limit"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "isam",
+    "domain"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.style.process",
+   "type": "vocabulary",
+   "title": "Style: Process Integration",
+   "summary": "Process-oriented transactional exchanges, often synchronous or reliable asynchronous.",
+   "facets": [
+    "interaction_mode",
+    "ack_semantics"
+   ],
+   "styles": [
+    "erp-sync-api"
+   ],
+   "tags": [
+    "isam",
+    "style"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.style.data",
+   "type": "vocabulary",
+   "title": "Style: Data Integration",
+   "summary": "Data-oriented exchanges, in batch or streaming.",
+   "facets": [
+    "volume",
+    "schema_versioning"
+   ],
+   "styles": [
+    "reference-data-transco"
+   ],
+   "tags": [
+    "isam",
+    "style"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.usecase.a2a",
+   "type": "vocabulary",
+   "title": "Use case: Application-to-Application (A2A)",
+   "summary": "Integration between applications of the same organization.",
+   "facets": [
+    "interaction_mode"
+   ],
+   "styles": [
+    "erp-sync-api",
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "isam",
+    "use-case"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.usecase.b2b",
+   "type": "vocabulary",
+   "title": "Use case: Business-to-Business (B2B)",
+   "summary": "Exchanges with external partners, EDI standards, trust boundaries and acknowledgements.",
+   "facets": [
+    "edi_format",
+    "partner_ack",
+    "segment_responsibility",
+    "transport"
+   ],
+   "styles": [
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "isam",
+    "use-case"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.usecase.master-data",
+   "type": "vocabulary",
+   "title": "Use case: Master Data Integration",
+   "summary": "Synchronization of master and reference data between systems with an identified master system.",
+   "facets": [
+    "source_of_truth",
+    "change_approval",
+    "cache_refresh_policy"
+   ],
+   "styles": [
+    "reference-data-transco"
+   ],
+   "tags": [
+    "isam",
+    "use-case"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.usecase.event-based",
+   "type": "vocabulary",
+   "title": "Use case: Event-based Integration",
+   "summary": "Distribution of business events to decoupled consumers.",
+   "facets": [
+    "delivery_pattern",
+    "consumer_topology",
+    "ordering_contract",
+    "replay_capability"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "isam",
+    "use-case"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.usecase.api-managed",
+   "type": "vocabulary",
+   "title": "Use case: API-managed Integration",
+   "summary": "Exposure and consumption of governed APIs (contracts, security, quotas).",
+   "facets": [
+    "api_contract",
+    "authentication",
+    "throughput_limit",
+    "error_contract"
+   ],
+   "styles": [
+    "erp-sync-api"
+   ],
+   "tags": [
+    "isam",
+    "use-case"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.phase.assess",
+   "type": "vocabulary",
+   "title": "Phase: Assess your integration strategy",
+   "summary": "Qualify the needs by domain, style and use case before any technology choice.",
+   "facets": [],
+   "styles": [],
+   "tags": [
+    "isam",
+    "phase"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.phase.design",
+   "type": "vocabulary",
+   "title": "Phase: Design your hybrid integration platform",
+   "summary": "Choose and arrange integration technologies according to the qualified needs.",
+   "facets": [],
+   "styles": [],
+   "tags": [
+    "isam",
+    "phase"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.phase.define",
+   "type": "vocabulary",
+   "title": "Phase: Define integration best practices",
+   "summary": "Formalize development guidelines and a quality checklist per technology.",
+   "facets": [
+    "regression_contract",
+    "observability"
+   ],
+   "styles": [
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "isam",
+    "phase"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  },
+  {
+   "id": "isam.phase.enable",
+   "type": "vocabulary",
+   "title": "Phase: Enable a practice of empowerment",
+   "summary": "Organize a distributed integration practice framed by common governance.",
+   "facets": [
+    "change_approval"
+   ],
+   "styles": [],
+   "tags": [
+    "isam",
+    "phase"
+   ],
+   "lifecycle": "proposed",
+   "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/phases-of-sap-integration-solution-advisory-methodology",
+   "locator": "ISA-M — Assess your integration strategy"
+  }
+ ]
+}

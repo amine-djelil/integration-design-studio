@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "engine_sha256": "3bb14547913ce6de78639e998ad12f2631ccca57459cb3f68e44059d5f246f0e",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "unit_tests": {
+    "run": 170,
+    "passed": 170
+  },
+  "source_hygiene": "passed",
+  "guided_invariants": 12,
+  "design_invariants": 11,
+  "review_invariants": 12,
+  "installed_package_smoke": "passed",
+  "runtime_platform_execution": "NOT_RUN",
+  "real_human_approvals": 0,
+  "remote_ci_execution": "NOT_RUN",
+  "policy_publication_authentication": "NOT_IMPLEMENTED"
+}

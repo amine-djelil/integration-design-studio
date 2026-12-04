@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-11-06",
+  "classification": "synthetic",
+  "decision_sha256": "e4fda2c906af00d0c8129bfe219176a976dfa72721dedee0c74b62a86b7aa9e0",
+  "id": "org-transco-governance",
+  "options": [
+    {
+      "facts": [
+        {
+          "author": "FICTIONAL-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.transco_master",
+          "value": "local_datatable"
+        }
+      ],
+      "option_id": "risky"
+    },
+    {
+      "facts": [
+        {
+          "author": "FICTIONAL-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.transco_master",
+          "value": "governed_catalog"
+        }
+      ],
+      "option_id": "guarded"
+    }
+  ],
+  "organization_id": "benchmark-org",
+  "schema": "organization-design-context/0.1",
+  "scope_facts": [
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.erp_write",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.event_fanout",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.business_validation",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.transco",
+      "value": true
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.agent_write",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.external_api",
+      "value": false
+    }
+  ]
+}

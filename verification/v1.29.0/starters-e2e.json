@@ -1,0 +1,15 @@
+{
+ "starters": [
+  "pubsub-fanout",
+  "file-transfer-b2b",
+  "saga-compensation",
+  "api-led-layers"
+ ],
+ "objective": "Give a channel a consolidated business view through layered APIs, without coupling it to the systems of record.",
+ "notice": "Starter loaded, not saved. Name the systems, provide the contract and choose one of the two delivery patterns; the starter only structures the need. Open questions: 4.",
+ "draft_help": "What this status meansDraft: no review has been computed yet. The need still lacks at least one essential field.To compute a first review○ Sending system○ Recei",
+ "partial_help": "What this status meansPartial: the deterministic controls ran and mandatory points remain that only a human can judge, or that lack information. For a sound design this is the normal outcome: IAF never settles human points itself.What “Cont",
+ "human_points": 16,
+ "fr_heading": "Partir d'une amorce de topologie",
+ "review_brief": "starter-saga-compensation"
+}

@@ -1,0 +1,6 @@
+{
+  "part": "partie",
+  "attachment": "pièce jointe",
+  "Email message: part 1 holds the header fields From, To, Cc, Date and Subject, read as document data (Bcc is never read); part 2 holds the body. Each attachment is read as its own document and cited with its number and its own unit (attachment 2, page 3); an attachment listed as not read cannot carry a verified quotation. Encrypted parts are not read.": "Message électronique : la partie 1 contient les champs d'en-tête From, To, Cc, Date et Subject, lus comme des données du document (Bcc n'est jamais lu) ; la partie 2 contient le corps. Chaque pièce jointe est lue comme un document à part entière et citée par son numéro et sa propre unité (pièce jointe 2, page 3) ; une pièce jointe signalée comme non lue ne peut porter aucune citation vérifiée. Les parties chiffrées ne sont pas lues.",
+  "The message is signed: the signature was **not verified** by IAF. Its presence proves nothing about the sender or the integrity of the content.": "Le message est signé : la signature n'a **pas été vérifiée** par IAF. Sa présence ne prouve rien sur l'expéditeur ni sur l'intégrité du contenu."
+}

@@ -1,0 +1,312 @@
+{
+  "schema": "architecture-assessment/0.1",
+  "id": "synthetic-orders",
+  "title": "EDI orders — fictional review case",
+  "classification": "synthetic",
+  "source_sha256": "4c9324017d61ea9da6e9d986fa897495f75cd3a30b5829cf75e27211e7cd75bf",
+  "claims": [
+    {
+      "id": "partner-overview",
+      "subject": "orders",
+      "attribute": "partner",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "overview",
+        "country": "XX"
+      },
+      "value": "north",
+      "evidence": [
+        {
+          "slide": 2,
+          "kind": "text",
+          "quote": "NORTH partner"
+        }
+      ]
+    },
+    {
+      "id": "partner-detail",
+      "subject": "orders",
+      "attribute": "partner",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "detail",
+        "country": "XX"
+      },
+      "value": "south",
+      "evidence": [
+        {
+          "slide": 3,
+          "kind": "text",
+          "quote": "Partner SOUTH"
+        }
+      ]
+    },
+    {
+      "id": "mft-overview",
+      "subject": "orders",
+      "attribute": "transport",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "partner-boundary",
+        "country": "XX"
+      },
+      "value": "mft",
+      "evidence": [
+        {
+          "slide": 2,
+          "kind": "text",
+          "quote": "File - MFT"
+        }
+      ]
+    },
+    {
+      "id": "mft-platform",
+      "subject": "orders",
+      "attribute": "transport",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "platform-service",
+        "country": "XX"
+      },
+      "value": "no-mft",
+      "evidence": [
+        {
+          "slide": 4,
+          "kind": "text",
+          "quote": "MFT (SFTP): No"
+        }
+      ]
+    },
+    {
+      "id": "sync-pattern",
+      "subject": "orders",
+      "attribute": "interaction",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "consumer-platform",
+        "country": "XX"
+      },
+      "value": "sync",
+      "evidence": [
+        {
+          "slide": 5,
+          "kind": "text",
+          "quote": "Synchronous with Mapping/Transformation"
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "subject": "orders",
+      "attribute": "average-volume",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound",
+        "country": "XX"
+      },
+      "value": "10000/day",
+      "evidence": [
+        {
+          "slide": 6,
+          "kind": "text",
+          "quote": "10,000/day"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "subject": "orders",
+      "attribute": "api-service",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound",
+        "country": "XX"
+      },
+      "value": "Z_TEST_SALES_ORDER_API",
+      "evidence": [
+        {
+          "slide": 6,
+          "kind": "text",
+          "quote": "Z_TEST_SALES_ORDER_API"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-a",
+      "subject": "orders",
+      "attribute": "idempotency-strategy",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound",
+        "country": "XX"
+      },
+      "value": "technical-key",
+      "evidence": [
+        {
+          "slide": 6,
+          "kind": "text",
+          "quote": "EDI 850"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-b",
+      "subject": "orders",
+      "attribute": "idempotency-strategy",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound",
+        "country": "XX"
+      },
+      "value": "business-key",
+      "evidence": [
+        {
+          "slide": 6,
+          "kind": "text",
+          "quote": "EDI 850"
+        }
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "partner-scope",
+      "claim_ids": [
+        "partner-overview",
+        "partner-detail"
+      ],
+      "priority": "P0",
+      "question": "Are both descriptions for the same integration?",
+      "owner": "architect"
+    },
+    {
+      "id": "mft-leg",
+      "claim_ids": [
+        "mft-overview",
+        "mft-platform"
+      ],
+      "priority": "P0",
+      "question": "Which segment uses MFT?",
+      "owner": "architect"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ack",
+      "title": "Acknowledgement contract",
+      "priority": "P0",
+      "owner": "architect",
+      "question": "What does successful receipt mean?",
+      "required_facts": [
+        {
+          "subject": "orders",
+          "attribute": "acknowledgement",
+          "scope": {
+            "phase": "TO_BE",
+            "flow": "orders",
+            "boundary": "erp-inbound",
+            "country": "XX"
+          }
+        }
+      ],
+      "references": [
+        {
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+          "relationship": "conceptual-reference",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "locator": "Request-Reply",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "interpretation": "IAF proposal to require a documented architecture argument; not a mandatory external policy.",
+          "reuse_limit": "Conceptual source only; architecture approval and target-specific constraints remain open."
+        }
+      ]
+    },
+    {
+      "id": "idempotency",
+      "title": "Idempotency on business identity",
+      "priority": "P0",
+      "owner": "ERP owner",
+      "question": "What key governs upsert?",
+      "required_facts": [
+        {
+          "subject": "orders",
+          "attribute": "idempotency-strategy",
+          "scope": {
+            "phase": "TO_BE",
+            "flow": "orders",
+            "boundary": "erp-inbound",
+            "country": "XX"
+          }
+        }
+      ],
+      "references": [
+        {
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+          "relationship": "conceptual-reference",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "locator": "Idempotent Receiver",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "interpretation": "IAF proposal to require a documented architecture argument; not a mandatory external policy.",
+          "reuse_limit": "Conceptual source only; architecture approval and target-specific constraints remain open."
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "ERP API contract",
+      "priority": "P1",
+      "owner": "API owner",
+      "question": "Which API is specified?",
+      "required_facts": [
+        {
+          "subject": "orders",
+          "attribute": "api-service",
+          "scope": {
+            "phase": "TO_BE",
+            "flow": "orders",
+            "boundary": "erp-inbound",
+            "country": "XX"
+          }
+        }
+      ],
+      "references": [
+        {
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+          "relationship": "conceptual-reference",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "locator": "Request-Reply",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "interpretation": "IAF proposal to require a documented architecture argument; not a mandatory external policy.",
+          "reuse_limit": "Conceptual source only; architecture approval and target-specific constraints remain open."
+        }
+      ]
+    }
+  ]
+}

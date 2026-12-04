@@ -1,0 +1,20 @@
+{
+  "schema": "iaf-git-review/0.1",
+  "classification": "synthetic",
+  "reviewer_role": "integration-architect",
+  "id": "microservices-saga",
+  "title": "Saga de commande microservices",
+  "description": "Pattern documentaire ; aucune saga exécutée.",
+  "inputs": {
+    "need": "reviews/microservices-saga/need.json",
+    "profile": "reviews/microservices-saga/profile.json"
+  },
+  "patterns": [
+    "microservices.saga",
+    "microservices.database-per-service",
+    "microservices.transactional-outbox"
+  ],
+  "contracts": {
+    "order-event": "reviews/microservices-saga/contract.json"
+  }
+}

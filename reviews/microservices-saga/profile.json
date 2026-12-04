@@ -1,0 +1,29 @@
+{
+  "schema": "design-profile/0.1",
+  "id": "microservices-illustrative",
+  "version": "0.1",
+  "target": "Microservices (illustrative)",
+  "assurance": "unverified-declaration",
+  "capabilities": [
+    {
+      "id": "compensation",
+      "status": "unknown",
+      "evidence": "Aucun orchestrateur ni service réel qualifié."
+    }
+  ],
+  "bindings": [
+    {
+      "kind": "receive",
+      "candidate": "Durable event intake (to validate)"
+    },
+    {
+      "kind": "invoke",
+      "candidate": "Service API (to validate)"
+    },
+    {
+      "kind": "emit",
+      "candidate": "Event publication (to validate)"
+    }
+  ],
+  "organization_rules": []
+}

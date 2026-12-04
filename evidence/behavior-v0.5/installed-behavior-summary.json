@@ -1,0 +1,25 @@
+{
+  "assurance": "synthetic event traces only",
+  "checks": {
+    "attempt_budget_exhausted": true,
+    "behavior_revision_preserves_business_need": true,
+    "bundle_retains_behavior_and_sources": true,
+    "confirmed_no_effect_before_resend": true,
+    "conflicting_record": true,
+    "inconsistent_budget_blocks_review": true,
+    "invalid_input": true,
+    "lost_response_matching_record": true,
+    "lost_response_unknown": true,
+    "no_decision_or_platform_claim": true,
+    "nominal": true,
+    "original_and_revision_replay": true,
+    "permanent_rejection": true,
+    "persistence_failure": true,
+    "temporary_failure_no_effect": true,
+    "unknown_side_effect": true
+  },
+  "human_approvals": 0,
+  "passed": 16,
+  "platform_execution": "NOT_RUN",
+  "version": "0.5.0"
+}

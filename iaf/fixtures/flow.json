@@ -1,0 +1,17 @@
+{
+  "name": "Order delivery",
+  "pattern": "event",
+  "authentication": {
+    "method": "oauth2"
+  },
+  "transport": {
+    "idempotency": "target",
+    "retry_5xx": true,
+    "retry_4xx": false,
+    "acknowledgement": "after_write"
+  },
+  "mapping": {
+    "decimal_strategy": "half_even",
+    "null_handling": "reject_missing_required"
+  }
+}

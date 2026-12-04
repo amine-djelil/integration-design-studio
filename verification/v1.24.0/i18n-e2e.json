@@ -1,0 +1,29 @@
+{
+ "en": {
+  "lang": "en",
+  "design": "+ Design",
+  "start": "Design from a need",
+  "switch": "en",
+  "notice": "Synthetic case loaded. You can edit it, then save."
+ },
+ "fr": {
+  "lang": "fr",
+  "design": "+ Concevoir",
+  "start": "Concevoir à partir d’un besoin",
+  "title": "IAF Studio — architecture d’intégration",
+  "remembered": "fr",
+  "switch": "fr",
+  "notice": "Cas synthétique chargé. Vous pouvez le modifier puis enregistrer.",
+  "tab": "1 · Besoin"
+ },
+ "review_fr": {
+  "lang": "fr",
+  "back": "← Mes dossiers (conception et revue)",
+  "legend": "1. Dossier",
+  "validity": "✓ Conforme au contrat. Conforme ne veut "
+ },
+ "review_en": {
+  "lang": "en",
+  "back": "← My dossiers (design and review)"
+ }
+}

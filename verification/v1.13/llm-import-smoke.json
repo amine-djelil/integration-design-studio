@@ -1,0 +1,6 @@
+{
+  "evidence_status": "ADVISORY_ONLY",
+  "findings": 1,
+  "human_approval": "NOT_RECORDED",
+  "output": "/mnt/data/iaf-v113-work/llm-import-smoke"
+}

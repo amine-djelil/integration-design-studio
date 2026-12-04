@@ -1,0 +1,7 @@
+IAF Studio (integration-design-studio)
+Copyright 2026 Amine Djelil
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes the FINOS CALM 1.2 JSON schemas (third_party/calm-1.2), Copyright FINOS and its contributors,
+licensed under the Apache License, Version 2.0; see third_party/calm-1.2/LICENSE, NOTICE and PROVENANCE.json.

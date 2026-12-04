@@ -1,0 +1,131 @@
+{
+  "schema": "design-brief/0.1",
+  "id": "agentic-incident-demo",
+  "name": "Diagnostic agentique avec validation humaine (synthétique)",
+  "objective": "Proposer une analyse d’incident par un orchestrateur IA sans permettre à un agent de modifier les systèmes ou d’approuver une décision.",
+  "requirements": [
+    {
+      "id": "trace",
+      "statement": "Tracer toutes les observations, appels aux outils et sorties IA.",
+      "acceptance": "Chaque proposition cite des éléments observables et les inconnues sont conservées."
+    },
+    {
+      "id": "human-gate",
+      "statement": "Interdire toute remédiation sans approbation humaine authentifiée.",
+      "acceptance": "Une recommandation IA ne déclenche pas seule un changement."
+    }
+  ],
+  "participants": [
+    {
+      "id": "requester",
+      "role": "Incident requester"
+    },
+    {
+      "id": "orchestrator",
+      "role": "Conceptual AI orchestrator"
+    },
+    {
+      "id": "tools",
+      "role": "Read-only diagnostic tools"
+    },
+    {
+      "id": "operator",
+      "role": "Human operations owner"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "incident-envelope",
+      "version": "0.1",
+      "sha256": "deb0b83803acf1dc160163bfb0240a4a6fb834c106af53d4e87960a5ccd2cbc1",
+      "format": "synthetic contract; source file pinned in manifest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "intake",
+      "kind": "receive",
+      "source": "requester",
+      "target": "orchestrator",
+      "contract_ids": [
+        "incident-envelope"
+      ],
+      "requirement_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "read-signals",
+      "kind": "invoke",
+      "source": "orchestrator",
+      "target": "tools",
+      "contract_ids": [
+        "incident-envelope"
+      ],
+      "requirement_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "summarize",
+      "kind": "transform",
+      "source": "orchestrator",
+      "target": "orchestrator",
+      "contract_ids": [
+        "incident-envelope"
+      ],
+      "requirement_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "propose",
+      "kind": "emit",
+      "source": "orchestrator",
+      "target": "operator",
+      "contract_ids": [
+        "incident-envelope"
+      ],
+      "requirement_ids": [
+        "trace",
+        "human-gate"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "before": "intake",
+      "after": "read-signals"
+    },
+    {
+      "before": "read-signals",
+      "after": "summarize"
+    },
+    {
+      "before": "summarize",
+      "after": "propose"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "approval-authority",
+      "statement": "Accès lecture seule et décision humaine authentifiée.",
+      "requirement_ids": [
+        "human-gate"
+      ],
+      "capability": "authenticated-human-approval"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "tool-permissions",
+      "question": "Quels outils et périmètres sont strictement en lecture seule ?",
+      "owner": "Security owner"
+    },
+    {
+      "id": "identity-check",
+      "question": "Quel système prouve identité, droits et traçabilité de l’approbateur ?",
+      "owner": "IAM owner"
+    }
+  ]
+}

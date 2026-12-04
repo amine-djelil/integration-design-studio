@@ -1,0 +1,31 @@
+## tools/evaluate_cases.py --output <workdir>
+exit=0
+## tools/qualify.py --output <workdir>
+exit=0
+## tools/check_patterns.py --output <workdir>
+exit=0
+## tools/git_review.py --output <workdir>
+exit=0
+## decision
+exit=0
+## llm-prepare
+exit=0
+## stress
+exit=0
+## rules
+exit=0
+## bench-arch
+exit=0
+## bench-sem
+exit=0
+## bench-tech
+exit=0
+## compose
+exit=0
+## calm
+exit=0
+## new CI steps?
++      - run: python -m iaf knowledge-controls --style erp-sync-api
++      - run: python -m iaf evaluate-decision --source examples/architecture_benchmark/cases/sap-synchronous-order/source.pptx --assessment examples/architecture_benchmark/cases/sap-synchronous-order/assessment.json --file examples/architecture_benchmark/cases/sap-synchronous-order/decision.json --style erp-sync-api --calm --output "${{ runner.temp }}/iaf-style-review"
++      - run: python -m iaf llm-assist-prepare --op challenge --assessment examples/evidence/synthetic-assessment.json --style b2b-file-edi --classification synthetic --output "${{ runner.temp }}/iaf-assist-challenge"
+done

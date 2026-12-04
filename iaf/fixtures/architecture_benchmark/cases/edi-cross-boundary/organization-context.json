@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-11-06",
+  "classification": "synthetic",
+  "decision_sha256": "bedd2339d14856ecb12b341cd004ec724950d50790c1898429e90d3ace2c10de",
+  "id": "org-edi-cross-boundary",
+  "options": [
+    {
+      "facts": [
+        {
+          "author": "FICTIONAL-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.secret_store",
+          "value": "shared_document"
+        }
+      ],
+      "option_id": "risky"
+    },
+    {
+      "facts": [
+        {
+          "author": "FICTIONAL-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.secret_store",
+          "value": "vault"
+        }
+      ],
+      "option_id": "guarded"
+    }
+  ],
+  "organization_id": "benchmark-org",
+  "schema": "organization-design-context/0.1",
+  "scope_facts": [
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.erp_write",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.event_fanout",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.business_validation",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.transco",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.agent_write",
+      "value": false
+    },
+    {
+      "author": "FICTIONAL-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.external_api",
+      "value": true
+    }
+  ]
+}

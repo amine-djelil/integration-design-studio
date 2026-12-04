@@ -1,0 +1,4 @@
+# Windows emulation on v1.32.0 (core.autocrlf=true checkout + cp1252/CRLF text I/O defaults)
+CRLF files in working tree: 1 (iaf/fixtures/documents/spec.eml, committed with CRLF line endings as RFC 5322 requires; byte-identical on every OS)
+Ran 1287 tests in 290.451s
+OK (skipped=7)

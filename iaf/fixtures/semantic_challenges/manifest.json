@@ -1,0 +1,71 @@
+{
+  "schema": "architecture-semantic-mutation-corpus/0.1",
+  "id": "six-domain-rating-challenges",
+  "benchmark_manifest_sha256": "88c5744be7976ee81de3f9c77a8536a428fd9274c9344fe80fa610091a370d80",
+  "organization_pack_sha256": "0d94f9db63868a709f312e2540536b7e72b6734b200f1ac6e4e405dca06a5765",
+  "classification": "synthetic",
+  "source": "MAINTAINER_AUTHORED_MUTATIONS",
+  "cases": [
+    {
+      "case_id": "sap-synchronous-order",
+      "bridge_path": "cases/sap-synchronous-order.json",
+      "bridge_sha256": "2ae69108c1f9d5841f628db68da4ebe860fcef7d11fcec6a01f4c6f319a595b6",
+      "mutate_option": "risky",
+      "mutate_criterion": "identity",
+      "control_criterion": "contract",
+      "injected_assessment": "favorable",
+      "expected_signal": "FAVORABLE_VS_DECLARED_MANDATORY_VIOLATION"
+    },
+    {
+      "case_id": "event-fanout",
+      "bridge_path": "cases/event-fanout.json",
+      "bridge_sha256": "ec62934deede27cdf8afc0ca0872db0c98d980061a77527766d903dc1813b811",
+      "mutate_option": "risky",
+      "mutate_criterion": "distribution",
+      "control_criterion": "visibility",
+      "injected_assessment": "favorable",
+      "expected_signal": "FAVORABLE_VS_DECLARED_MANDATORY_VIOLATION"
+    },
+    {
+      "case_id": "esb-to-ipaas",
+      "bridge_path": "cases/esb-to-ipaas.json",
+      "bridge_sha256": "13454e734a4f15a5435705b1009db46669dc31ac17269b05873151a1680fa12e",
+      "mutate_option": "risky",
+      "mutate_criterion": "business-owner",
+      "control_criterion": "regression",
+      "injected_assessment": "favorable",
+      "expected_signal": "FAVORABLE_VS_DECLARED_MANDATORY_VIOLATION"
+    },
+    {
+      "case_id": "transco-governance",
+      "bridge_path": "cases/transco-governance.json",
+      "bridge_sha256": "62080905d9830029f5de926a2cd93c1b2c4f8ad7c67df0011e8b03ae134ff26c",
+      "mutate_option": "risky",
+      "mutate_criterion": "master",
+      "control_criterion": "latency",
+      "injected_assessment": "favorable",
+      "expected_signal": "FAVORABLE_VS_DECLARED_MANDATORY_VIOLATION"
+    },
+    {
+      "case_id": "agentic-erp-write",
+      "bridge_path": "cases/agentic-erp-write.json",
+      "bridge_sha256": "bbff95accad38a632d532c3c2116745ad87c7ece2b3b76774e262221fb338130",
+      "mutate_option": "risky",
+      "mutate_criterion": "permission",
+      "control_criterion": "audit",
+      "injected_assessment": "favorable",
+      "expected_signal": "FAVORABLE_VS_DECLARED_MANDATORY_VIOLATION"
+    },
+    {
+      "case_id": "edi-cross-boundary",
+      "bridge_path": "cases/edi-cross-boundary.json",
+      "bridge_sha256": "a26fbd440677f74d489416431f7fb684f323046dd994338dcc2c8fac0bd6fbfb",
+      "mutate_option": "risky",
+      "mutate_criterion": "secrets",
+      "control_criterion": "ack",
+      "injected_assessment": "favorable",
+      "expected_signal": "FAVORABLE_VS_DECLARED_MANDATORY_VIOLATION"
+    }
+  ],
+  "independent_expert_reviews": 0
+}

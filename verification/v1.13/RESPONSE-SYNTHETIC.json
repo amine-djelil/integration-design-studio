@@ -1,0 +1,24 @@
+{
+  "findings": [
+    {
+      "id": "synthetic-review-01",
+      "option_id": "sync",
+      "criterion_id": "idempotency",
+      "kind": "ARCHITECTURE_RISK",
+      "observation": "A retry after a lost ERP reply may produce an ambiguous business outcome. This is a hypothesis.",
+      "claim_ids": [
+        "duplicate-a"
+      ],
+      "control_ids": [
+        "idempotency"
+      ],
+      "assumptions": [
+        "A response can be lost after the ERP commits"
+      ],
+      "review_question": "Which owner validates the business idempotency key and reconciliation procedure?",
+      "proposed_verification": "Check ERP upsert and status-query contracts with the owner."
+    }
+  ],
+  "request_sha256": "23fd6cc8a987541783663eeebeddc99aa4ffbd34d45fdf1e5be754305bc2fdcb",
+  "schema": "architecture-llm-response/0.1"
+}

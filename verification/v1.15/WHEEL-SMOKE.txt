@@ -1,0 +1,8 @@
+{
+  "independent_architectural_validation": "NOT_PERFORMED",
+  "output": "/mnt/data/iaf-v115-work/wheel-benchmark",
+  "software_check": "MATCH",
+  "synthetic_cases": 6,
+  "synthetic_checks": 39,
+  "synthetic_matches": 39
+}

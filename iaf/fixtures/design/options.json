@@ -1,0 +1,76 @@
+{
+  "schema": "design-options/0.1",
+  "brief_sha256": "6fc10be240597130064a3af9405ea412552a0a395ba78f14e59c249500861329",
+  "question": "Where should command delivery and duplicate reconciliation be coordinated?",
+  "criteria": [
+    {
+      "id": "response-coupling",
+      "description": "Coupling to ERP availability"
+    },
+    {
+      "id": "recovery",
+      "description": "Recovery responsibility and traceability"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "event-orchestration",
+      "title": "Event-driven orchestration",
+      "description": "Receive events and coordinate delivery and reconciliation.",
+      "benefits": [
+        "Producer can remain decoupled from ERP response time."
+      ],
+      "drawbacks": [
+        "Requires explicit backlog and reconciliation operations."
+      ],
+      "assumptions": [
+        "A durable event channel and owners can be provided."
+      ],
+      "assessments": [
+        {
+          "criterion_id": "response-coupling",
+          "assessment": "favorable",
+          "rationale": "The producer does not wait for final ERP processing."
+        },
+        {
+          "criterion_id": "recovery",
+          "assessment": "uncertain",
+          "rationale": "Ownership and operational procedures still require review."
+        }
+      ]
+    },
+    {
+      "id": "direct-request",
+      "title": "Direct request and response",
+      "description": "The producer invokes delivery synchronously.",
+      "benefits": [
+        "Immediate transport response is visible to the producer."
+      ],
+      "drawbacks": [
+        "Producer must handle ERP unavailability and ambiguous outcomes."
+      ],
+      "assumptions": [
+        "The producer can implement recovery and correlation."
+      ],
+      "assessments": [
+        {
+          "criterion_id": "response-coupling",
+          "assessment": "unfavorable",
+          "rationale": "Producer waits for the downstream call."
+        },
+        {
+          "criterion_id": "recovery",
+          "assessment": "uncertain",
+          "rationale": "A timeout still does not prove whether ERP wrote the command."
+        }
+      ]
+    }
+  ],
+  "proposed_option": "event-orchestration",
+  "consequences": [
+    "Assign delivery and reconciliation ownership before implementation."
+  ],
+  "revisit_when": [
+    "Producer requires a confirmed business result within a strict synchronous deadline."
+  ]
+}

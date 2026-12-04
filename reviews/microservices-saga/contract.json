@@ -1,0 +1,21 @@
+{
+  "schema": "synthetic-contract/0.1",
+  "id": "order-event",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "correlation_id",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

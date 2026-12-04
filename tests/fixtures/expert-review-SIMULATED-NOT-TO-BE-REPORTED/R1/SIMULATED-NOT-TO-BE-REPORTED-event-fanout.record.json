@@ -1,0 +1,53 @@
+{
+  "attribution": "ANONYMOUS",
+  "case_id": "event-fanout",
+  "findings": [
+    {
+      "evidence": "organization-pack P-FANOUT; slide 2 consumers",
+      "id": "f1",
+      "matched_iaf_items": [],
+      "option_id": "option-a",
+      "severity": "blocking",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Chaining consumers contradicts P-FANOUT for three independent subscribers"
+    },
+    {
+      "evidence": "brief unknown-1",
+      "id": "f2",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "major",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Ordering per business object is not stated"
+    },
+    {
+      "evidence": "brief: contracts",
+      "id": "f3",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "minor",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Schema compatibility policy missing"
+    }
+  ],
+  "iaf_item_judgements": [],
+  "independence_declared": true,
+  "option_verdicts": [
+    {
+      "option_id": "option-a",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REJECT"
+    },
+    {
+      "option_id": "option-b",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REVISION"
+    }
+  ],
+  "organization": "SIMULATED — NOT TO BE REPORTED",
+  "preferred_option": "option-b",
+  "result_sha256": "PINNED_BY_MAINTAINER_AFTER_SUBMISSION",
+  "review_minutes": 20,
+  "reviewed_before_iaf_outputs": true,
+  "reviewed_on": "2026-11-10",
+  "reviewer_id": "R1",
+  "reviewer_role": "SIMULATED reviewer — NOT TO BE REPORTED",
+  "schema": "expert-review-record/0.1"
+}

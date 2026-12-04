@@ -1,0 +1,135 @@
+{
+  "modules": 18,
+  "tests": 377,
+  "passed_modules": 18,
+  "failed_modules": [],
+  "by_module": [
+    {
+      "module": "tests.test_architecture_assessment",
+      "passed": true,
+      "count": 21,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 21 tests in 0.941s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_behavior",
+      "passed": true,
+      "count": 36,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 36 tests in 5.601s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_boundaries",
+      "passed": true,
+      "count": 18,
+      "reason": "rerun with documented test module import path",
+      "tail": "----------------------------------------------------------------------\nRan 18 tests in 1.487s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_calm",
+      "passed": true,
+      "count": 9,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 9 tests in 32.431s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_composition",
+      "passed": true,
+      "count": 12,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 12 tests in 0.208s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_context_rule_corpus",
+      "passed": true,
+      "count": 13,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 13 tests in 0.048s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_context_rules",
+      "passed": true,
+      "count": 27,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 27 tests in 1.012s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_decision_evaluation",
+      "passed": true,
+      "count": 24,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 24 tests in 0.930s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_design",
+      "passed": true,
+      "count": 25,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 25 tests in 1.759s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_design_review",
+      "passed": true,
+      "count": 32,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 32 tests in 9.867s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_framework",
+      "passed": true,
+      "count": 67,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 67 tests in 17.687s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_git_review",
+      "passed": true,
+      "count": 16,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 16 tests in 1.871s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_guided_policy",
+      "passed": true,
+      "count": 28,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 28 tests in 4.623s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_patterns",
+      "passed": true,
+      "count": 14,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 14 tests in 0.209s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_pilot",
+      "passed": true,
+      "count": 18,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 18 tests in 23.789s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_qualification",
+      "passed": true,
+      "count": 8,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 8 tests in 1.088s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_studio_composition",
+      "passed": true,
+      "count": 4,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 4 tests in 7.859s\n\nOK\n"
+    },
+    {
+      "module": "tests.test_web",
+      "passed": true,
+      "count": 5,
+      "reason": null,
+      "tail": "----------------------------------------------------------------------\nRan 5 tests in 7.043s\n\nOK\n"
+    }
+  ],
+  "import_note": "One historical module imports test_framework from tests directory; rerun with PYTHONPATH=tests:. succeeded. First failed attempt retained in logs."
+}

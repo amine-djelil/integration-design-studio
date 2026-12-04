@@ -1,0 +1,92 @@
+{
+  "as_of": "2026-11-06",
+  "classification": "synthetic",
+  "decision_sha256": "db42dcffb922cb7a30c0532adf65ed88265e631a4eeb73e352c7a0552f0fc376",
+  "id": "SYNTHETIC-ORG-CONTEXT",
+  "options": [
+    {
+      "facts": [
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.ack_semantics",
+          "value": "http_200_implies_business_success"
+        },
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.business_validation_owner",
+          "value": "integration_platform"
+        },
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.mapping_scope",
+          "value": "technical_only"
+        },
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.integration_mode",
+          "value": "synchronous"
+        }
+      ],
+      "option_id": "sync"
+    },
+    {
+      "facts": [
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.ack_semantics",
+          "value": "technical_and_business_distinct"
+        },
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.business_validation_owner",
+          "value": "source_application"
+        },
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.mapping_scope",
+          "value": "technical_only"
+        },
+        {
+          "author": "SYNTHETIC-ARCHITECT",
+          "basis": "design_declaration",
+          "claim_ids": [],
+          "facet": "design.integration_mode",
+          "value": "asynchronous"
+        }
+      ],
+      "option_id": "durable"
+    }
+  ],
+  "organization_id": "demo-architecture-lab",
+  "schema": "organization-design-context/0.1",
+  "scope_facts": [
+    {
+      "author": "SYNTHETIC-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.region",
+      "value": "AMER"
+    },
+    {
+      "author": "SYNTHETIC-BA",
+      "basis": "human_declaration",
+      "claim_ids": [],
+      "facet": "context.project_id",
+      "value": "DEMO-ERP"
+    }
+  ]
+}

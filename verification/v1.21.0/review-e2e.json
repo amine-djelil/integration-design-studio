@@ -1,0 +1,46 @@
+{
+ "init_notice": "",
+ "example_loaded": "Cas EDI fictif chargé, avec règles et détails de conception. Exécutez la revue pour générer les livrables.",
+ "v119_controls_present": true,
+ "default_stats": [
+  "StatutREVISION_REQUIRED",
+  "Option examinéesync",
+  "Risques relevés5",
+  "Lacunes HLD / DD8",
+  "EmpreintesFournies par l’auteur",
+  "Éléments issus du LLM0"
+ ],
+ "repin_notice": "3 empreinte(s) recalculée(s) ; le recalcul sera consigné dans le dossier (pin_mode STUDIO_REPINNED). Aucune approbation ni validation n’en découle.",
+ "repin_count": 3,
+ "repinned_stats": [
+  "StatutREVISION_REQUIRED",
+  "Option examinéesync",
+  "Risques relevés5",
+  "Lacunes HLD / DD8",
+  "EmpreintesRecalculées par le Studio (3)",
+  "Éléments issus du LLM0"
+ ],
+ "decision_report_has_annex": true,
+ "source_mismatch_confirm_asked": true,
+ "source_sha_untouched_after_refusal": true,
+ "source_repin_after_confirm": true,
+ "prompt_fenced": true,
+ "redact_term": "general",
+ "assist_notice": "Prompt préparé (extract, SHA bb9066a883d7…). Aucun appel réseau effectué ; collez la réponse du modèle ci-dessous.",
+ "banner_classification": "synthetic",
+ "redacted_prompt_hides_term": true,
+ "restricted_refused_without_confirm": true,
+ "restricted_prepared_after_confirm": true,
+ "assist_validate_notice": "Réponse validée : propositions affichées. Rien n’a été ajouté au dossier.",
+ "assist_result_has_value_column": true,
+ "assist_apply_notice": "1 proposition(s) ajoutée(s) au brouillon comme déclarations à qualifier ; leur origine (modèle) sera consignée dans le dossier. Attention : 1 affirmation(s) ont une citation qui ne contient pas la valeur proposée — à confronter à la slide. Sujet, périmètre et responsable des contrôles proposés restent à compléter.",
+ "apply_warns_value_not_in_quote": true,
+ "llm_stats": [
+  "StatutREVISION_REQUIRED",
+  "Option examinéesync",
+  "Risques relevés5",
+  "Lacunes HLD / DD8",
+  "EmpreintesRecalculées par le Studio (4)",
+  "Éléments issus du LLM1"
+ ]
+}

@@ -1,0 +1,201 @@
+{
+  "schema": "iaf-evaluation-case/0.1",
+  "id": "18-cancellation",
+  "title": "Annulation avec identité métier stable",
+  "classification": "synthetic",
+  "input": {
+    "schema": "pilot-input/1.0",
+    "objective": "CAS FICTIF : Annulation avec identité métier stable ; garanties, contrats et erreurs à qualifier avant production.",
+    "values": {
+      "source": "Producteur fictif 18-cancellation",
+      "target": "Destinataire fictif 18-cancellation",
+      "business_object": "Annulation avec identité métier stable",
+      "acceptance": "Le payload conforme est transmis sans altération du sens déclaré et un rejeu de même identité et contenu ne crée pas de second effet.",
+      "response_required": true,
+      "deadline_ms": 30000,
+      "peak_per_minute": 120,
+      "contract": {
+        "id": "18-cancellation",
+        "version": "1.0",
+        "format": "JSON subset",
+        "document": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "operation": {
+              "type": "string",
+              "const": "cancel"
+            }
+          },
+          "required": [
+            "id",
+            "revision",
+            "operation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "transformation_required": true,
+      "idempotency_owner": "Responsable fictif destinataire",
+      "idempotency_mechanism": "Unicité atomique déclarée par id + revision et comparaison du contenu ; réalisation à qualifier.",
+      "idempotency_verification": "Même identité et contenu : un effet ; identité identique avec contenu différent : conflit ; réponse perdue : rapprochement.",
+      "preferred_pattern": "request-response"
+    },
+    "behavior_values": {
+      "timeout_ms": 5000,
+      "max_attempts": 3,
+      "retry_delay_ms": 1000,
+      "correlation_key": "id",
+      "correlation_owner": "Synthetic integration owner",
+      "reconciliation_owner": "Synthetic ERP owner",
+      "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+      "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+      "receipt_boundary": "after_business_success",
+      "durability_mechanism": null
+    },
+    "quality": {
+      "security_model": "Identités techniques distinctes ; authentification et droits à qualifier avant production.",
+      "data_owner": "Responsable métier fictif de Annulation avec identité métier stable",
+      "operations_owner": "Équipe fictive intégration ; supervision, alerte et réconciliation documentées.",
+      "availability_target": "Objectif de disponibilité à valider ; ne pas déclarer de garantie système.",
+      "data_retention": "Données synthétiques sans identifiants personnels ; conservation limitée au pilote.",
+      "cost_assumptions": "120 messages/minute ; consommation et capacité à mesurer sur une cible réelle.",
+      "rollout_plan": "Tester nominal, rejets, doublons et réponse perdue ; bascule et retour arrière à approuver."
+    },
+    "profile": null,
+    "classification": "synthetic",
+    "samples": [
+      {
+        "label": "Valide",
+        "payload": {
+          "id": "CAN-1",
+          "revision": 2,
+          "operation": "cancel"
+        },
+        "expected_valid": true,
+        "expected_output": {
+          "reference": "CAN-1",
+          "version": 2,
+          "action": "cancel"
+        }
+      },
+      {
+        "label": "Identité obligatoire absente",
+        "payload": {
+          "revision": 2,
+          "operation": "cancel"
+        },
+        "expected_valid": false,
+        "expected_output": null
+      }
+    ],
+    "policies": [],
+    "mapping": [
+      {
+        "source": "id",
+        "target": "reference",
+        "op": "copy"
+      },
+      {
+        "source": "revision",
+        "target": "version",
+        "op": "copy"
+      },
+      {
+        "source": "operation",
+        "target": "action",
+        "op": "copy"
+      }
+    ],
+    "mapping_owner": "Responsable fictif données",
+    "output_contract": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "action": {
+          "type": "string",
+          "const": "cancel"
+        }
+      },
+      "required": [
+        "reference",
+        "version",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "source_document": null
+  },
+  "traces": [
+    {
+      "name": "nominal",
+      "events": [
+        "valid",
+        "business_success"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    },
+    {
+      "name": "rejet données",
+      "events": [
+        "invalid"
+      ],
+      "expected_state": "REJECTED",
+      "expected_business_success": false
+    },
+    {
+      "name": "effet inconnu",
+      "events": [
+        "valid",
+        "response_lost",
+        "inconclusive"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    }
+  ],
+  "faults": [
+    {
+      "name": "absence sécurité",
+      "path": [
+        "quality",
+        "security_model"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "absence rapprochement",
+      "path": [
+        "behavior_values",
+        "reconciliation_strategy"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    }
+  ],
+  "expected_mode": "Partial",
+  "expected_ready_for_human_review": true,
+  "expected_business_approval": "NOT_RECORDED",
+  "business_validation": "NOT_RUN",
+  "limitations": [
+    "This case tests one delivery; nested objects and arrays are copied, not iterated or aggregated.",
+    "Fixture destination is synthetic, not a platform certification."
+  ],
+  "lab_identity": [
+    "id",
+    "revision"
+  ]
+}

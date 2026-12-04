@@ -1,0 +1,8 @@
+Order integration notes (synthetic)
+
+Orders flow from the web shop to the ERP over HTTPS.
+The ERP acknowledges each order within 2 seconds.
+
+Stock levels are published hourly to the warehouse.
+
+Les commandes reçues à Zürich sont traitées la nuit.

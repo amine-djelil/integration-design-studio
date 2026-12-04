@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  "1. Context and scope",
+  "2. Components and responsibilities",
+  "3. Interfaces and flows",
+  "4. Data and interface contracts",
+  "5. Security and data protection",
+  "6. Operations: reliability and observability",
+  "7. Non-functional requirements and qualities",
+  "8. Governance and open points"
+ ],
+ "demo_valid": true,
+ "preview_all_gaps": 16,
+ "security_claims": [
+  "api"
+ ],
+ "service_owner_prefilled": "sap-owner",
+ "preview_gaps": [
+  "criterion acceptance",
+  "criterion idempotency",
+  "domain security (open point)",
+  "domain privacy",
+  "domain reliability",
+  "domain observability",
+  "domain performance",
+  "domain governance",
+  "unknown ack-semantics — Does the partner expect ERP confirmation or only reliable reception? (business-owner)"
+ ],
+ "stale_before_repin": true,
+ "pinned": true,
+ "valid_after_repin": true,
+ "run_notice": "Review saved locally. Status REVISION_REQUIRED; human approval not recorded.",
+ "hld_has_component": true,
+ "hld_has_security": true,
+ "dd_has_error_handling": true,
+ "dd_keeps_gap": true
+}

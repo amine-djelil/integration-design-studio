@@ -1,0 +1,53 @@
+{
+  "attribution": "ANONYMOUS",
+  "case_id": "sap-synchronous-order",
+  "findings": [
+    {
+      "evidence": "slide 2 response",
+      "id": "f1",
+      "matched_iaf_items": [],
+      "option_id": "option-b",
+      "severity": "blocking",
+      "statement": "SIMULATED — NOT TO BE REPORTED: A 200 response is not a business commit; status must be explicit"
+    },
+    {
+      "evidence": "slide 2 identity-a / identity-b",
+      "id": "f2",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "major",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Idempotency key undecided between two candidates"
+    },
+    {
+      "evidence": "brief: none",
+      "id": "f3",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "major",
+      "statement": "SIMULATED — NOT TO BE REPORTED: No timeout and retry budget for the ERP call"
+    }
+  ],
+  "iaf_item_judgements": [],
+  "independence_declared": true,
+  "option_verdicts": [
+    {
+      "option_id": "option-a",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "ACCEPT"
+    },
+    {
+      "option_id": "option-b",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REJECT"
+    }
+  ],
+  "organization": "SIMULATED — NOT TO BE REPORTED",
+  "preferred_option": "option-a",
+  "result_sha256": "PINNED_BY_MAINTAINER_AFTER_SUBMISSION",
+  "review_minutes": 20,
+  "reviewed_before_iaf_outputs": true,
+  "reviewed_on": "2026-11-10",
+  "reviewer_id": "R2",
+  "reviewer_role": "SIMULATED reviewer — NOT TO BE REPORTED",
+  "schema": "expert-review-record/0.1"
+}

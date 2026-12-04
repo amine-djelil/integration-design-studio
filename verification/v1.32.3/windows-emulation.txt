@@ -1,0 +1,3 @@
+# Windows emulation on v1.32.3 (core.autocrlf=true checkout + cp1252/CRLF text defaults + zipfile create_system=0)
+Ran 1333 tests in 347.507s
+OK (skipped=7)

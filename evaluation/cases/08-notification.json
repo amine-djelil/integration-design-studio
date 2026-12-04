@@ -1,0 +1,165 @@
+{
+  "schema": "iaf-evaluation-case/0.1",
+  "id": "08-notification",
+  "title": "Notification avec horodatage zoné",
+  "classification": "synthetic",
+  "input": {
+    "schema": "pilot-input/1.0",
+    "objective": "CAS FICTIF : Notification avec horodatage zoné ; garanties, contrats et erreurs à qualifier avant production.",
+    "values": {
+      "source": "Producteur fictif 08-notification",
+      "target": "Destinataire fictif 08-notification",
+      "business_object": "Notification avec horodatage zoné",
+      "acceptance": "Le payload conforme est transmis sans altération du sens déclaré et un rejeu de même identité et contenu ne crée pas de second effet.",
+      "response_required": false,
+      "deadline_ms": 30000,
+      "peak_per_minute": 120,
+      "contract": {
+        "id": "08-notification",
+        "version": "1.0",
+        "format": "JSON subset",
+        "document": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "occurred_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "CREATED",
+                "UPDATED"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "occurred_at",
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "transformation_required": false,
+      "idempotency_owner": "Responsable fictif destinataire",
+      "idempotency_mechanism": "Unicité atomique déclarée par id et comparaison du contenu ; réalisation à qualifier.",
+      "idempotency_verification": "Même identité et contenu : un effet ; identité identique avec contenu différent : conflit ; réponse perdue : rapprochement.",
+      "preferred_pattern": "durable-async"
+    },
+    "behavior_values": {
+      "timeout_ms": 5000,
+      "max_attempts": 3,
+      "retry_delay_ms": 1000,
+      "correlation_key": "id",
+      "correlation_owner": "Synthetic integration owner",
+      "reconciliation_owner": "Synthetic ERP owner",
+      "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+      "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+      "receipt_boundary": "after_durable_persist",
+      "durability_mechanism": "File locale durable à qualifier sur plateforme"
+    },
+    "quality": {
+      "security_model": "Identités techniques distinctes ; authentification et droits à qualifier avant production.",
+      "data_owner": "Responsable métier fictif de Notification avec horodatage zoné",
+      "operations_owner": "Équipe fictive intégration ; supervision, alerte et réconciliation documentées.",
+      "availability_target": "Objectif de disponibilité à valider ; ne pas déclarer de garantie système.",
+      "data_retention": "Données synthétiques sans identifiants personnels ; conservation limitée au pilote.",
+      "cost_assumptions": "120 messages/minute ; consommation et capacité à mesurer sur une cible réelle.",
+      "rollout_plan": "Tester nominal, rejets, doublons et réponse perdue ; bascule et retour arrière à approuver."
+    },
+    "profile": null,
+    "classification": "synthetic",
+    "samples": [
+      {
+        "label": "Valide",
+        "payload": {
+          "id": "N-1",
+          "occurred_at": "2026-11-01T10:00:00Z",
+          "kind": "CREATED"
+        },
+        "expected_valid": true,
+        "expected_output": null
+      },
+      {
+        "label": "Identité obligatoire absente",
+        "payload": {
+          "occurred_at": "2026-11-01T10:00:00Z",
+          "kind": "CREATED"
+        },
+        "expected_valid": false,
+        "expected_output": null
+      }
+    ],
+    "policies": [],
+    "mapping": [],
+    "mapping_owner": null,
+    "output_contract": null,
+    "source_document": null
+  },
+  "traces": [
+    {
+      "name": "nominal",
+      "events": [
+        "valid",
+        "persisted",
+        "business_success"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    },
+    {
+      "name": "rejet données",
+      "events": [
+        "invalid"
+      ],
+      "expected_state": "REJECTED",
+      "expected_business_success": false
+    },
+    {
+      "name": "effet inconnu",
+      "events": [
+        "valid",
+        "persisted",
+        "response_lost",
+        "inconclusive"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    }
+  ],
+  "faults": [
+    {
+      "name": "absence sécurité",
+      "path": [
+        "quality",
+        "security_model"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "absence rapprochement",
+      "path": [
+        "behavior_values",
+        "reconciliation_strategy"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    }
+  ],
+  "expected_mode": "Partial",
+  "expected_ready_for_human_review": true,
+  "expected_business_approval": "NOT_RECORDED",
+  "business_validation": "NOT_RUN",
+  "limitations": [
+    "This case tests one delivery; nested objects and arrays are copied, not iterated or aggregated.",
+    "Fixture destination is synthetic, not a platform certification."
+  ],
+  "lab_identity": [
+    "id"
+  ]
+}

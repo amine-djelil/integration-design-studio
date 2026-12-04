@@ -1,0 +1,1 @@
+{"id":"synthetic-order","objective":"Route an order to an ERP with duplicate protection.","schema":"intake/0.1"}

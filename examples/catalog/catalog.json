@@ -1,0 +1,6 @@
+{
+  "schema": "catalog/1.0", "owner": "synthetic-example",
+  "sources": [{"id": "example-design", "version": "1", "path": "source.txt",
+    "origin": "synthetic://order-delivery/specification", "classification": "synthetic"}],
+  "rulesets": ["rules.json"]
+}

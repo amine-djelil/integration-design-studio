@@ -1,0 +1,8 @@
+{
+ "expected": "IDENTICAL_UNDER_CURRENT_ENGINE",
+ "list_label": "Synthetic order creationv1 · Partial",
+ "load_notice": "Version 1 loaded. Changes create a new review.",
+ "replay_text": "Result produced by an earlier engine version; the current version recomputes it identically. You can decide on this dossier.",
+ "rerun_offered": true,
+ "decision_form_hidden": false
+}

@@ -1,0 +1,4 @@
+SYNTHETIC PLATFORM PROFILE — not a statement about actual Apache Camel behavior.
+For the simulated-camel design context in this demonstration, require the declared
+mapping null policy reject_missing_required. This checks a declared capability
+profile boundary, not a native runtime implementation.

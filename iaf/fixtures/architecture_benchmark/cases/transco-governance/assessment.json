@@ -1,0 +1,156 @@
+{
+  "claims": [
+    {
+      "attribute": "source-of-truth",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "master | source-of-truth | governed_catalog | boundary=mapping-boundary",
+          "slide": 2
+        }
+      ],
+      "id": "master",
+      "scope": {
+        "boundary": "mapping-boundary",
+        "country": "XX",
+        "flow": "transco",
+        "phase": "TO_BE"
+      },
+      "subject": "transco",
+      "value": "governed_catalog"
+    },
+    {
+      "attribute": "lookup-requirement",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "latency | lookup-requirement | local_low_latency | boundary=mapping-boundary",
+          "slide": 2
+        }
+      ],
+      "id": "latency",
+      "scope": {
+        "boundary": "mapping-boundary",
+        "country": "XX",
+        "flow": "transco",
+        "phase": "TO_BE"
+      },
+      "subject": "transco",
+      "value": "local_low_latency"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "master",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address master?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Message Transformation",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Messaging Patterns Overview - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "source-of-truth",
+          "scope": {
+            "boundary": "mapping-boundary",
+            "country": "XX",
+            "flow": "transco",
+            "phase": "TO_BE"
+          },
+          "subject": "transco"
+        }
+      ],
+      "title": "Qualify master"
+    },
+    {
+      "id": "approval",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address approval?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Message Transformation",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Messaging Patterns Overview - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "change-approval",
+          "scope": {
+            "boundary": "mapping-boundary",
+            "country": "XX",
+            "flow": "transco",
+            "phase": "TO_BE"
+          },
+          "subject": "transco"
+        }
+      ],
+      "title": "Qualify approval"
+    },
+    {
+      "id": "latency",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P2",
+      "question": "How does the design address latency?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Microsoft"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "When to use this pattern",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Queue-Based Load Leveling pattern - Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "lookup-requirement",
+          "scope": {
+            "boundary": "mapping-boundary",
+            "country": "XX",
+            "flow": "transco",
+            "phase": "TO_BE"
+          },
+          "subject": "transco"
+        }
+      ],
+      "title": "Qualify latency"
+    }
+  ],
+  "id": "assess-transco-governance",
+  "notes": "Scenario deliberately contains omissions or divergent claims.",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "3c7e1b72606f8524ab9811d75250aa5fa2f0ff942a8feb719b05c47d44342b67",
+  "title": "Code mapping (transco): ownership and source of truth"
+}

@@ -1,0 +1,39 @@
+{
+ "before": {
+  "chain": "EMPTY",
+  "chain_text": "Record chain (SHA-256): EMPTY",
+  "heads": [],
+  "text": "Decision recordsRecord chain (SHA-256): EMPTYNo decision record.",
+  "alert": null,
+  "canonical": 0
+ },
+ "en": {
+  "chain": "INTACT",
+  "chain_text": "Record chain (SHA-256): INTACT · every record is unchanged since it was written.",
+  "heads": [
+   "Decision record #1 · defer · 2026-11-12 20:28:49 · declared by root"
+  ],
+  "text": "Decision recordsRecord chain (SHA-256): INTACT · every record is unchanged since it was written.Decision record #1 · defer · 2026-11-12 20:28:49 · declared by rootversion 1 · run run-b0ec0e592854a84daf61ef48DECLARED_NOT_AUTHENTICATED · declared, not authenticated: IAF authenticates nobody and approves nothing.To sign this record, run on your computer (the application never handles private keys): iaf decision-sign --root /tmp/iaf-studio-decision-e2e-2gng5j --dossier p-41e4f928d8604c1ea6e666d59c5eee46 --record 1 --key ~/.ssh/id_ed25519 --principal you@example · SHA-256 of the bytes to sign: 43e713c9a4cf0c07fad7d077bcc5e461419acbf4d46c1a019cb308b15419ea79Rationale: Synthetic e2e rationale.",
+  "alert": null,
+  "canonical": 1
+ },
+ "fr": {
+  "chain": "INTACT",
+  "chain_text": "Chaîne des enregistrements (SHA-256) : INTACT · chaque enregistrement est inchangé depuis son écriture.",
+  "heads": [
+   "Enregistrement de décision #1 · defer · 2026-11-12 20:28:49 · déclaré par root"
+  ],
+  "text": "Enregistrements de décisionChaîne des enregistrements (SHA-256) : INTACT · chaque enregistrement est inchangé depuis son écriture.Enregistrement de décision #1 · defer · 2026-11-12 20:28:49 · déclaré par rootversion 1 · exécution run-b0ec0e592854a84daf61ef48DECLARED_NOT_AUTHENTICATED · déclaré, non authentifié : IAF n’authentifie personne et n’approuve rien.Pour signer cet enregistrement, lancez sur votre ordinateur (l’application ne manipule jamais de clé privée) : iaf decision-sign --root /tmp/iaf-studio-decision-e2e-2gng5j --dossier p-41e4f928d8604c1ea6e666d59c5eee46 --record 1 --key ~/.ssh/id_ed25519 --principal you@example · SHA-256 des octets à signer : 43e713c9a4cf0c07fad7d077bcc5e461419acbf4d46c1a019cb308b15419ea79Justification : Synthetic e2e rationale.",
+  "alert": null,
+  "canonical": 1
+ },
+ "broken": {
+  "chain": "BROKEN",
+  "chain_text": "Record chain (SHA-256): BROKEN",
+  "heads": [],
+  "text": "Decision recordsRecord chain (SHA-256): BROKENWarning: the decision record chain is BROKEN at record #1. A record was modified, removed or reordered after it was written. Only the records before it are shown, and no decision can be recorded until the dossier is restored from a backup.No decision record.",
+  "alert": "Warning: the decision record chain is BROKEN at record #1. A record was modified, removed or reordered after it was written. Only the records before it are shown, and no decision can be recorded until the dossier is restored from a backup.",
+  "canonical": 1
+ }
+}
+OK ui_studio_decision_e2e

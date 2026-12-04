@@ -1,0 +1,50 @@
+{
+ "ids": {
+  "design_decided": "p-bb9fbc238d304fd0ac0d953d2477379e",
+  "design_archived": "p-169b3aacf30d41b68badd805081a0dd0",
+  "design_from_review": "p-b2179a1e8d174a03bd574aced9b31511",
+  "review_full": "r-4c1a2e863b772d7d3c8bec28",
+  "review_from_design": "r-2d72343e9acef76186435b5f",
+  "review_archived": "r-e07f21f3c216be85d8baabb8"
+ },
+ "banner": "6 dossier(s) from an earlier version are read-only until they are migrated.Close the application, then run: iaf migrate-dossiers --root <root> --dry-run → --apply (backup, replay before and after, reversible with --rollback).",
+ "legacy_rows": [
+  "Design · v1 · Partial · ↳ derived from a review · read-only until migrated",
+  "Review · REVISION_REQUIRED · ↳ derived from a design · read-only until migrated",
+  "Review · REVISION_REQUIRED · read-only until migrated",
+  "Design · v2 · Partial · read-only until migrated"
+ ],
+ "legacy_review_panel": "Review decision and minutesRecorded as a declaration by your local account: IAF authenticates nobody and approves nothing. The review is recomputed first and the record pins its exact result.Decision recordsRecord chain (SHA-256): EMPTYNo decision or minutes recorded for this review.This review is stored in the layout of an earlier version: read-only until it is migrated (iaf migrate-dossiers).",
+ "migration": {
+  "status": "MIGRATED",
+  "counts": {
+   "design": 3,
+   "dossiers": 6,
+   "migrated": 6,
+   "review": 3,
+   "verified": 6
+  }
+ },
+ "banner_after": null,
+ "opened_project": "p-bb9fbc238d304fd0ac0d953d2477379e",
+ "rows_after": [
+  "Design · v1 · Partial · ↳ derived from a review",
+  "Review · REVISION_REQUIRED · ↳ derived from a design",
+  "Review · REVISION_REQUIRED",
+  "Design · v2 · Partial"
+ ],
+ "records_before": 0,
+ "notice": "Record saved (declared, not authenticated).",
+ "records": [
+  "Decision record #1 · approve_with_exceptions · 2026-11-12 10:20:55 · declared by root"
+ ],
+ "api": {
+  "approval": "DECLARED_NOT_AUTHENTICATED",
+  "schema": "iaf-dossier-decision/0.1",
+  "conditions": [
+   "Document the acknowledgement contract",
+   "Name the ERP owner"
+  ]
+ }
+}
+OK ui_dossier_store_e2e

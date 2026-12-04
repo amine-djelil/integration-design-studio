@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ENT-001",
+    "version": "0.1.0",
+    "scope": "organization",
+    "organization": "EXAMPLE_ONLY",
+    "status": "draft",
+    "kind": "internal_convention",
+    "title": "Use the approved gateway for the relevant exchanges",
+    "owner_role": "architecture",
+    "layers": [
+      "tool",
+      "governance"
+    ],
+    "applicability": {
+      "mode": "explicit_profile",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "internal:policy/TO_DEFINE",
+        "version": "TO_DEFINE",
+        "locator": "TO_DEFINE",
+        "relationship": "internal_policy",
+        "interpretation": "Fictional example to be replaced by a real approved policy.",
+        "verified_on": null
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Review by a distinct person and server-side permission check"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  }
+]

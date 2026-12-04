@@ -1,0 +1,16 @@
+{
+  "schema": "behavior-answers/0.1",
+  "intake_sha256": "60bd109e9ddde753aad332ca890f1013517c4c735bba1714ea4c2ce35ae88af5",
+  "values": {
+    "timeout_ms": 5000,
+    "max_attempts": 3,
+    "retry_delay_ms": 1000,
+    "correlation_key": "order_id + revision",
+    "correlation_owner": "Synthetic integration owner",
+    "reconciliation_owner": "Synthetic ERP owner",
+    "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+    "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+    "receipt_boundary": "after_durable_persist",
+    "durability_mechanism": "Proposed durable channel; persistence acknowledgement must precede receipt. Not qualified on a platform."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "governed-catalog/0.1",
+  "id": "generic-draft-policies",
+  "version": "0.1",
+  "owner": "architecture",
+  "files": [
+    "generic-rules.json"
+  ]
+}

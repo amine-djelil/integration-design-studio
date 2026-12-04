@@ -1,0 +1,9 @@
+{
+  "schema": "synthetic-command/1.0",
+  "fields": {
+    "order_id": "string",
+    "revision": "integer",
+    "lines": "array"
+  },
+  "note": "Synthetic teaching contract, not an ERP specification"
+}

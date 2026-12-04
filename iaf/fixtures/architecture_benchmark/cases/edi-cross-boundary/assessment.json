@@ -1,0 +1,194 @@
+{
+  "claims": [
+    {
+      "attribute": "transport",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "mft | transport | mft | boundary=partner-boundary",
+          "slide": 2
+        }
+      ],
+      "id": "mft",
+      "scope": {
+        "boundary": "partner-boundary",
+        "country": "XX",
+        "flow": "edi-orders",
+        "phase": "TO_BE"
+      },
+      "subject": "edi-orders",
+      "value": "mft"
+    },
+    {
+      "attribute": "transport",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "api | transport | rest | boundary=platform-to-erp",
+          "slide": 2
+        }
+      ],
+      "id": "api",
+      "scope": {
+        "boundary": "platform-to-erp",
+        "country": "XX",
+        "flow": "edi-orders",
+        "phase": "TO_BE"
+      },
+      "subject": "edi-orders",
+      "value": "rest"
+    },
+    {
+      "attribute": "edi-format",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "format | edi-format | edi_850 | boundary=partner-boundary",
+          "slide": 2
+        }
+      ],
+      "id": "format",
+      "scope": {
+        "boundary": "partner-boundary",
+        "country": "XX",
+        "flow": "edi-orders",
+        "phase": "TO_BE"
+      },
+      "subject": "edi-orders",
+      "value": "edi_850"
+    },
+    {
+      "attribute": "secret-storage",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "secret | secret-storage | shared_document | boundary=external-api",
+          "slide": 2
+        }
+      ],
+      "id": "secret",
+      "scope": {
+        "boundary": "external-api",
+        "country": "XX",
+        "flow": "edi-orders",
+        "phase": "TO_BE"
+      },
+      "subject": "edi-orders",
+      "value": "shared_document"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "transport",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address transport?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Publish-Subscribe Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Publish-Subscribe Channel - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "transport",
+          "scope": {
+            "boundary": "partner-boundary",
+            "country": "XX",
+            "flow": "edi-orders",
+            "phase": "TO_BE"
+          },
+          "subject": "edi-orders"
+        }
+      ],
+      "title": "Qualify transport"
+    },
+    {
+      "id": "ack",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address ack?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Request-Reply",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Request-Reply - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "acknowledgement",
+          "scope": {
+            "boundary": "platform-to-erp",
+            "country": "XX",
+            "flow": "edi-orders",
+            "phase": "TO_BE"
+          },
+          "subject": "edi-orders"
+        }
+      ],
+      "title": "Qualify ack"
+    },
+    {
+      "id": "secrets",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address secrets?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "OWASP"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "General Secrets Management",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Secrets Management Cheat Sheet - OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "secret-storage",
+          "scope": {
+            "boundary": "external-api",
+            "country": "XX",
+            "flow": "edi-orders",
+            "phase": "TO_BE"
+          },
+          "subject": "edi-orders"
+        }
+      ],
+      "title": "Qualify secrets"
+    }
+  ],
+  "id": "assess-edi-cross-boundary",
+  "notes": "Scenario deliberately contains omissions or divergent claims.",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "8a8036e06b92a80dbbced22c92c14783b536b638cce781a88c9373d988bfe390",
+  "title": "B2B EDI: MFT then API, acknowledgements and secrets"
+}

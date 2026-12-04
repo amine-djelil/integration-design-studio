@@ -1,0 +1,259 @@
+{
+  "classification": "synthetic",
+  "exceptions": [
+    {
+      "applies_when": [
+        {
+          "facet": "context.project_id",
+          "operator": "eq",
+          "value": "DEMO-ERP"
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-20",
+        "authority": "FICTIONAL-ARCH-BOARD",
+        "record_id": "DEC-EXC-ACK",
+        "source_id": "S-EXC"
+      },
+      "effective_from": "2026-11-01",
+      "id": "EXC-ACK",
+      "lifecycle": "declared_approved",
+      "option_ids": [
+        "sync"
+      ],
+      "owner": "SYNTHETIC-RISK-OWNER",
+      "policy_id": "ORG-ACK",
+      "reason": "Hypothetical project waiver, never authenticated by IAF",
+      "source_ids": [
+        "S-EXC"
+      ]
+    }
+  ],
+  "id": "SYNTHETIC-ORG-PACK",
+  "organization_id": "demo-architecture-lab",
+  "owner": "FICTIONAL-ARCH-BOARD",
+  "policies": [
+    {
+      "applies_when": [],
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.ack_semantics",
+        "operator": "eq",
+        "value": "all_responses_equal"
+      },
+      "id": "ORG-OLD",
+      "kind": "standard",
+      "lifecycle": "superseded",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "mandatory",
+      "source_ids": [
+        "S-STD"
+      ],
+      "title": "Historical acknowledgement",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.region",
+          "operator": "eq",
+          "value": "AMER"
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-ARCH-BOARD",
+        "record_id": "DEC-ORG-ACK",
+        "source_id": "S-STD"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.ack_semantics",
+        "operator": "eq",
+        "value": "technical_and_business_distinct"
+      },
+      "id": "ORG-ACK",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "mandatory",
+      "source_ids": [
+        "S-STD"
+      ],
+      "supersedes": [
+        "ORG-OLD"
+      ],
+      "title": "Separate technical acknowledgement from business completion",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-ARCH-BOARD",
+        "record_id": "DEC-ORG-BUSINESS-OWNER",
+        "source_id": "S-STD"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.business_validation_owner",
+        "operator": "eq",
+        "value": "source_application"
+      },
+      "id": "ORG-BUSINESS-OWNER",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "mandatory",
+      "source_ids": [
+        "S-STD"
+      ],
+      "title": "Business decisions belong to owning application",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-ARCH-BOARD",
+        "record_id": "DEC-ORG-MAPPING",
+        "source_id": "S-ADR"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.mapping_scope",
+        "operator": "eq",
+        "value": "technical_only"
+      },
+      "id": "ORG-MAPPING",
+      "kind": "adr",
+      "lifecycle": "declared_approved",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "mandatory",
+      "source_ids": [
+        "S-ADR"
+      ],
+      "title": "Keep middleware mediation technical",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.country",
+          "operator": "eq",
+          "value": "PE"
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-ARCH-BOARD",
+        "record_id": "DEC-ORG-PE",
+        "source_id": "S-STD"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.country_specific_edi",
+        "operator": "eq",
+        "value": "qualified"
+      },
+      "id": "ORG-PE",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "mandatory",
+      "source_ids": [
+        "S-STD"
+      ],
+      "title": "Country-specific EDI acknowledgement",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [],
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.integration_mode",
+        "operator": "eq",
+        "value": "asynchronous"
+      },
+      "id": "ORG-DRAFT",
+      "kind": "standard",
+      "lifecycle": "proposed",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "mandatory",
+      "source_ids": [
+        "S-STD"
+      ],
+      "title": "Proposed asynchronous-first design",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-ARCH-BOARD",
+        "record_id": "DEC-ORG-SECRETS",
+        "source_id": "S-STD"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.secrets_store",
+        "operator": "eq",
+        "value": "approved"
+      },
+      "id": "ORG-SECRETS",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "SYNTHETIC-POLICY-OWNER",
+      "rationale": "Synthetic architecture rule for deterministic qualification",
+      "severity": "advisory",
+      "source_ids": [
+        "S-STD"
+      ],
+      "title": "Use approved secrets store",
+      "version": "1.0"
+    }
+  ],
+  "schema": "organization-policy-pack/0.1",
+  "sources": [
+    {
+      "classification": "synthetic",
+      "id": "S-STD",
+      "issuer": "Example policy owner (fictional)",
+      "kind": "standard",
+      "locator": "Whole document",
+      "sha256": "12c3230ae3733146c10588467bdecb520baccc938c267e63bbee02a6d8c6dc8d",
+      "snapshot_path": "sources/synthetic-standards.md",
+      "title": "Synthetic governance standards",
+      "version": "1.0"
+    },
+    {
+      "classification": "synthetic",
+      "id": "S-ADR",
+      "issuer": "Example policy owner (fictional)",
+      "kind": "adr",
+      "locator": "Whole document",
+      "sha256": "f79a7aa23b810562015964f4958f560169bb7e5908b2e1818fb371d4209a753c",
+      "snapshot_path": "sources/synthetic-decision.md",
+      "title": "Synthetic design ADR",
+      "version": "1.0"
+    },
+    {
+      "classification": "synthetic",
+      "id": "S-EXC",
+      "issuer": "Example policy owner (fictional)",
+      "kind": "exception",
+      "locator": "Whole document",
+      "sha256": "1f26c82fae4d3029e75cebd579b542bf673d991e46be791ff6c077b36da569b3",
+      "snapshot_path": "sources/synthetic-exception.md",
+      "title": "Synthetic exception register",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0"
+}

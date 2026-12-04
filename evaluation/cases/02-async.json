@@ -1,0 +1,185 @@
+{
+  "schema": "iaf-evaluation-case/0.1",
+  "id": "02-async",
+  "title": "État de stock asynchrone durable",
+  "classification": "synthetic",
+  "input": {
+    "schema": "pilot-input/1.0",
+    "objective": "Propager un état de stock fictif par produit et révision, accepter après persistance durable et rendre le résultat métier de façon différée.",
+    "values": {
+      "source": "Gestion de stock fictive",
+      "target": "Catalogue fictif",
+      "business_object": "État de stock asynchrone fictif",
+      "acceptance": "Une révision donnée est appliquée au plus une fois ; le reçu durable ne signifie pas que le stock cible a été mis à jour.",
+      "response_required": false,
+      "deadline_ms": 60000,
+      "peak_per_minute": 600,
+      "contract": {
+        "id": "stock-state",
+        "version": "2.0",
+        "format": "JSON subset",
+        "document": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "product_id",
+            "revision",
+            "quantity"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "transformation_required": false,
+      "idempotency_owner": "Responsable fictif catalogue",
+      "idempotency_mechanism": "Hypothèse : unicité atomique product_id + revision, comparaison du contenu ; ordre des révisions à qualifier.",
+      "idempotency_verification": "Rejouer un événement et contrôler absence de double effet ; tester une révision ancienne et un conflit de contenu.",
+      "preferred_pattern": "durable-async"
+    },
+    "behavior_values": {
+      "timeout_ms": 5000,
+      "max_attempts": 3,
+      "retry_delay_ms": 1000,
+      "correlation_key": "product_id + revision",
+      "correlation_owner": "Responsable fictif intégration stock",
+      "reconciliation_owner": "Responsable fictif catalogue",
+      "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+      "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+      "receipt_boundary": "after_durable_persist",
+      "durability_mechanism": "Proposed durable channel; persistence acknowledgement must precede receipt. Not qualified on a platform."
+    },
+    "quality": {
+      "security_model": "Identités techniques distinctes ; authentification et droits à qualifier avant production.",
+      "data_owner": "Responsable métier fictif de État de stock asynchrone fictif ; identité et révision à confirmer.",
+      "operations_owner": "Équipe d’intégration fictive : corrélation, erreurs, alerte et rapprochement ; responsabilités à approuver.",
+      "availability_target": "Objectif de disponibilité à valider ; ne pas déclarer de garantie système.",
+      "data_retention": "Données synthétiques sans identifiants personnels ; conservation limitée au pilote.",
+      "cost_assumptions": "600 messages/minute ; capacité et coût à mesurer, aucun engagement de disponibilité broker.",
+      "rollout_plan": "Tester nominal, rejets, doublons et réponse perdue ; bascule et retour arrière à approuver."
+    },
+    "profile": null,
+    "classification": "synthetic",
+    "samples": [
+      {
+        "label": "Valide",
+        "payload": {
+          "product_id": "P-1",
+          "revision": 2,
+          "quantity": 8
+        },
+        "expected_valid": true,
+        "expected_output": null
+      },
+      {
+        "label": "Quantité négative",
+        "payload": {
+          "product_id": "P-1",
+          "revision": 2,
+          "quantity": -1
+        },
+        "expected_valid": false,
+        "expected_output": null
+      }
+    ],
+    "policies": [],
+    "mapping": [],
+    "mapping_owner": null,
+    "output_contract": null,
+    "source_document": null
+  },
+  "traces": [
+    {
+      "name": "nominal",
+      "events": [
+        "valid",
+        "persisted",
+        "business_success"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    },
+    {
+      "name": "persistance impossible",
+      "events": [
+        "valid",
+        "persistence_failed"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    },
+    {
+      "name": "effet inconnu",
+      "events": [
+        "valid",
+        "persisted",
+        "temporary_failure_unknown_effect",
+        "inconclusive"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    },
+    {
+      "name": "rejet métier",
+      "events": [
+        "valid",
+        "persisted",
+        "permanent_rejection"
+      ],
+      "expected_state": "REJECTED",
+      "expected_business_success": false
+    }
+  ],
+  "faults": [
+    {
+      "name": "persistance non décrite",
+      "path": [
+        "behavior_values",
+        "durability_mechanism"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "absence corrélation",
+      "path": [
+        "behavior_values",
+        "correlation_key"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "témoin négatif erroné",
+      "path": [
+        "samples",
+        1,
+        "expected_valid"
+      ],
+      "value": true,
+      "expected_ready_for_human_review": false
+    }
+  ],
+  "expected_mode": "Partial",
+  "expected_ready_for_human_review": true,
+  "business_validation": "NOT_RUN",
+  "expected_business_approval": "NOT_RECORDED",
+  "limitations": [
+    "Declared mechanisms require independent human review and platform qualification."
+  ],
+  "lab_identity": [
+    "product_id",
+    "revision"
+  ]
+}

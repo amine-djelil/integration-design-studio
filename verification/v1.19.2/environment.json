@@ -1,0 +1,13 @@
+{
+  "python": "3.13 (CPython, Linux x86_64, single run) and 3.10.12 (CPython, Linux, macOS virtual machine, three batches test_[a-c]*/test_[d-k]*/test_[l-z]* = 171 + 299 + 260)",
+  "tests_executed": 730,
+  "tests_passed": 730,
+  "test_runner": "python -m unittest discover -s tests",
+  "source": "IAF Studio 1.19.2 = 1.19.1 + T-A01/T-A06 correction (ADR-032, proposed)",
+  "ci_steps_replayed_locally": 22,
+  "ci_steps_passed": 22,
+  "wheel": "integration_architecture_framework-1.19.2-py3-none-any.whl, 208 files, installed with --no-deps --no-index outside the source tree; Pilot project created; review-demo and design-demo replayed",
+  "upgrade_scenarios": "tests/test_engine_upgrade.py (8 cases, including a subprocess run on a modified copy of the package) and studio-upgrade-e2e.json (2 scenarios)",
+  "independent_semantic_validation": "NOT_PERFORMED",
+  "note": "Logs carry no local paths."
+}

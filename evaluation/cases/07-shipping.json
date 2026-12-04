@@ -1,0 +1,196 @@
+{
+  "schema": "iaf-evaluation-case/0.1",
+  "id": "07-shipping",
+  "title": "Expédition avec date calendaire",
+  "classification": "synthetic",
+  "input": {
+    "schema": "pilot-input/1.0",
+    "objective": "CAS FICTIF : Expédition avec date calendaire ; garanties, contrats et erreurs à qualifier avant production.",
+    "values": {
+      "source": "Producteur fictif 07-shipping",
+      "target": "Destinataire fictif 07-shipping",
+      "business_object": "Expédition avec date calendaire",
+      "acceptance": "Le payload conforme est transmis sans altération du sens déclaré et un rejeu de même identité et contenu ne crée pas de second effet.",
+      "response_required": false,
+      "deadline_ms": 30000,
+      "peak_per_minute": 120,
+      "contract": {
+        "id": "07-shipping",
+        "version": "1.0",
+        "format": "JSON subset",
+        "document": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "ship_date": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "id",
+            "ship_date"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "transformation_required": true,
+      "idempotency_owner": "Responsable fictif destinataire",
+      "idempotency_mechanism": "Unicité atomique déclarée par id et comparaison du contenu ; réalisation à qualifier.",
+      "idempotency_verification": "Même identité et contenu : un effet ; identité identique avec contenu différent : conflit ; réponse perdue : rapprochement.",
+      "preferred_pattern": "durable-async"
+    },
+    "behavior_values": {
+      "timeout_ms": 5000,
+      "max_attempts": 3,
+      "retry_delay_ms": 1000,
+      "correlation_key": "id",
+      "correlation_owner": "Synthetic integration owner",
+      "reconciliation_owner": "Synthetic ERP owner",
+      "reconciliation_strategy": "Compare identity, revision and content using an authoritative outcome; inconclusive results remain on hold.",
+      "success_definition": "Synthetic event business_success denotes business acceptance, not a transport receipt.",
+      "receipt_boundary": "after_durable_persist",
+      "durability_mechanism": "File locale durable à qualifier sur plateforme"
+    },
+    "quality": {
+      "security_model": "Identités techniques distinctes ; authentification et droits à qualifier avant production.",
+      "data_owner": "Responsable métier fictif de Expédition avec date calendaire",
+      "operations_owner": "Équipe fictive intégration ; supervision, alerte et réconciliation documentées.",
+      "availability_target": "Objectif de disponibilité à valider ; ne pas déclarer de garantie système.",
+      "data_retention": "Données synthétiques sans identifiants personnels ; conservation limitée au pilote.",
+      "cost_assumptions": "120 messages/minute ; consommation et capacité à mesurer sur une cible réelle.",
+      "rollout_plan": "Tester nominal, rejets, doublons et réponse perdue ; bascule et retour arrière à approuver."
+    },
+    "profile": null,
+    "classification": "synthetic",
+    "samples": [
+      {
+        "label": "Valide",
+        "payload": {
+          "id": "E-1",
+          "ship_date": "2024-02-29"
+        },
+        "expected_valid": true,
+        "expected_output": {
+          "shipment": {
+            "id": "E-1",
+            "date": "2024-02-29"
+          }
+        }
+      },
+      {
+        "label": "Identité obligatoire absente",
+        "payload": {
+          "ship_date": "2024-02-29"
+        },
+        "expected_valid": false,
+        "expected_output": null
+      }
+    ],
+    "policies": [],
+    "mapping": [
+      {
+        "source": "id",
+        "target": "shipment.id",
+        "op": "copy"
+      },
+      {
+        "source": "ship_date",
+        "target": "shipment.date",
+        "op": "copy"
+      }
+    ],
+    "mapping_owner": "Responsable fictif données",
+    "output_contract": {
+      "type": "object",
+      "properties": {
+        "shipment": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "id",
+            "date"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "shipment"
+      ],
+      "additionalProperties": false
+    },
+    "source_document": null
+  },
+  "traces": [
+    {
+      "name": "nominal",
+      "events": [
+        "valid",
+        "persisted",
+        "business_success"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    },
+    {
+      "name": "rejet données",
+      "events": [
+        "invalid"
+      ],
+      "expected_state": "REJECTED",
+      "expected_business_success": false
+    },
+    {
+      "name": "effet inconnu",
+      "events": [
+        "valid",
+        "persisted",
+        "response_lost",
+        "inconclusive"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    }
+  ],
+  "faults": [
+    {
+      "name": "absence sécurité",
+      "path": [
+        "quality",
+        "security_model"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "absence rapprochement",
+      "path": [
+        "behavior_values",
+        "reconciliation_strategy"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    }
+  ],
+  "expected_mode": "Partial",
+  "expected_ready_for_human_review": true,
+  "expected_business_approval": "NOT_RECORDED",
+  "business_validation": "NOT_RUN",
+  "limitations": [
+    "This case tests one delivery; nested objects and arrays are copied, not iterated or aggregated.",
+    "Fixture destination is synthetic, not a platform certification."
+  ],
+  "lab_identity": [
+    "id"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "design-profile/0.1",
+  "id": "agentic-concept-only",
+  "version": "0.1",
+  "target": "Conceptual agentic orchestration",
+  "assurance": "unverified-declaration",
+  "capabilities": [
+    {
+      "id": "authenticated-human-approval",
+      "status": "unknown",
+      "evidence": "Aucun IdP ni runtime agentic raccordé."
+    }
+  ],
+  "bindings": [
+    {
+      "kind": "receive",
+      "candidate": "Request intake to qualify"
+    },
+    {
+      "kind": "invoke",
+      "candidate": "Read-only tool call to qualify"
+    },
+    {
+      "kind": "transform",
+      "candidate": "Analysis with optional LLM; disabled in CI"
+    },
+    {
+      "kind": "emit",
+      "candidate": "Proposed advisory output, not execution"
+    }
+  ],
+  "organization_rules": []
+}

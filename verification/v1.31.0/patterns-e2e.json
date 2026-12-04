@@ -1,0 +1,98 @@
+{
+ "radios": [
+  "request-response",
+  "durable-async",
+  "pubsub-fanout",
+  "file-transfer",
+  "saga-compensation",
+  "api-led-layers"
+ ],
+ "legacy_keys": [
+  "acceptance",
+  "business_object",
+  "contract",
+  "deadline_ms",
+  "idempotency_mechanism",
+  "idempotency_owner",
+  "idempotency_verification",
+  "peak_per_minute",
+  "preferred_pattern",
+  "response_required",
+  "source",
+  "target",
+  "transformation_required"
+ ],
+ "dossiers": {
+  "pubsub-fanout": {
+   "verdict": "fits",
+   "notice": "Starter loaded, not saved. The candidate patterns below say which one fits the need; choose one, name the systems and pr",
+   "order": [
+    "pubsub-fanout:fits",
+    "durable-async:fits",
+    "file-transfer:to-qualify",
+    "saga-compensation:to-qualify",
+    "api-led-layers:to-qualify",
+    "request-response:does-not-fit"
+   ],
+   "facts": 6,
+   "mode": "Partial",
+   "fit": "PASS",
+   "controls": "1/6",
+   "open_fact_points": 5
+  },
+  "file-transfer-b2b": {
+   "verdict": "fits",
+   "notice": "Starter loaded, not saved. The candidate patterns below say which one fits the need; choose one, name the systems and pr",
+   "order": [
+    "file-transfer:fits",
+    "durable-async:fits",
+    "pubsub-fanout:to-qualify",
+    "saga-compensation:to-qualify",
+    "api-led-layers:to-qualify",
+    "request-response:does-not-fit"
+   ],
+   "facts": 7,
+   "mode": "Partial",
+   "fit": "PASS",
+   "controls": "1/7",
+   "open_fact_points": 6
+  },
+  "saga-compensation": {
+   "verdict": "fits",
+   "notice": "Starter loaded, not saved. The candidate patterns below say which one fits the need; choose one, name the systems and pr",
+   "order": [
+    "saga-compensation:fits",
+    "request-response:to-qualify",
+    "durable-async:to-qualify",
+    "pubsub-fanout:to-qualify",
+    "file-transfer:to-qualify",
+    "api-led-layers:to-qualify"
+   ],
+   "facts": 7,
+   "mode": "Partial",
+   "fit": "PASS",
+   "controls": "1/7",
+   "open_fact_points": 6
+  },
+  "api-led-layers": {
+   "verdict": "fits",
+   "notice": "Starter loaded, not saved. The candidate patterns below say which one fits the need; choose one, name the systems and pr",
+   "order": [
+    "api-led-layers:fits",
+    "request-response:fits",
+    "saga-compensation:to-qualify",
+    "durable-async:does-not-fit",
+    "pubsub-fanout:does-not-fit",
+    "file-transfer:does-not-fit"
+   ],
+   "facts": 6,
+   "mode": "Partial",
+   "fit": "PASS",
+   "controls": "1/6",
+   "open_fact_points": 5
+  }
+ },
+ "contradiction": "The business transaction spans several services that must all complete or be undone.",
+ "fr_question": "Plusieurs consommateurs indépendants doivent-ils recevoir chacun chaque message ? (true/false)",
+ "fr_title": "Diffusion par publication/abonnement"
+}

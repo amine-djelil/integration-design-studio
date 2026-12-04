@@ -1,0 +1,913 @@
+{
+  "schema": "brief-catalog/0.1",
+  "id": "iaf-starter-briefs",
+  "version": "1.1.0",
+  "owner": "IAF maintainers (owner review pending)",
+  "assurance": "starter-not-a-design",
+  "checked_on": "2026-11-10",
+  "scope": "Declarative starter briefs that structure a need for common topologies. Sources are cited as references only (title, URL, section); no claim of the source is reproduced or certified. IAF does not approve anything.",
+  "entries": [
+    {
+      "id": "pubsub-fanout",
+      "version": "1.1.0",
+      "topology": "publish-subscribe fan-out",
+      "title": "Publish/subscribe fan-out",
+      "summary": "One producer publishes a business event once; several independent subscribers process it at their own pace.",
+      "review_style": "event-fanout",
+      "studio": {
+        "objective": "Publish a business event once and let several independent consumers process it without coupling them to the producer.",
+        "business_object": "Business event (to name): publication",
+        "acceptance": "Each subscriber records each event identifier once; a replayed event creates no duplicate business effect.",
+        "source_hint": "Producer system (owner of the event)",
+        "target_hint": "First subscriber (the others are in the starter structure)",
+        "response_required": false,
+        "transformation_required": null,
+        "pattern": "pubsub-fanout",
+        "need": {
+          "fan_out": true
+        }
+      },
+      "brief": {
+        "schema": "design-brief/0.1",
+        "id": "starter-pubsub-fanout",
+        "name": "Publish/subscribe fan-out (starter)",
+        "objective": "Publish a business event once and let several independent consumers process it without coupling them to the producer.",
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "Every subscribed consumer receives each published business event.",
+            "acceptance": "Each subscriber records each event identifier once; a replayed event creates no duplicate business effect."
+          },
+          {
+            "id": "R2",
+            "statement": "A slow or unavailable subscriber blocks neither the producer nor the other subscribers.",
+            "acceptance": "With one subscriber stopped, the others keep processing; the stopped one catches up within the declared retention."
+          }
+        ],
+        "participants": [
+          {
+            "id": "producer",
+            "role": "Producer system, owner of the business event"
+          },
+          {
+            "id": "broker",
+            "role": "Event broker or topic (to declare)"
+          },
+          {
+            "id": "subscriber-a",
+            "role": "Subscriber A"
+          },
+          {
+            "id": "subscriber-b",
+            "role": "Subscriber B"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "business-event",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "Event contract (JSON Schema or Avro), to provide"
+          }
+        ],
+        "steps": [
+          {
+            "id": "publish",
+            "kind": "emit",
+            "source": "producer",
+            "target": "broker",
+            "contract_ids": [
+              "business-event"
+            ],
+            "requirement_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "consume-a",
+            "kind": "receive",
+            "source": "broker",
+            "target": "subscriber-a",
+            "contract_ids": [
+              "business-event"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "consume-b",
+            "kind": "receive",
+            "source": "broker",
+            "target": "subscriber-b",
+            "contract_ids": [
+              "business-event"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "before": "publish",
+            "after": "consume-a"
+          },
+          {
+            "before": "publish",
+            "after": "consume-b"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "C1",
+            "statement": "Each subscriber handles duplicate deliveries idempotently.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "capability": "idempotent-consumer"
+          },
+          {
+            "id": "C2",
+            "statement": "Each subscription is durable for the declared retention period.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "capability": "durable-subscription"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "U1",
+            "question": "Which ordering is required (none, per business key, global), and on which key?",
+            "owner": "Producer owner"
+          },
+          {
+            "id": "U2",
+            "question": "What retention and replay window must the broker guarantee?",
+            "owner": "Platform owner"
+          },
+          {
+            "id": "U3",
+            "question": "Which compatibility rule applies when the event contract evolves?",
+            "owner": "Contract owner"
+          },
+          {
+            "id": "U4",
+            "question": "Where do unprocessable (poison) events go, and who handles them?",
+            "owner": "Operations owner"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Publish-Subscribe Channel",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+          "section": "Publish-Subscribe Channel",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        },
+        {
+          "title": "Durable Subscriber",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html",
+          "section": "Durable Subscriber",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        },
+        {
+          "title": "Idempotent Receiver",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+          "section": "Idempotent Receiver",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        },
+        {
+          "title": "Publisher-Subscriber pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+          "section": "Problems and considerations",
+          "publisher": "Microsoft Learn, Azure Architecture Center"
+        }
+      ],
+      "limits": [
+        "The Studio form has one sending and one receiving system: the other subscribers stay in the starter structure and in the review brief, not in the Studio diagram.",
+        "Starter only: it structures the need (requirements, participants, contracts, steps, unknowns); it is not a design, not a recommendation and not an approval.",
+        "The Studio proposes the matching catalogue pattern (pubsub-fanout) among its candidates and explains why it fits; the starter does not choose it: the architect does, and the review evaluates the choice.",
+        "Contract fingerprints are placeholders (64 zeros): replace each contract with your real document before relying on any check."
+      ]
+    },
+    {
+      "id": "file-transfer-b2b",
+      "version": "1.1.0",
+      "topology": "file transfer (B2B/EDI batch)",
+      "title": "File transfer (B2B / EDI batch)",
+      "summary": "A trading partner sends files in batch; each file is received, translated, loaded once and acknowledged.",
+      "review_style": "b2b-file-edi",
+      "studio": {
+        "objective": "Receive partner files in batch, load each file exactly once into the business system and acknowledge it to the partner.",
+        "business_object": "Partner document (to name): batch reception",
+        "acceptance": "Re-sending the same file (same interchange control number) creates no duplicate business document.",
+        "source_hint": "Trading partner (through the B2B gateway)",
+        "target_hint": "Receiving business system",
+        "response_required": false,
+        "transformation_required": true,
+        "pattern": "file-transfer",
+        "need": {
+          "batch_files": true
+        }
+      },
+      "brief": {
+        "schema": "design-brief/0.1",
+        "id": "starter-file-transfer-b2b",
+        "name": "File transfer, B2B / EDI batch (starter)",
+        "objective": "Receive partner files in batch, load each file exactly once into the business system and acknowledge it to the partner.",
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "Each received file is loaded exactly once into the business system.",
+            "acceptance": "Re-sending the same file (same interchange control number) creates no duplicate business document."
+          },
+          {
+            "id": "R2",
+            "statement": "Rejected records are traceable to their file and record.",
+            "acceptance": "A file with one invalid record yields a rejection report naming the file and the record."
+          },
+          {
+            "id": "R3",
+            "statement": "The partner receives an acknowledgement for each interchange.",
+            "acceptance": "An acknowledgement is sent for each interchange within the agreed delay (to declare)."
+          }
+        ],
+        "participants": [
+          {
+            "id": "partner",
+            "role": "Trading partner"
+          },
+          {
+            "id": "gateway",
+            "role": "B2B or managed file transfer gateway"
+          },
+          {
+            "id": "translator",
+            "role": "EDI translation and mapping"
+          },
+          {
+            "id": "business-system",
+            "role": "Receiving business system"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "partner-interchange",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "EDI interchange (X12 or EDIFACT) or flat file, to provide"
+          },
+          {
+            "id": "internal-document",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "Internal document contract, to provide"
+          }
+        ],
+        "steps": [
+          {
+            "id": "receive-file",
+            "kind": "receive",
+            "source": "partner",
+            "target": "gateway",
+            "contract_ids": [
+              "partner-interchange"
+            ],
+            "requirement_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "translate",
+            "kind": "transform",
+            "source": "gateway",
+            "target": "translator",
+            "contract_ids": [
+              "partner-interchange",
+              "internal-document"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "load",
+            "kind": "invoke",
+            "source": "translator",
+            "target": "business-system",
+            "contract_ids": [
+              "internal-document"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "acknowledge",
+            "kind": "emit",
+            "source": "gateway",
+            "target": "partner",
+            "contract_ids": [
+              "partner-interchange"
+            ],
+            "requirement_ids": [
+              "R3"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "before": "receive-file",
+            "after": "translate"
+          },
+          {
+            "before": "translate",
+            "after": "load"
+          },
+          {
+            "before": "translate",
+            "after": "acknowledge"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "C1",
+            "statement": "A received file is stored durably before it is acknowledged or processed.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "capability": "guaranteed-delivery"
+          },
+          {
+            "id": "C2",
+            "statement": "Duplicate files are detected on a declared business key (for example the interchange control number).",
+            "requirement_ids": [
+              "R1"
+            ],
+            "capability": "idempotent-receiver"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "U1",
+            "question": "What are the batch windows, cut-off times and the expected file sizes and volumes?",
+            "owner": "Business owner"
+          },
+          {
+            "id": "U2",
+            "question": "Is a file processed all-or-nothing or record by record when some records are invalid?",
+            "owner": "Business owner"
+          },
+          {
+            "id": "U3",
+            "question": "Which transport and security apply (for example AS2 or SFTP, certificates, partner agreement)?",
+            "owner": "B2B platform owner"
+          },
+          {
+            "id": "U4",
+            "question": "Which acknowledgement type is agreed with the partner, and with which delay?",
+            "owner": "Partner manager"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "File Transfer",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html",
+          "section": "File Transfer (integration styles)",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        },
+        {
+          "title": "Guaranteed Delivery",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html",
+          "section": "Guaranteed Delivery",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        },
+        {
+          "title": "Idempotent Receiver",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+          "section": "Idempotent Receiver",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        },
+        {
+          "title": "B2B enterprise integration workflows with Azure Logic Apps",
+          "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-enterprise-integration-overview",
+          "section": "What is the Enterprise Integration Pack?",
+          "publisher": "Microsoft Learn, Azure Logic Apps"
+        },
+        {
+          "title": "X12",
+          "url": "https://x12.org/",
+          "section": "Home page (standard body)",
+          "publisher": "X12"
+        }
+      ],
+      "limits": [
+        "The Studio form has one sending and one receiving system: the gateway, the translation and the acknowledgement stay in the starter structure and in the review brief.",
+        "Starter only: it structures the need (requirements, participants, contracts, steps, unknowns); it is not a design, not a recommendation and not an approval.",
+        "The Studio proposes the matching catalogue pattern (file-transfer) among its candidates and explains why it fits; the starter does not choose it: the architect does, and the review evaluates the choice.",
+        "Contract fingerprints are placeholders (64 zeros): replace each contract with your real document before relying on any check."
+      ]
+    },
+    {
+      "id": "saga-compensation",
+      "version": "1.1.0",
+      "topology": "saga (multi-step with compensation)",
+      "title": "Saga with compensation",
+      "summary": "A business transaction spans several services; each completed step has a compensating action if a later step fails.",
+      "review_style": null,
+      "studio": {
+        "objective": "Run a business transaction across several services so that it either completes or is compensated to a consistent, recorded outcome.",
+        "business_object": "Business transaction (to name): multi-step processing",
+        "acceptance": "When a later step fails, every completed step is compensated and the final outcome is recorded and visible to the requester.",
+        "source_hint": "Requesting channel",
+        "target_hint": "Saga orchestrator or first participating service",
+        "response_required": null,
+        "transformation_required": null,
+        "pattern": "saga-compensation",
+        "need": {
+          "multi_step": true
+        }
+      },
+      "brief": {
+        "schema": "design-brief/0.1",
+        "id": "starter-saga-compensation",
+        "name": "Saga with compensation (starter)",
+        "objective": "Run a business transaction across several services so that it either completes or is compensated to a consistent, recorded outcome.",
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "The business transaction completes across all participating services.",
+            "acceptance": "On the nominal path, every step reports success and the final outcome is recorded once."
+          },
+          {
+            "id": "R2",
+            "statement": "If a later step fails, earlier completed steps are compensated.",
+            "acceptance": "When the last step fails, each completed step is compensated and the final outcome (compensated) is recorded."
+          },
+          {
+            "id": "R3",
+            "statement": "The requester can observe the final outcome.",
+            "acceptance": "The requester receives or can read a final status (completed or compensated) correlated to its request."
+          }
+        ],
+        "participants": [
+          {
+            "id": "requester",
+            "role": "Requesting channel"
+          },
+          {
+            "id": "orchestrator",
+            "role": "Saga orchestrator or process manager (or choreography, to decide)"
+          },
+          {
+            "id": "service-a",
+            "role": "Participating service A (first local transaction)"
+          },
+          {
+            "id": "service-b",
+            "role": "Participating service B"
+          },
+          {
+            "id": "service-c",
+            "role": "Participating service C (last local transaction)"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "saga-command",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "Command and compensation contract per service, to provide"
+          },
+          {
+            "id": "saga-reply",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "Step reply and final status contract, to provide"
+          }
+        ],
+        "steps": [
+          {
+            "id": "start",
+            "kind": "receive",
+            "source": "requester",
+            "target": "orchestrator",
+            "contract_ids": [
+              "saga-command"
+            ],
+            "requirement_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "step-a",
+            "kind": "invoke",
+            "source": "orchestrator",
+            "target": "service-a",
+            "contract_ids": [
+              "saga-command",
+              "saga-reply"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "step-b",
+            "kind": "invoke",
+            "source": "orchestrator",
+            "target": "service-b",
+            "contract_ids": [
+              "saga-command",
+              "saga-reply"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "step-c",
+            "kind": "invoke",
+            "source": "orchestrator",
+            "target": "service-c",
+            "contract_ids": [
+              "saga-command",
+              "saga-reply"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "outcome",
+            "kind": "emit",
+            "source": "orchestrator",
+            "target": "requester",
+            "contract_ids": [
+              "saga-reply"
+            ],
+            "requirement_ids": [
+              "R3"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "before": "start",
+            "after": "step-a"
+          },
+          {
+            "before": "step-a",
+            "after": "step-b"
+          },
+          {
+            "before": "step-b",
+            "after": "step-c"
+          },
+          {
+            "before": "step-c",
+            "after": "outcome"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "C1",
+            "statement": "Every step that completes before the point of no return has a declared compensating action.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "capability": "compensating-transaction"
+          },
+          {
+            "id": "C2",
+            "statement": "Saga state is persisted so that a restart resumes or compensates instead of losing the transaction.",
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ],
+            "capability": "durable-saga-state"
+          },
+          {
+            "id": "C3",
+            "statement": "Each step and each compensation is idempotent, because retries can repeat them.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "capability": "idempotent-step"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "U1",
+            "question": "Orchestration or choreography, and who owns the saga state?",
+            "owner": "Solution architect"
+          },
+          {
+            "id": "U2",
+            "question": "Which step is the point of no return (pivot), and which steps cannot be undone (for example a notification already sent)?",
+            "owner": "Business owner"
+          },
+          {
+            "id": "U3",
+            "question": "What timeout per step, and what happens when a compensation itself fails?",
+            "owner": "Operations owner"
+          },
+          {
+            "id": "U4",
+            "question": "Which intermediate states may other users see before the saga ends, and is that acceptable?",
+            "owner": "Business owner"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Saga distributed transactions pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+          "section": "Solution; Problems and considerations",
+          "publisher": "Microsoft Learn, Azure Architecture Center"
+        },
+        {
+          "title": "Compensating Transaction pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction",
+          "section": "Solution; Problems and considerations",
+          "publisher": "Microsoft Learn, Azure Architecture Center"
+        },
+        {
+          "title": "Pattern: Saga",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "section": "Saga",
+          "publisher": "microservices.io (Chris Richardson)"
+        },
+        {
+          "title": "Process Manager",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html",
+          "section": "Process Manager",
+          "publisher": "Enterprise Integration Patterns (Hohpe, Woolf)"
+        }
+      ],
+      "limits": [
+        "design-brief/0.1 has no compensation step kind: compensations are declared as constraints and unknowns, not as steps.",
+        "The review catalogue has no saga integration style: declare the closest style yourself when you build the review skeleton.",
+        "Starter only: it structures the need (requirements, participants, contracts, steps, unknowns); it is not a design, not a recommendation and not an approval.",
+        "The Studio proposes the matching catalogue pattern (saga-compensation) among its candidates and explains why it fits; the starter does not choose it: the architect does, and the review evaluates the choice.",
+        "Contract fingerprints are placeholders (64 zeros): replace each contract with your real document before relying on any check."
+      ]
+    },
+    {
+      "id": "api-led-layers",
+      "version": "1.1.0",
+      "topology": "API-led (experience / process / system layers)",
+      "title": "API-led layers (experience, process, system)",
+      "summary": "A channel calls an experience API; a process API orchestrates system APIs that front the systems of record.",
+      "review_style": "erp-sync-api",
+      "studio": {
+        "objective": "Give a channel a consolidated business view through layered APIs, without coupling it to the systems of record.",
+        "business_object": "Consolidated business view (to name): read",
+        "acceptance": "The channel obtains the consolidated view within the declared deadline, and no channel call reaches a system of record directly.",
+        "source_hint": "Consumer channel (application)",
+        "target_hint": "Experience API (process and system APIs are in the starter structure)",
+        "response_required": true,
+        "transformation_required": true,
+        "pattern": "api-led-layers",
+        "need": {
+          "system_composition": true
+        }
+      },
+      "brief": {
+        "schema": "design-brief/0.1",
+        "id": "starter-api-led-layers",
+        "name": "API-led layers (starter)",
+        "objective": "Give a channel a consolidated business view through layered APIs, without coupling it to the systems of record.",
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "The channel obtains a consolidated business view within the declared deadline.",
+            "acceptance": "On the nominal path, the experience API answers within the declared deadline with data from both systems."
+          },
+          {
+            "id": "R2",
+            "statement": "Systems of record are reached only through their system APIs.",
+            "acceptance": "No contract of the experience layer addresses a system of record directly."
+          },
+          {
+            "id": "R3",
+            "statement": "The process API is reusable by more than one experience API.",
+            "acceptance": "The process contract carries no channel-specific field."
+          }
+        ],
+        "participants": [
+          {
+            "id": "channel",
+            "role": "Consumer channel (application)"
+          },
+          {
+            "id": "experience-api",
+            "role": "Experience API (shaped for the channel)"
+          },
+          {
+            "id": "process-api",
+            "role": "Process API (business orchestration)"
+          },
+          {
+            "id": "system-api-1",
+            "role": "System API in front of system of record 1"
+          },
+          {
+            "id": "system-api-2",
+            "role": "System API in front of system of record 2"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "experience-contract",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "Experience API contract (for example OpenAPI), to provide"
+          },
+          {
+            "id": "process-contract",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "Process API contract, to provide"
+          },
+          {
+            "id": "system-1-contract",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "System API 1 contract, to provide"
+          },
+          {
+            "id": "system-2-contract",
+            "version": "0.1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "format": "System API 2 contract, to provide"
+          }
+        ],
+        "steps": [
+          {
+            "id": "channel-call",
+            "kind": "receive",
+            "source": "channel",
+            "target": "experience-api",
+            "contract_ids": [
+              "experience-contract"
+            ],
+            "requirement_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "process-call",
+            "kind": "invoke",
+            "source": "experience-api",
+            "target": "process-api",
+            "contract_ids": [
+              "process-contract"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R3"
+            ]
+          },
+          {
+            "id": "system-1-call",
+            "kind": "invoke",
+            "source": "process-api",
+            "target": "system-api-1",
+            "contract_ids": [
+              "system-1-contract"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "system-2-call",
+            "kind": "invoke",
+            "source": "process-api",
+            "target": "system-api-2",
+            "contract_ids": [
+              "system-2-contract"
+            ],
+            "requirement_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "shape-response",
+            "kind": "transform",
+            "source": "process-api",
+            "target": "experience-api",
+            "contract_ids": [
+              "process-contract",
+              "experience-contract"
+            ],
+            "requirement_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "before": "channel-call",
+            "after": "process-call"
+          },
+          {
+            "before": "process-call",
+            "after": "system-1-call"
+          },
+          {
+            "before": "process-call",
+            "after": "system-2-call"
+          },
+          {
+            "before": "system-1-call",
+            "after": "shape-response"
+          },
+          {
+            "before": "system-2-call",
+            "after": "shape-response"
+          }
+        ],
+        "constraints": [
+          {
+            "id": "C1",
+            "statement": "The end-to-end deadline is split into a timeout budget per layer.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "capability": "timeout-budget"
+          },
+          {
+            "id": "C2",
+            "statement": "The caller identity and its authorisations are propagated or exchanged explicitly between layers.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "capability": "identity-propagation"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "U1",
+            "question": "What does the channel receive when one system API is unavailable (error or partial view)?",
+            "owner": "Product owner of the channel"
+          },
+          {
+            "id": "U2",
+            "question": "Who owns each layer (experience, process, system) and its contract?",
+            "owner": "API platform owner"
+          },
+          {
+            "id": "U3",
+            "question": "Is caching allowed on any layer, and with which freshness?",
+            "owner": "Data owner"
+          },
+          {
+            "id": "U4",
+            "question": "Are three layers justified here, or would fewer layers meet the need?",
+            "owner": "Solution architect"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Understanding API-Led Connectivity Essentials",
+          "url": "https://trailhead.salesforce.com/content/learn/modules/application-networks-and-api-led-connectivity-in-mulesoft/explore-api-led-connectivity",
+          "section": "System, process and experience APIs",
+          "publisher": "Salesforce Trailhead (MuleSoft module)"
+        },
+        {
+          "title": "Backends for Frontends pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+          "section": "Context and problem; Problems and considerations",
+          "publisher": "Microsoft Learn, Azure Architecture Center"
+        },
+        {
+          "title": "Pattern: API Composition",
+          "url": "https://microservices.io/patterns/data/api-composition.html",
+          "section": "API Composition",
+          "publisher": "microservices.io (Chris Richardson)"
+        }
+      ],
+      "limits": [
+        "The Studio form has one sending and one receiving system: the process and system layers stay in the starter structure and in the review brief.",
+        "Starter only: it structures the need (requirements, participants, contracts, steps, unknowns); it is not a design, not a recommendation and not an approval.",
+        "The Studio proposes the matching catalogue pattern (api-led-layers) among its candidates and explains why it fits; the starter does not choose it: the architect does, and the review evaluates the choice.",
+        "Contract fingerprints are placeholders (64 zeros): replace each contract with your real document before relying on any check."
+      ]
+    }
+  ]
+}

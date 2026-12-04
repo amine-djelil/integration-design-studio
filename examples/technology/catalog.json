@@ -1,0 +1,6 @@
+{
+ "schema":"catalog/1.0", "owner":"synthetic-platform-team",
+ "sources":[{"id":"synthetic-platform-profile","version":"1","path":"profile.txt",
+ "origin":"synthetic://platform-team/camel-profile","classification":"synthetic"}],
+ "rulesets":["rules.json"]
+}

@@ -1,0 +1,1 @@
+{"python": "3.13 (CPython, Linux x86_64) and 3.10.20 (CPython, Linux x86_64, standalone build)", "tests_executed": 823, "tests_passed": 823, "tests_skipped_py310": 4, "ci_steps_passed": "23/23", "ui_e2e": ["dossier (new)", "archive v1.23 (new)", "forms", "review", "upgrade IDENTICAL", "upgrade CHANGED"], "source": "IAF Studio 1.23.0 = 1.22.0 + ADR-033 steps 1-2"}

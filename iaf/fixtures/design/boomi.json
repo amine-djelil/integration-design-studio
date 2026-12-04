@@ -1,0 +1,29 @@
+{
+  "schema": "design-profile/0.1",
+  "id": "boomi-illustrative",
+  "version": "0.1",
+  "target": "Boomi",
+  "assurance": "unverified-declaration",
+  "capabilities": [
+    {
+      "id": "business-idempotency",
+      "status": "unknown",
+      "evidence": "No vendor or tenant evidence loaded; behaviour to be qualified."
+    }
+  ],
+  "bindings": [
+    {
+      "kind": "receive",
+      "candidate": "Process entry point to be qualified"
+    },
+    {
+      "kind": "transform",
+      "candidate": "Transformation to be qualified"
+    },
+    {
+      "kind": "invoke",
+      "candidate": "Outbound call to be qualified"
+    }
+  ],
+  "organization_rules": []
+}

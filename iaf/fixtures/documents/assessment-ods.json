@@ -1,0 +1,84 @@
+{
+  "claims": [
+    {
+      "attribute": "transport",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "IF-01 | HTTPS",
+          "row": 2,
+          "sheet": 1
+        }
+      ],
+      "id": "ods-present",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "HTTPS"
+    },
+    {
+      "attribute": "fallback",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "Hidden sheet text",
+          "sheet": 2
+        }
+      ],
+      "id": "ods-not-read",
+      "scope": {
+        "boundary": "erp-inbound",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "FTP"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "transport",
+      "owner": "architect",
+      "priority": "P1",
+      "question": "Which transport carries the orders to the ERP?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "checked_on": "2026-11-01",
+          "interpretation": "IAF proposal to require a documented transport; not a mandatory external policy.",
+          "locator": "Message Channel",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Conceptual source only; architecture approval remains open.",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "transport",
+          "scope": {
+            "boundary": "erp-inbound",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Transport of the orders"
+    }
+  ],
+  "id": "synthetic-ods-orders",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "3b187720ae940e4ef99c2fda5fa9857de967f09be69b4eeac6a74dae0304c3c0",
+  "title": "Synthetic ODS design - fictional review case"
+}

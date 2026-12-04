@@ -1,0 +1,5 @@
+Command: PYTHONPATH="$PWD/tests:$PWD" python -m unittest tests.test_boundaries -q
+----------------------------------------------------------------------
+Ran 18 tests in 1.487s
+
+OK

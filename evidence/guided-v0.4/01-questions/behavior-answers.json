@@ -1,0 +1,1 @@
+{"intake_sha256":"55d1a9a98cf43291c7086f61a4f4f421fbee4934674289cdcc7c168a92e518a3","schema":"behavior-answers/0.1","values":{"correlation_key":null,"correlation_owner":null,"durability_mechanism":null,"max_attempts":null,"receipt_boundary":null,"reconciliation_owner":null,"reconciliation_strategy":null,"retry_delay_ms":null,"success_definition":null,"timeout_ms":null}}

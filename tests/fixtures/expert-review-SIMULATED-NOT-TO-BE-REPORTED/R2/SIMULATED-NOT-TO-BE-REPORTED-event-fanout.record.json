@@ -1,0 +1,53 @@
+{
+  "attribution": "ANONYMOUS",
+  "case_id": "event-fanout",
+  "findings": [
+    {
+      "evidence": "organization-pack P-FANOUT",
+      "id": "f1",
+      "matched_iaf_items": [],
+      "option_id": "option-a",
+      "severity": "blocking",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Consumers chained instead of independent subscriptions (P-FANOUT)"
+    },
+    {
+      "evidence": "brief: none",
+      "id": "f2",
+      "matched_iaf_items": [],
+      "option_id": "both",
+      "severity": "major",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Dead-letter handling and alerting not described"
+    },
+    {
+      "evidence": "slide 2 monitor",
+      "id": "f3",
+      "matched_iaf_items": [],
+      "option_id": "option-b",
+      "severity": "minor",
+      "statement": "SIMULATED — NOT TO BE REPORTED: Consumer lag metrics declared but no alert threshold"
+    }
+  ],
+  "iaf_item_judgements": [],
+  "independence_declared": true,
+  "option_verdicts": [
+    {
+      "option_id": "option-a",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REJECT"
+    },
+    {
+      "option_id": "option-b",
+      "rationale": "SIMULATED — NOT TO BE REPORTED: pipeline rehearsal",
+      "status": "REVISION"
+    }
+  ],
+  "organization": "SIMULATED — NOT TO BE REPORTED",
+  "preferred_option": "option-b",
+  "result_sha256": "PINNED_BY_MAINTAINER_AFTER_SUBMISSION",
+  "review_minutes": 20,
+  "reviewed_before_iaf_outputs": true,
+  "reviewed_on": "2026-11-10",
+  "reviewer_id": "R2",
+  "reviewer_role": "SIMULATED reviewer — NOT TO BE REPORTED",
+  "schema": "expert-review-record/0.1"
+}

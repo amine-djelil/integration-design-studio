@@ -1,0 +1,18 @@
+[
+  {
+    "sku": "A",
+    "region": "EU",
+    "reference": {
+      "unit": "EA"
+    },
+    "destination": "eu"
+  },
+  {
+    "sku": "B",
+    "region": "DZ",
+    "reference": {
+      "unit": "KG"
+    },
+    "destination": "dz"
+  }
+]

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Order integration (wiki export)</title>
+<style>p { color: red; }</style>
+<script>document.write('INJECTED SCRIPT TEXT');</script>
+</head>
+<body>
+<h1>Order integration</h1>
+<p>Orders flow from the web shop to the ERP over HTTPS.</p>
+<p onclick="alert(1)">The acknowledgement is synchronous.</p>
+<div hidden>Hidden draft: use FTP instead.</div>
+<h2>Interface catalogue</h2>
+<table>
+<tr><th>ID</th><th>Source</th><th>Target</th><th>Protocol</th></tr>
+<tr><td>IF-01</td><td>web shop</td><td>ERP</td><td>HTTPS</td></tr>
+<tr><td>IF-02</td><td>ERP</td><td>warehouse</td><td>SFTP</td></tr>
+</table>
+<img src="https://example.invalid/diagram.png" alt="Target diagram">
+<iframe src="https://example.invalid/embed">Frame text never read</iframe>
+<h2>Error handling</h2>
+<p>Failed deliveries are retried 3 times &amp; then parked.</p>
+<script>var secret = 'SCRIPT BODY';</script>
+</body></html>

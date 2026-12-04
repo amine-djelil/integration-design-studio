@@ -1,0 +1,20 @@
+{
+  "schema": "criterion-dependencies/0.1",
+  "id": "synthetic-orders-dependencies",
+  "classification": "synthetic",
+  "decision_request_sha256": "db42dcffb922cb7a30c0532adf65ed88265e631a4eeb73e352c7a0552f0fc376",
+  "edges": [
+    {
+      "prerequisite_id": "idempotency",
+      "dependent_id": "acceptance",
+      "reason": "Duplicate handling can affect interpretation of acknowledgement",
+      "owner": "architecture-owner"
+    },
+    {
+      "prerequisite_id": "acceptance",
+      "dependent_id": "service",
+      "reason": "Acknowledgement behavior may affect service-level assumptions",
+      "owner": "architecture-owner"
+    }
+  ]
+}

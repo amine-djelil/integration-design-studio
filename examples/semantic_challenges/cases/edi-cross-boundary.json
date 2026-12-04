@@ -1,0 +1,18 @@
+{
+  "schema": "architecture-semantic-bridge/0.1",
+  "id": "bridge-edi-cross-boundary",
+  "classification": "synthetic",
+  "decision_sha256": "bedd2339d14856ecb12b341cd004ec724950d50790c1898429e90d3ace2c10de",
+  "organization_pack_sha256": "0d94f9db63868a709f312e2540536b7e72b6734b200f1ac6e4e405dca06a5765",
+  "mappings": [
+    {
+      "policy_id": "P-SECRETS",
+      "criterion_ids": [
+        "secrets"
+      ],
+      "owner": "Fictional architecture board",
+      "rationale": "Synthetic reviewer mapping: the declared mandatory policy addresses this common criterion."
+    }
+  ],
+  "review_status": "HUMAN_MAPPING_NOT_AUTHENTICATED"
+}

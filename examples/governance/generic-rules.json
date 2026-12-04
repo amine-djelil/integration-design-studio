@@ -1,0 +1,339 @@
+[
+  {
+    "id": "GOV-001",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Separate rule proposal from rule publication",
+    "owner_role": "architecture",
+    "layers": [
+      "tool",
+      "governance"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "AC-5",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Review by a distinct person and server-side permission check"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "GOV-002",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Control catalogue changes",
+    "owner_role": "architecture",
+    "layers": [
+      "tool",
+      "governance"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "CM-3",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "PR, review decision and published commit"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "SEC-001",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Justify least privilege",
+    "owner_role": "security",
+    "layers": [
+      "platform",
+      "operations",
+      "tool"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "AC-6",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Access matrix and denial tests"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "SEC-002",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Protect data in transit according to risk",
+    "owner_role": "security",
+    "layers": [
+      "exchanges",
+      "data"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "SC-8",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Classification, trust boundaries and verified configuration"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "SEC-003",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Define auditable events",
+    "owner_role": "security",
+    "layers": [
+      "exchanges",
+      "operations",
+      "tool"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "AU-2",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Selected events, responsibilities and justification"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "SEC-004",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Define the content of audit records",
+    "owner_role": "security",
+    "layers": [
+      "data",
+      "operations",
+      "tool"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "AU-3",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Audit record fields, handling of sensitive data and scenarios"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "SEC-005",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Validate inputs at the relevant boundaries",
+    "owner_role": "security",
+    "layers": [
+      "need",
+      "contracts",
+      "exchanges"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "SI-10",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Contract, validation checks and rejection scenarios"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  },
+  {
+    "id": "SEC-006",
+    "version": "0.1.0",
+    "scope": "generic",
+    "organization": null,
+    "status": "draft",
+    "kind": "recommendation",
+    "title": "Analyse risks across all layers",
+    "owner_role": "security",
+    "layers": [
+      "need",
+      "contracts",
+      "data",
+      "exchanges",
+      "platform",
+      "operations",
+      "tool"
+    ],
+    "applicability": {
+      "mode": "risk_based",
+      "unknown": "requires_review"
+    },
+    "sources": [
+      {
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "version": "SP 800-53 Rev. 5",
+        "locator": "RA-3",
+        "relationship": "adaptation",
+        "interpretation": "Control proposal for the kit; neither a universal obligation nor a compliance attestation.",
+        "verified_on": "2026-10-31"
+      }
+    ],
+    "verification": {
+      "mode": "human_review",
+      "expected_evidence": "Risk analysis, measures and residual risks"
+    },
+    "review": {
+      "validated_by": null,
+      "approval_pr": null
+    },
+    "conflicts_with": [],
+    "waiver": {
+      "requires_authority": true,
+      "requires_expiry": true
+    }
+  }
+]

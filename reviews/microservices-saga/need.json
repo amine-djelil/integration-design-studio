@@ -1,0 +1,132 @@
+{
+  "schema": "design-brief/0.1",
+  "id": "saga-order-demo",
+  "name": "Saga de commande microservices (synthétique)",
+  "objective": "Coordonner commande, paiement et stock sans transaction distribuée globale, avec compensation et cohérence observable à qualifier.",
+  "requirements": [
+    {
+      "id": "saga-coordination",
+      "statement": "Tracer les étapes et décisions de la saga.",
+      "acceptance": "Chaque étape a un état corrélé et une responsabilité de reprise déclarée."
+    },
+    {
+      "id": "compensation",
+      "statement": "Prévoir la compensation des étapes déjà validées en cas de refus.",
+      "acceptance": "Un responsable et un mécanisme de compensation sont spécifiés avant mise en production."
+    }
+  ],
+  "participants": [
+    {
+      "id": "order",
+      "role": "Order service"
+    },
+    {
+      "id": "coordinator",
+      "role": "Saga coordinator"
+    },
+    {
+      "id": "payment",
+      "role": "Payment service"
+    },
+    {
+      "id": "inventory",
+      "role": "Inventory service"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "order-event",
+      "version": "1.0",
+      "sha256": "84fee2bf858a3a62d9684d9aebd25902e53a4daf64bf8d1760827203e1735f0f",
+      "format": "synthetic contract; source file pinned in manifest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "receive-order",
+      "kind": "receive",
+      "source": "order",
+      "target": "coordinator",
+      "contract_ids": [
+        "order-event"
+      ],
+      "requirement_ids": [
+        "saga-coordination"
+      ]
+    },
+    {
+      "id": "reserve-stock",
+      "kind": "invoke",
+      "source": "coordinator",
+      "target": "inventory",
+      "contract_ids": [
+        "order-event"
+      ],
+      "requirement_ids": [
+        "saga-coordination",
+        "compensation"
+      ]
+    },
+    {
+      "id": "capture-payment",
+      "kind": "invoke",
+      "source": "coordinator",
+      "target": "payment",
+      "contract_ids": [
+        "order-event"
+      ],
+      "requirement_ids": [
+        "saga-coordination",
+        "compensation"
+      ]
+    },
+    {
+      "id": "publish-state",
+      "kind": "emit",
+      "source": "coordinator",
+      "target": "order",
+      "contract_ids": [
+        "order-event"
+      ],
+      "requirement_ids": [
+        "saga-coordination"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "before": "receive-order",
+      "after": "reserve-stock"
+    },
+    {
+      "before": "reserve-stock",
+      "after": "capture-payment"
+    },
+    {
+      "before": "capture-payment",
+      "after": "publish-state"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "saga-compensation",
+      "statement": "Compensation et rejouabilité doivent être vérifiées par les owners des services.",
+      "requirement_ids": [
+        "compensation"
+      ],
+      "capability": "compensation"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "compensation-owner",
+      "question": "Quel service est autorité de compensation ? Quel état persistant fait foi ?",
+      "owner": "Microservice owners"
+    },
+    {
+      "id": "consistency-slo",
+      "question": "Quelle fenêtre de cohérence éventuelle et quels SLO sont acceptables ?",
+      "owner": "Business owner"
+    }
+  ]
+}

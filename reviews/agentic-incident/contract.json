@@ -1,0 +1,21 @@
+{
+  "schema": "synthetic-contract/0.1",
+  "id": "incident-envelope",
+  "fields": [
+    {
+      "name": "incident_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "observations",
+      "type": "array",
+      "required": true
+    },
+    {
+      "name": "proposed_action",
+      "type": "string",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+ "init_notice": "",
+ "example_loaded": "Fictional EDI case loaded, with rules and design details. Run the review to generate the deliverables.",
+ "v119_controls_present": true,
+ "default_stats": [
+  "StatusREVISION_REQUIRED",
+  "Option examinedsync",
+  "Risks raised5",
+  "HLD / DD gaps8",
+  "FingerprintsSupplied by the author",
+  "LLM-derived items0"
+ ],
+ "repin_notice": "3 fingerprint(s) recomputed; the recomputation will be recorded in the dossier (pin_mode STUDIO_REPINNED). No approval or validation follows from it.",
+ "repin_count": 3,
+ "repinned_stats": [
+  "StatusREVISION_REQUIRED",
+  "Option examinedsync",
+  "Risks raised5",
+  "HLD / DD gaps8",
+  "FingerprintsRecomputed by the Studio (3)",
+  "LLM-derived items0"
+ ],
+ "decision_report_has_annex": true,
+ "source_mismatch_confirm_asked": true,
+ "source_sha_untouched_after_refusal": true,
+ "source_repin_after_confirm": true,
+ "prompt_fenced": true,
+ "redact_term": "general",
+ "assist_notice": "Prepared prompt (extract, SHA abdc13403810…). No network call made; paste the model response below.",
+ "banner_classification": "synthetic",
+ "redacted_prompt_hides_term": true,
+ "restricted_refused_without_confirm": true,
+ "restricted_prepared_after_confirm": true,
+ "assist_validate_notice": "Response validated: proposals displayed. Nothing was added to the dossier.",
+ "assist_result_has_value_column": true,
+ "assist_apply_notice": "1 proposal(s) added to the draft as declarations to qualify; their origin (model) will be recorded in the dossier. Warning: 1 claim(s) have a quotation that does not contain the proposed value — check against the slide. Subject, scope and owner of the proposed controls remain to be completed.",
+ "apply_warns_value_not_in_quote": true,
+ "llm_stats": [
+  "StatusREVISION_REQUIRED",
+  "Option examinedsync",
+  "Risks raised5",
+  "HLD / DD gaps8",
+  "FingerprintsRecomputed by the Studio (4)",
+  "LLM-derived items1"
+ ]
+}

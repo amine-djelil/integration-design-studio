@@ -1,0 +1,524 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "orders"
+        },
+        {
+          "facet": "interaction",
+          "value": "sync"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "request_response"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "oauth2_client_credentials"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "api"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": true
+        }
+      ],
+      "id": "01-erp-sync",
+      "scenario": "Synchronous order; ERP response expected.",
+      "title": "ERP order direct"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "orders"
+        },
+        {
+          "facet": "interaction",
+          "value": "async"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "at_least_once"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "bursty"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "oauth2_client_credentials"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "message_queue"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": true
+        }
+      ],
+      "id": "02-erp-durable",
+      "scenario": "Deferred receipt with potentially duplicated deliveries.",
+      "title": "ERP order durable"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "inventory"
+        },
+        {
+          "facet": "interaction",
+          "value": "async"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "at_least_once"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "mtls"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "pubsub"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": false
+        }
+      ],
+      "id": "03-event-broadcast",
+      "scenario": "Event shared between several consumers.",
+      "title": "Publication event"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "knowledge"
+        },
+        {
+          "facet": "interaction",
+          "value": "async"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "not_applicable"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "managed_identity"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "agentic"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": true
+        }
+      ],
+      "id": "04-agent-write",
+      "scenario": "Agentic orchestration with tools able to modify the ERP.",
+      "title": "Business agent"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "knowledge"
+        },
+        {
+          "facet": "interaction",
+          "value": "async"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "not_applicable"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "managed_identity"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "agentic"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": false
+        }
+      ],
+      "id": "05-agent-read",
+      "scenario": "Read-only agent without business actions.",
+      "title": "Advisory agent"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "catalog"
+        },
+        {
+          "facet": "interaction",
+          "value": "batch"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "file_transfer"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "keypair"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "file"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": false
+        }
+      ],
+      "id": "06-batch-file",
+      "scenario": "Nightly flow without event publication.",
+      "title": "File transfer"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [],
+      "id": "07-no-context",
+      "scenario": "All qualification data are unknown.",
+      "title": "Incomplete context"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "orders"
+        },
+        {
+          "facet": "interaction",
+          "value": "sync"
+        },
+        {
+          "facet": "delivery_semantics",
+          "value": "request_response"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "bursty"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "mtls"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "api"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": true
+        }
+      ],
+      "id": "08-sync-burst",
+      "scenario": "Load peak, but a synchronous response contract is declared.",
+      "title": "Loaded synchronous"
+    },
+    {
+      "expected": [
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "ACK-SEMANTICS"
+        },
+        {
+          "applicability": "UNDETERMINED",
+          "rule_id": "DUPLICATE-DELIVERY"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "PEAK-ISOLATION"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "SECRETS-CUSTODY"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "rule_id": "EVENT-FANOUT"
+        },
+        {
+          "applicability": "NOT_APPLICABLE",
+          "rule_id": "AGENTIC-SIDE-EFFECTS"
+        }
+      ],
+      "facts": [
+        {
+          "facet": "flow_domain",
+          "value": "inventory"
+        },
+        {
+          "facet": "interaction",
+          "value": "async"
+        },
+        {
+          "facet": "peak_profile",
+          "value": "stable"
+        },
+        {
+          "facet": "auth_scheme",
+          "value": "mtls"
+        },
+        {
+          "facet": "integration_pattern",
+          "value": "pubsub"
+        },
+        {
+          "facet": "writes_business_system",
+          "value": false
+        }
+      ],
+      "id": "09-event-unknown-delivery",
+      "scenario": "Explicit broadcast but unknown broker guarantee.",
+      "title": "Event without delivery semantics"
+    }
+  ],
+  "classification": "synthetic",
+  "id": "cross-platform-synthetic-benchmark",
+  "rulebook_sha256": "af19e0b2ed74f49c506f748a58a724e064dbd952b01fdfed6a98433b7fdc648b",
+  "schema": "contextual-rule-corpus/0.1"
+}

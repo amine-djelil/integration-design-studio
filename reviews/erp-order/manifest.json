@@ -1,0 +1,21 @@
+{
+  "schema": "iaf-git-review/0.1",
+  "classification": "synthetic",
+  "reviewer_role": "integration-architect",
+  "id": "erp-order",
+  "title": "Remise de commande ERP avec gestion des doublons",
+  "description": "Architecture ERP et documentation des risques de résultat inconnu, sans API SAP réelle.",
+  "inputs": {
+    "need": "examples/design/need.json",
+    "profile": "examples/design/workato.json",
+    "options": "examples/design/options.json",
+    "justifications": "examples/design/justifications.json"
+  },
+  "patterns": [
+    "eip.idempotent-receiver",
+    "microservices.transactional-outbox"
+  ],
+  "contracts": {
+    "order": "examples/design/order-contract.json"
+  }
+}

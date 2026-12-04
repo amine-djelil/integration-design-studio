@@ -1,0 +1,39 @@
+{
+ "before": {
+  "chain": "EMPTY",
+  "chain_text": "Record chain (SHA-256): EMPTY",
+  "heads": [],
+  "text": "Decision recordsRecord chain (SHA-256): EMPTYNo decision record.",
+  "alert": null,
+  "canonical": 0
+ },
+ "en": {
+  "chain": "INTACT",
+  "chain_text": "Record chain (SHA-256): INTACT · every record is unchanged since it was written.",
+  "heads": [
+   "Decision record #1 · defer · 2026-11-11 10:10:46 · declared by root"
+  ],
+  "text": "Decision recordsRecord chain (SHA-256): INTACT · every record is unchanged since it was written.Decision record #1 · defer · 2026-11-11 10:10:46 · declared by rootversion 1 · run run-d13b509bddd1f1d8ce397920DECLARED_NOT_AUTHENTICATED · declared, not authenticated: IAF authenticates nobody and approves nothing.Rationale: Synthetic e2e rationale.",
+  "alert": null,
+  "canonical": 1
+ },
+ "fr": {
+  "chain": "INTACT",
+  "chain_text": "Chaîne des enregistrements (SHA-256) : INTACT · chaque enregistrement est inchangé depuis son écriture.",
+  "heads": [
+   "Enregistrement de décision #1 · defer · 2026-11-11 10:10:46 · déclaré par root"
+  ],
+  "text": "Enregistrements de décisionChaîne des enregistrements (SHA-256) : INTACT · chaque enregistrement est inchangé depuis son écriture.Enregistrement de décision #1 · defer · 2026-11-11 10:10:46 · déclaré par rootversion 1 · exécution run-d13b509bddd1f1d8ce397920DECLARED_NOT_AUTHENTICATED · déclaré, non authentifié : IAF n’authentifie personne et n’approuve rien.Justification : Synthetic e2e rationale.",
+  "alert": null,
+  "canonical": 1
+ },
+ "broken": {
+  "chain": "BROKEN",
+  "chain_text": "Record chain (SHA-256): BROKEN",
+  "heads": [],
+  "text": "Decision recordsRecord chain (SHA-256): BROKENWarning: the decision record chain is BROKEN at record #1. A record was modified, removed or reordered after it was written. Only the records before it are shown, and no decision can be recorded until the dossier is restored from a backup.No decision record.",
+  "alert": "Warning: the decision record chain is BROKEN at record #1. A record was modified, removed or reordered after it was written. Only the records before it are shown, and no decision can be recorded until the dossier is restored from a backup.",
+  "canonical": 1
+ }
+}
+OK ui_studio_decision_e2e

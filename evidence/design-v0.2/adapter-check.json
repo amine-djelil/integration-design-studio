@@ -1,0 +1,9 @@
+{
+  "scope": "Local legacy ESB migration-tool synthetic build output, not production",
+  "adapter": "migration-plan/0.1",
+  "export_sha256": "e296a0d2844352c16c97325024cd314e93255f593f77d0ba3bafb55f221f7cdd",
+  "operations_retained": 2,
+  "equivalence": "NOT_RUN",
+  "qualification": "HUMAN_RECONCILIATION_REQUIRED",
+  "all_original_content_retained": true
+}

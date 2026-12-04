@@ -1,0 +1,423 @@
+{
+ "schema": "architecture-assessment/0.1",
+ "id": "realistic-deck",
+ "classification": "synthetic",
+ "title": "Northwind Cosmetics - realistic deck intake test (SYNTHETIC)",
+ "source_sha256": "a69be80b662552dbaaa06702d9cff62c969172f049c0b92e9b1e895b0ff1e759",
+ "claims": [
+  {
+   "id": "table-cell",
+   "subject": "orders",
+   "attribute": "producer",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "ERP-X",
+   "evidence": [
+    {
+     "slide": 4,
+     "kind": "text",
+     "quote": "ERP-X -> EventHub Order status"
+    }
+   ]
+  },
+  {
+   "id": "grouped-shape",
+   "subject": "orders",
+   "attribute": "gateway",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "gateone-erp"
+   },
+   "value": "GateOne",
+   "evidence": [
+    {
+     "slide": 6,
+     "kind": "text",
+     "quote": "NESTED GROUP: GateOne API gateway"
+    }
+   ]
+  },
+  {
+   "id": "notes-only",
+   "subject": "orders",
+   "attribute": "retry-budget",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "gateone-erp"
+   },
+   "value": "5 attempts",
+   "evidence": [
+    {
+     "slide": 5,
+     "kind": "text",
+     "quote": "retry budget is 5 attempts"
+    }
+   ]
+  },
+  {
+   "id": "chart-title",
+   "subject": "orders",
+   "attribute": "peak-volume",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-inbound"
+   },
+   "value": "12000",
+   "evidence": [
+    {
+     "slide": 8,
+     "kind": "text",
+     "quote": "Peak 12000 orders per day"
+    }
+   ]
+  },
+  {
+   "id": "hidden-declaration",
+   "subject": "orders",
+   "attribute": "delivery-pattern",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "point-to-point",
+   "evidence": [
+    {
+     "slide": 31,
+     "kind": "text",
+     "quote": "INT-102 used point-to-point queues"
+    }
+   ]
+  },
+  {
+   "id": "visible-declaration",
+   "subject": "orders",
+   "attribute": "delivery-pattern",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "publish_subscribe",
+   "evidence": [
+    {
+     "slide": 28,
+     "kind": "text",
+     "quote": "INT-102 | delivery-pattern | publish_subscribe"
+    }
+   ]
+  },
+  {
+   "id": "image-text",
+   "subject": "orders",
+   "attribute": "topic",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "ORDERS V2",
+   "evidence": [
+    {
+     "slide": 10,
+     "kind": "text",
+     "quote": "TOPIC ORDERS V2"
+    }
+   ]
+  },
+  {
+   "id": "image-visual",
+   "subject": "orders",
+   "attribute": "topology",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "erp-to-eventhub",
+   "evidence": [
+    {
+     "slide": 10,
+     "kind": "visual"
+    }
+   ]
+  },
+  {
+   "id": "alt-text",
+   "subject": "orders",
+   "attribute": "polling",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "wms-gateone"
+   },
+   "value": "5 minutes",
+   "evidence": [
+    {
+     "slide": 11,
+     "kind": "text",
+     "quote": "polls GateOne every 5 minutes"
+    }
+   ]
+  },
+  {
+   "id": "split-runs",
+   "subject": "orders",
+   "attribute": "topic-name",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "nw.orders.v2",
+   "evidence": [
+    {
+     "slide": 19,
+     "kind": "text",
+     "quote": "published on EventHub topic nw.orders.v2"
+    }
+   ]
+  },
+  {
+   "id": "non-ascii",
+   "subject": "orders",
+   "attribute": "max-size",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "256 KB",
+   "evidence": [
+    {
+     "slide": 15,
+     "kind": "text",
+     "quote": "Größe der Nachricht ≤ 256 KB"
+    }
+   ]
+  },
+  {
+   "id": "cjk-table",
+   "subject": "orders",
+   "attribute": "dlq-term",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-eventhub"
+   },
+   "value": "死信队列",
+   "evidence": [
+    {
+     "slide": 30,
+     "kind": "text",
+     "quote": "死信队列 dead-letter queue"
+    }
+   ]
+  },
+  {
+   "id": "moved-slide",
+   "subject": "orders",
+   "attribute": "summary",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "overview"
+   },
+   "value": "moved",
+   "evidence": [
+    {
+     "slide": 2,
+     "kind": "text",
+     "quote": "MOVED-SLIDE: this summary was added last"
+    }
+   ]
+  },
+  {
+   "id": "master-footer",
+   "subject": "orders",
+   "attribute": "classification",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "overview"
+   },
+   "value": "SYNTHETIC",
+   "evidence": [
+    {
+     "slide": 1,
+     "kind": "text",
+     "quote": "master footer text"
+    }
+   ]
+  },
+  {
+   "id": "long-list-tail",
+   "subject": "orders",
+   "attribute": "consumer-group",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "eventhub-wms"
+   },
+   "value": "cg-120",
+   "evidence": [
+    {
+     "slide": 14,
+     "kind": "text",
+     "quote": "consumer group cg-120"
+    }
+   ]
+  },
+  {
+   "id": "chartex-raw",
+   "subject": "orders",
+   "attribute": "closing-backlog",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-inbound"
+   },
+   "value": "12000",
+   "evidence": [
+    {
+     "slide": 21,
+     "kind": "text",
+     "quote": "CX-CATEGORY closing backlog=12000"
+    }
+   ]
+  },
+  {
+   "id": "chartex-formatted",
+   "subject": "orders",
+   "attribute": "opening-backlog",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "erp-inbound"
+   },
+   "value": "10,000",
+   "evidence": [
+    {
+     "slide": 21,
+     "kind": "text",
+     "quote": "opening backlog=10000 (10,000)"
+    }
+   ]
+  },
+  {
+   "id": "off-slide-text",
+   "subject": "orders",
+   "attribute": "basic-auth",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "wms-gateone"
+   },
+   "value": "enabled",
+   "evidence": [
+    {
+     "slide": 24,
+     "kind": "text",
+     "quote": "legacy basic auth still enabled"
+    }
+   ]
+  },
+  {
+   "id": "white-text",
+   "subject": "orders",
+   "attribute": "sla",
+   "scope": {
+    "phase": "TO_BE",
+    "flow": "orders",
+    "boundary": "overview"
+   },
+   "value": "no SLA agreed",
+   "evidence": [
+    {
+     "slide": 25,
+     "kind": "text",
+     "quote": "no SLA agreed yet"
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "distribution",
+   "title": "Event distribution",
+   "priority": "P0",
+   "owner": "fictional-architect",
+   "question": "How is the order status distributed to consumers?",
+   "required_facts": [
+    {
+     "subject": "orders",
+     "attribute": "delivery-pattern",
+     "scope": {
+      "phase": "TO_BE",
+      "flow": "orders",
+      "boundary": "erp-eventhub"
+     }
+    }
+   ],
+   "references": [
+    {
+     "title": "Publish-Subscribe Channel - Enterprise Integration Patterns",
+     "authors": [
+      "Gregor Hohpe",
+      "Bobby Woolf"
+     ],
+     "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+     "relationship": "conceptual-reference",
+     "locator": "Publish-Subscribe Channel",
+     "source_version": "Unversioned EIP web page",
+     "checked_on": null,
+     "access_status": "not-rechecked",
+     "interpretation": "Conceptual reference only; not an enterprise policy.",
+     "reuse_limit": "Fictional test dossier; no architecture approval implied."
+    }
+   ]
+  },
+  {
+   "id": "retries",
+   "title": "Retry budget",
+   "priority": "P1",
+   "owner": "fictional-architect",
+   "question": "What retry budget applies before an order is parked?",
+   "required_facts": [
+    {
+     "subject": "orders",
+     "attribute": "retry-budget",
+     "scope": {
+      "phase": "TO_BE",
+      "flow": "orders",
+      "boundary": "gateone-erp"
+     }
+    }
+   ],
+   "references": [
+    {
+     "title": "Publish-Subscribe Channel - Enterprise Integration Patterns",
+     "authors": [
+      "Gregor Hohpe",
+      "Bobby Woolf"
+     ],
+     "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+     "relationship": "conceptual-reference",
+     "locator": "Publish-Subscribe Channel",
+     "source_version": "Unversioned EIP web page",
+     "checked_on": null,
+     "access_status": "not-rechecked",
+     "interpretation": "Conceptual reference only; not an enterprise policy.",
+     "reuse_limit": "Fictional test dossier; no architecture approval implied."
+    }
+   ]
+  }
+ ],
+ "reconciliations": []
+}

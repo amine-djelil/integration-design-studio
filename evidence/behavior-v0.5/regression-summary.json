@@ -1,0 +1,64 @@
+{
+  "approval_assurance": "demonstration only",
+  "bundle_roundtrip": "passed",
+  "deterministic_replay": "identical for every scenario",
+  "engine": "d4559b79bced8957513e5a87aa11197d5ed8243392058d62760c988272081d92",
+  "integrity": "valid",
+  "llm_evidence": "synthetic file contribution only; no model API execution",
+  "platform_evidence": "declared contexts only; no Workato or Camel execution",
+  "runs": {
+    "assistant_advisory": {
+      "id": "run-c5bbacede7a72edebbe783f4",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "95195f54f72cd7514985b3c87fce560da68bf44ed759be147c174ea3c711694b"
+    },
+    "corrected": {
+      "id": "run-fd2ddc56b6e7b5e3ab5f2809",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "be3bcb2f6d2ca36c7fcd1b75819658bf1dbcebf3cb3e57947877e1bf79d7380b"
+    },
+    "human_arbitration": {
+      "id": "run-05ac7e10e2ec5c4a548faa79",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "693e4082c96264749b919973b955706cfdca09c72367da9fbae12d65852390a6"
+    },
+    "initial": {
+      "id": "run-a4abbdb6feebe41888dff5a8",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "57a198b6cc320ba1d5d53342eab6b50c5431881c3bd1a422f1ea96d6daf1838e"
+    },
+    "missing_auth": {
+      "id": "run-17578a862d5f7f642983ab66",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "3a8adf06b74d0b62a28ec3b16b232f20d7640fecbdf273ea11c5330e58985cb0"
+    },
+    "second_declared_platform": {
+      "id": "run-a04765cfaf45b7859ce47cff",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "b7d7ca61a0e409608372cd85e5278a9fb3b60a79911b8535b2abbeb7dce5071a"
+    },
+    "unknown_context": {
+      "id": "run-aeebbb42f2a053ea5ec32a87",
+      "kind": "Run",
+      "revision": 1,
+      "sha256": "382d385ba86976609fd229ccdca83772840d551659636cbb26e1071bd5729c54"
+    }
+  },
+  "scenarios": {
+    "assistant_advisory": "Continue",
+    "corrected": "Continue",
+    "human_arbitration": "Partial",
+    "initial": "Continue",
+    "missing_auth": "Blocked",
+    "second_declared_platform": "Continue",
+    "unknown_context": "Partial"
+  },
+  "transitive_impact": "detected without rewriting historical decisions",
+  "version": "0.5.0"
+}

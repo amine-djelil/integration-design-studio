@@ -1,0 +1,11 @@
+{
+  "python": "3.13 (CPython, Linux x86_64) and 3.10.20 (CPython, Linux x86_64, standalone build); one full run each",
+  "tests_executed": 797,
+  "tests_passed": 797,
+  "tests_skipped_py310": 4,
+  "ci_steps_replayed_locally": 23,
+  "ci_steps_passed": 23,
+  "concurrency_repeats": "ConcurrentPilotTests run 60 times in a row after the archive fix, 60/60 OK",
+  "source": "IAF Studio 1.21.0 = 1.20.1 + T-C03, T-C09, T-B05, T-D04, T-F06",
+  "note": "Logs carry no local paths. The v1.20.1 replay listed 22 steps and omitted the benchmark-technical job; this replay runs all 23."
+}

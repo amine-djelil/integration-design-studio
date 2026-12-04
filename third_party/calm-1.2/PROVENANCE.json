@@ -1,0 +1,86 @@
+{
+  "repository": "finos/architecture-as-code",
+  "commit": "3678be543fc3855d0ad5086709b13694e77e5d18",
+  "schema_version": "1.2",
+  "purpose": "optional development validation; not IAF runtime",
+  "files": [
+    {
+      "file": "calm-timeline.json",
+      "upstream_path": "calm/release/1.2/meta/calm-timeline.json",
+      "blob_sha": "17dcd6f1c62e68ccc7b0aed0f7187080e8f5290a",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/calm-timeline.json"
+    },
+    {
+      "file": "calm.json",
+      "upstream_path": "calm/release/1.2/meta/calm.json",
+      "blob_sha": "c79d7859c37bdadabf01d5c9617433142e36a0c7",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/calm.json"
+    },
+    {
+      "file": "control-requirement.json",
+      "upstream_path": "calm/release/1.2/meta/control-requirement.json",
+      "blob_sha": "999d8aede6757856bf8639e802e6281ed045c629",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/control-requirement.json"
+    },
+    {
+      "file": "control.json",
+      "upstream_path": "calm/release/1.2/meta/control.json",
+      "blob_sha": "e1a10ce3a89814301e83ec9a1600cbf18abeb6fb",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/control.json"
+    },
+    {
+      "file": "core.json",
+      "upstream_path": "calm/release/1.2/meta/core.json",
+      "blob_sha": "47ef4580d8e033dec92156cc7377b063144c177f",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/core.json"
+    },
+    {
+      "file": "decorators.json",
+      "upstream_path": "calm/release/1.2/meta/decorators.json",
+      "blob_sha": "53e1a772d675ad462669f63e6809c086d600e688",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/decorators.json"
+    },
+    {
+      "file": "evidence.json",
+      "upstream_path": "calm/release/1.2/meta/evidence.json",
+      "blob_sha": "abd5ed1d32339367d7dd10a32eceedffe39e0de4",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/evidence.json"
+    },
+    {
+      "file": "flow.json",
+      "upstream_path": "calm/release/1.2/meta/flow.json",
+      "blob_sha": "5ffd550a6640c3599871800f5acf7c27ee27aeae",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/flow.json"
+    },
+    {
+      "file": "interface.json",
+      "upstream_path": "calm/release/1.2/meta/interface.json",
+      "blob_sha": "9e06ab9c20700a887d50ee833b4a8eca7e958376",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/interface.json"
+    },
+    {
+      "file": "timeline.json",
+      "upstream_path": "calm/release/1.2/meta/timeline.json",
+      "blob_sha": "b9ac6047089d57d78cd9a4ca32ded94925b7a783",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/timeline.json"
+    },
+    {
+      "file": "units.json",
+      "upstream_path": "calm/release/1.2/meta/units.json",
+      "blob_sha": "91f8bdcf636814a0001c1511e131bc88b36603d7",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/calm/release/1.2/meta/units.json"
+    },
+    {
+      "file": "LICENSE",
+      "upstream_path": "LICENSE",
+      "blob_sha": "f24de98ce747e0ad8264491113b12444772b0f6b",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/LICENSE"
+    },
+    {
+      "file": "NOTICE",
+      "upstream_path": "NOTICE",
+      "blob_sha": "87d9b875cd71e821a51c9cfd6b3bbc97e78d92de",
+      "url": "https://github.com/finos/architecture-as-code/blob/3678be543fc3855d0ad5086709b13694e77e5d18/NOTICE"
+    }
+  ]
+}

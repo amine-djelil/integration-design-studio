@@ -1,0 +1,14 @@
+{
+  "python": "3.13 (CPython, Linux x86_64, single run) and 3.10.12 (CPython, Linux, macOS virtual machine, three batches test_[a-c]*/test_[d-k]*/test_[l-z]* = 171 + 291 + 260)",
+  "tests_executed": 722,
+  "tests_passed": 722,
+  "test_runner": "python -m unittest discover -s tests",
+  "source": "IAF Studio 1.19.1 = da0735d + corrective patch (audit delta review D-02..D-11, remediation plan T-C05/C06/C07/C08/E04/D07/F02)",
+  "ci_steps_replayed_locally": 22,
+  "ci_steps_passed": 22,
+  "ci_jobs_covered": "check (16 steps), git-native-review, decision-review (evaluate-decision, llm-prepare, stress corpus, rule corpus), architecture-benchmark, semantic-challenges",
+  "wheel": "integration_architecture_framework-1.19.1-py3-none-any.whl, 208 files, installed with --no-deps --no-index in a separate venv; review-demo and benchmark-semantic replayed (MATCH 6/6)",
+  "studio_e2e": "jsdom-driven /review page against a real local server (trusted-local mode, synthetic data): provenance AUTHOR_PINNED/STUDIO_REPINNED, REPIN_SOURCE_MISMATCH confirmation, redaction, restricted acknowledgement, VALUE_NOT_IN_QUOTE warning, LLM item count persisted",
+  "independent_semantic_validation": "NOT_PERFORMED",
+  "note": "Logs carry no local paths."
+}

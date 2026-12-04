@@ -1,0 +1,108 @@
+{
+  "schema": "knowledge-paraphrase-cases/0.1",
+  "classification": "synthetic",
+  "knowledge": "packaged base (eip-hohpe-woolf, iaf-reference-checklists)",
+  "note": "Synthetic paraphrases written by the IAF maintainers, who know the entries: a smoke check of the hybrid ranking, not a benchmark. With the test embedder the gains come from spelling variants and shared word fragments (lexical), not from meaning.",
+  "cases": [
+    {
+      "id": "p01",
+      "query": "avoid duplicates when the same message is delivered twice",
+      "expected": "eip.idempotent-receiver"
+    },
+    {
+      "id": "p02",
+      "query": "put messages back in the right order",
+      "expected": "eip.resequencer"
+    },
+    {
+      "id": "p03",
+      "query": "send large attachments by reference instead of in the message",
+      "expected": "eip.claim-check"
+    },
+    {
+      "id": "p04",
+      "query": "broadcast one event to many subscribers",
+      "expected": "eip.publish-subscribe"
+    },
+    {
+      "id": "p05",
+      "query": "where do undeliverable messages end up",
+      "expected": "eip.dead-letter-channel"
+    },
+    {
+      "id": "p06",
+      "query": "convert a payload from one format into another",
+      "expected": "eip.message-translator"
+    },
+    {
+      "id": "p07",
+      "query": "add missing data looked up in another system",
+      "expected": "eip.content-enricher"
+    },
+    {
+      "id": "p08",
+      "query": "copy traffic to a monitoring channel without changing it",
+      "expected": "eip.wire-tap"
+    },
+    {
+      "id": "p09",
+      "query": "discard stale messages after a deadline",
+      "expected": "eip.message-expiration"
+    },
+    {
+      "id": "p10",
+      "query": "link each response to its original request",
+      "expected": "eip.correlation-identifier"
+    },
+    {
+      "id": "p11",
+      "query": "subscribers that were offline still receive what was published",
+      "expected": "eip.durable-subscriber"
+    },
+    {
+      "id": "p12",
+      "query": "several workers share the load of one queue",
+      "expected": "eip.competing-consumers"
+    },
+    {
+      "id": "p13",
+      "query": "decide the destination from what the message contains",
+      "expected": "eip.content-based-router"
+    },
+    {
+      "id": "p14",
+      "query": "break a batch into individual items",
+      "expected": "eip.splitter"
+    },
+    {
+      "id": "p15",
+      "query": "combine related messages into one",
+      "expected": "eip.aggregator"
+    },
+    {
+      "id": "p16",
+      "query": "one shared business model to limit mappings",
+      "expected": "eip.canonical-data-model"
+    },
+    {
+      "id": "p17",
+      "query": "drop fields the receiver does not need",
+      "expected": "eip.content-filter"
+    },
+    {
+      "id": "p18",
+      "query": "orchestrate a long running multi-step process with state",
+      "expected": "eip.process-manager"
+    },
+    {
+      "id": "p19",
+      "query": "record which components a message went through",
+      "expected": "eip.message-history"
+    },
+    {
+      "id": "p20",
+      "query": "ask several suppliers for a quote and gather the answers",
+      "expected": "eip.scatter-gather"
+    }
+  ]
+}

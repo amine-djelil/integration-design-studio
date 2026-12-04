@@ -1,0 +1,5 @@
+{
+ "These answers were proposed by an LLM from the dossier document and declared accepted one by one by the user in this tool (declared, not authenticated). The server checked that the document is the one kept in the dossier, that each quotation marked as found is at its location, and that the request is the one it prepares for that document; a pasted model response cannot be verified. The other answers were typed by hand.": "Ces réponses ont été proposées par un LLM à partir du document du dossier et déclarées acceptées une par une par l'utilisateur dans cet outil (déclaré, non authentifié). Le serveur a vérifié que le document est celui conservé dans le dossier, que chaque citation marquée comme trouvée est à son emplacement et que la requête est celle qu'il prépare pour ce document ; une réponse de modèle collée ne peut pas être vérifiée. Les autres réponses ont été saisies à la main.",
+ "server call record matched": "enregistrement d'appel du serveur concordant",
+ "none (response pasted by the architect, not verified)": "aucun (réponse collée par l'architecte, non vérifiée)"
+}

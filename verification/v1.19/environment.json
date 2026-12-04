@@ -1,0 +1,13 @@
+{
+  "python": "3.13 (CPython, Linux x86_64) and 3.10.12 (CPython, Linux, macOS virtual machine, three batches)",
+  "tests_executed": 711,
+  "tests_passed": 711,
+  "test_runner": "python -m unittest discover -s tests -v",
+  "source": "IAF Studio 1.19.0 working tree, later committed as da0735d (feat/v1.19-knowledge)",
+  "ci_steps_replayed_locally": 16,
+  "ci_steps_passed": 16,
+  "wheel": "integration_architecture_framework-1.19.0-py3-none-any.whl, 208 files, installed with --no-deps --no-index in a separate venv; review-demo and benchmark-semantic replayed",
+  "changelog_discrepancy": "CHANGELOG 1.19.0 initially stated 655 -> 707 tests; unittest counts 659 -> 711 (corrected in 1.19.1)",
+  "independent_semantic_validation": "NOT_PERFORMED",
+  "note": "Replay performed by the independent technical audit (delta review D-01..D-11). Logs carry no local paths."
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "iaf-evaluation-case/0.1",
+  "id": "01-sync",
+  "title": "Réservation synchrone avec transformation",
+  "classification": "synthetic",
+  "input": {
+    "schema": "pilot-input/1.0",
+    "objective": "Créer une réservation fictive depuis un portail et rendre le résultat métier dans la même interaction, sous une exigence déclarée de 1 500 ms.",
+    "values": {
+      "source": "Portail fictif",
+      "target": "Service de réservation fictif",
+      "business_object": "Réservation synchrone fictive",
+      "acceptance": "Un identifiant de réservation stable est créé une seule fois ; le reçu de transport seul ne satisfait pas le résultat attendu.",
+      "response_required": true,
+      "deadline_ms": 1500,
+      "peak_per_minute": 30,
+      "contract": {
+        "id": "reservation",
+        "version": "1.0",
+        "format": "JSON subset",
+        "document": {
+          "type": "object",
+          "properties": {
+            "reservation_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "premium"
+              ]
+            }
+          },
+          "required": [
+            "reservation_id",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "transformation_required": true,
+      "idempotency_owner": "Responsable fictif réservation",
+      "idempotency_mechanism": "Hypothèse : unicité atomique de reservation_id côté service, avec comparaison du contenu.",
+      "idempotency_verification": "Perdre la réponse après création et rapprocher identité et contenu avant toute réémission.",
+      "preferred_pattern": "request-response"
+    },
+    "behavior_values": {
+      "timeout_ms": 300,
+      "max_attempts": 2,
+      "retry_delay_ms": 100,
+      "correlation_key": "reservation_id",
+      "correlation_owner": "Responsable fictif réservation",
+      "reconciliation_owner": "Responsable fictif réservation",
+      "reconciliation_strategy": "Résultat inconnu : rapprochement autoritatif par identité et empreinte ; résultat inconclusif en attente.",
+      "success_definition": "Confirmation métier de création, pas simple HTTP reçu.",
+      "receipt_boundary": "after_business_success",
+      "durability_mechanism": null
+    },
+    "quality": {
+      "security_model": "Identités techniques distinctes ; authentification et droits à qualifier avant production.",
+      "data_owner": "Responsable métier fictif de Réservation synchrone fictive ; identité et révision à confirmer.",
+      "operations_owner": "Équipe d’intégration fictive : corrélation, erreurs, alerte et rapprochement ; responsabilités à approuver.",
+      "availability_target": "Objectif de disponibilité à valider ; ne pas déclarer de garantie système.",
+      "data_retention": "Données synthétiques sans identifiants personnels ; conservation limitée au pilote.",
+      "cost_assumptions": "30 demandes/minute au pic, budget de tentatives déclaré de 700 ms ; capacité réelle non mesurée.",
+      "rollout_plan": "Tester nominal, rejets, doublons et réponse perdue ; bascule et retour arrière à approuver."
+    },
+    "profile": null,
+    "classification": "synthetic",
+    "samples": [
+      {
+        "label": "Valide",
+        "payload": {
+          "reservation_id": "R-1",
+          "category": "standard"
+        },
+        "expected_valid": true,
+        "expected_output": {
+          "id": "R-1",
+          "type": "STANDARD"
+        }
+      },
+      {
+        "label": "Identité manquante",
+        "payload": {
+          "category": "standard"
+        },
+        "expected_valid": false,
+        "expected_output": null
+      }
+    ],
+    "policies": [],
+    "mapping": [
+      {
+        "source": "reservation_id",
+        "target": "id",
+        "op": "copy"
+      },
+      {
+        "source": "category",
+        "target": "type",
+        "op": "uppercase"
+      }
+    ],
+    "mapping_owner": "Responsable fictif contrat réservation",
+    "output_contract": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "PREMIUM"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "source_document": null
+  },
+  "traces": [
+    {
+      "name": "nominal",
+      "events": [
+        "valid",
+        "business_success"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    },
+    {
+      "name": "rejet contrat",
+      "events": [
+        "invalid"
+      ],
+      "expected_state": "REJECTED",
+      "expected_business_success": false
+    },
+    {
+      "name": "réponse perdue",
+      "events": [
+        "valid",
+        "response_lost",
+        "inconclusive"
+      ],
+      "expected_state": "HOLD",
+      "expected_business_success": false
+    },
+    {
+      "name": "réconciliation positive",
+      "events": [
+        "valid",
+        "response_lost",
+        "matching_record"
+      ],
+      "expected_state": "COMPLETED",
+      "expected_business_success": true
+    }
+  ],
+  "faults": [
+    {
+      "name": "absence sécurité",
+      "path": [
+        "quality",
+        "security_model"
+      ],
+      "value": null,
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "mapping incorrect",
+      "path": [
+        "samples",
+        0,
+        "expected_output"
+      ],
+      "value": {
+        "id": "R-1",
+        "type": "WRONG"
+      },
+      "expected_ready_for_human_review": false
+    },
+    {
+      "name": "budget dépassé",
+      "path": [
+        "behavior_values",
+        "max_attempts"
+      ],
+      "value": 10,
+      "expected_ready_for_human_review": false
+    }
+  ],
+  "expected_mode": "Partial",
+  "expected_ready_for_human_review": true,
+  "business_validation": "NOT_RUN",
+  "expected_business_approval": "NOT_RECORDED",
+  "limitations": [
+    "Declared mechanisms require independent human review and platform qualification."
+  ],
+  "lab_identity": [
+    "reservation_id"
+  ]
+}

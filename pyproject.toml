@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "integration-architecture-framework"
+version = "1.32.7"
+description = "Contract-first integration architecture CLI with governed evidence and decisions"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = []
+
+[project.optional-dependencies]
+validation = ["jsonschema==4.25.1"]
+qualification = ["jsonschema==4.25.1", "rfc3339-validator==0.1.4", "coverage==7.10.7"]
+
+[project.scripts]
+iaf = "iaf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["iaf*"]
+
+[tool.setuptools.package-data]
+iaf = ["schemas/*.json", "guidance/*.md", "fixtures/*.json", "fixtures/catalog/*", "fixtures/technology/*", "fixtures/design/*.json", "fixtures/guided/*.json", "fixtures/governance/*.json", "fixtures/behavior/*.json", "fixtures/evidence/*.json", "fixtures/evidence/*.pptx", "fixtures/realistic_deck/*.json", "fixtures/realistic_deck/*.pptx", "fixtures/pdf/*.json", "fixtures/pdf/*.pdf", "fixtures/documents/*", "fixtures/decision/*.json", "fixtures/contextual/*.json", "fixtures/stress/*.json", "fixtures/organization/*.json", "fixtures/organization/sources/*.md", "fixtures/architecture_benchmark/*.json", "fixtures/architecture_benchmark/sources/*.md", "fixtures/architecture_benchmark/cases/*/*.json", "fixtures/architecture_benchmark/cases/*/*.pptx", "fixtures/semantic_challenges/*.json", "fixtures/semantic_challenges/cases/*.json", "fixtures/technical_warrants/*.json", "fixtures/technical_warrants/cases/*/*.json", "pattern_catalog/*.json", "knowledge/*.json", "fixtures/composition/*.json", "fixtures/knowledge/*.json", "ui/*.html", "ui/*.js", "ui/*.css", "i18n_fr/*.json", "brief_catalog/*.json"]

@@ -1,0 +1,24 @@
+OK   1: python tools/check.py
+OK   2: python -m unittest discover -s tests
+OK   3: python -m iaf demo --output <workdir>/demo
+OK   4: python -m iaf design-demo --output <workdir>/design
+OK   5: python -m iaf review-demo --output <workdir>/review
+OK   6: python -m iaf guide-demo --output <workdir>/guide
+OK   7: python -m iaf behavior-demo --output <workdir>/behavior
+OK   8: python tools/evaluate_cases.py --output <workdir>/cases
+OK   9: python tools/validate_calm.py <workdir>/cases/01-sync/architecture.calm.json <workdir>/cases/02-async/
+OK   10: python tools/qualify.py --output <workdir>/qual
+OK   11: python tools/check_patterns.py --output <workdir>/pat
+OK   12: python -m iaf compose --file iaf/fixtures/composition/design.json --witness iaf/fixtures/composition/
+OK   13: python -m iaf knowledge-controls --style erp-sync-api
+OK   14: python -m iaf evaluate-decision --source examples/architecture_benchmark/cases/sap-synchronous-order/
+OK   15: python -m iaf llm-assist-prepare --op challenge --assessment examples/evidence/synthetic-assessment.j
+OK   16: python tools/git_review.py --output <workdir>/git
+OK   17: python -m iaf evaluate-decision --source examples/evidence/synthetic-orders.pptx --assessment example
+OK   18: python -m iaf llm-prepare --result <workdir>/dec/result.json --output <workdir>/llm
+OK   19: python -m tools.check_stress_corpus --output <workdir>/stress.json
+OK   20: python -m iaf evaluate-rule-corpus --rulebook examples/contextual/synthetic-rulebook.json --cases exa
+OK   21: python -m iaf benchmark-architectures --manifest examples/architecture_benchmark/manifest.json --outp
+OK   22: python -m iaf benchmark-semantic --corpus examples/semantic_challenges/manifest.json --benchmark exam
+OK   23: python -m iaf benchmark-technical --corpus examples/technical_warrants/manifest.json --benchmark exam
+== 23/23 OK

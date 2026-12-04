@@ -1,0 +1,18 @@
+{
+  "Source {type} SHA-256: `{sha256}`": "SHA-256 de la source {type} : `{sha256}`",
+  "Units ({kind}): {count}; units with readable text: {text}": "Unités ({kind}) : {count} ; unités avec du texte lisible : {text}",
+  "| Claim | Claimed fact | Location | Quotation | Verification | Value in the quotation |": "| Affirmation | Fait affirmé | Emplacement | Citation | Vérification | Valeur dans la citation |",
+  "section": "section",
+  "block": "bloc",
+  "sheet": "feuille",
+  "slide": "diapositive",
+  "page": "page",
+  "row": "ligne",
+  "cell": "cellule",
+  "The intake reads the text of the document (sections, blocks, slides or sheets, with table cells). The content counted below was **not extracted**: no quotation can be verified in it and IAF did not interpret it. Check it in the document itself.": "L'ingestion lit le texte du document (sections, blocs, diapositives ou feuilles, avec les cellules de tableau). Le contenu compté ci-dessous **n'a pas été extrait** : aucune citation ne peut y être vérifiée et IAF ne l'a pas interprété. Vérifiez-le dans le document lui-même.",
+  "| Location | Hidden | Text extracted | Not extracted |": "| Emplacement | Masqué | Texte extrait | Non extrait |",
+  "Not read in the whole document: {kinds}.": "Non lu dans l'ensemble du document : {kinds}.",
+  "Hidden sheets and slides are not read: a quotation cited there is reported QUOTE_NOT_FOUND.": "Les feuilles et diapositives masquées ne sont pas lues : une citation qui y renvoie est signalée QUOTE_NOT_FOUND.",
+  "Active content present in the document and never processed (not executed, not read): {kinds}.": "Contenu actif présent dans le document et jamais traité (ni exécuté, ni lu) : {kinds}.",
+  "The text is not UTF-8: it was decoded as Windows-1252. Check that accented characters read as expected.": "Le texte n'est pas en UTF-8 : il a été décodé en Windows-1252. Vérifiez que les caractères accentués se lisent comme attendu."
+}

@@ -1,0 +1,11 @@
+{
+ "Source content not read by the intake": "Contenu de la source non lu par l'ingestion",
+ "The intake reads the text of slide shapes, groups and tables, and the data cache of charts. The content counted below was **not extracted**: no quotation can be verified in it and IAF did not interpret it. Check it on the slide itself.": "L'ingestion lit le texte des formes, groupes et tableaux des diapositives, et le cache de données des graphiques. Le contenu compté ci-dessous n'a **pas été extrait** : aucune citation n'y est vérifiable et IAF ne l'a pas interprété. Vérifiez-le sur la diapositive elle-même.",
+ "| Slide | Hidden | Shape text extracted | Not extracted |": "| Diapositive | Masquée | Texte des formes extrait | Non extrait |",
+ "yes": "oui",
+ "no": "non",
+ "none": "aucune",
+ "Slide masters or layouts carry their own text (footers, banners), not extracted: {parts}.": "Des masques ou dispositions portent leur propre texte (pieds de page, bandeaux), non extrait : {parts}.",
+ "Hidden slides are extracted like visible ones; a quotation found there may describe a discarded option. Claims citing a hidden slide: {ids}.": "Les diapositives masquées sont extraites comme les visibles ; une citation trouvée là peut décrire une option abandonnée. Affirmations citant une diapositive masquée : {ids}.",
+ "Speaker notes are not evidence text: a quotation taken from the notes is reported QUOTE_NOT_FOUND.": "Les notes de l'orateur ne sont pas du texte de preuve : une citation prise dans les notes est signalée QUOTE_NOT_FOUND."
+}

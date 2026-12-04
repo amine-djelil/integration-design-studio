@@ -1,0 +1,83 @@
+{
+  "schema": "qualification-criteria/0.1",
+  "criteria": [
+    {
+      "id": "Q01",
+      "requirement": "Besoins et dossiers diversifiés",
+      "summary_key": "business_cases",
+      "minimum_expected": 18
+    },
+    {
+      "id": "Q02",
+      "requirement": "Scénarios HTTP et effets attendus",
+      "summary_key": "http_scenarios",
+      "minimum_expected": 324
+    },
+    {
+      "id": "Q03",
+      "requirement": "Variantes de contrats comparées au validateur indépendant",
+      "summary_key": "differential_contract_checks",
+      "minimum_expected": 406
+    },
+    {
+      "id": "Q04",
+      "requirement": "Configurations de comportement explorées exhaustivement",
+      "summary_key": "behavior_configurations",
+      "minimum_expected": 10
+    },
+    {
+      "id": "Q05",
+      "requirement": "Préfixes légaux du domaine explorés",
+      "summary_key": "exhaustive_legal_prefixes",
+      "minimum_expected": 4694
+    },
+    {
+      "id": "Q06",
+      "requirement": "Extensions illégales rejetées",
+      "summary_key": "illegal_event_extensions_rejected",
+      "minimum_expected": 56338
+    },
+    {
+      "id": "Q07",
+      "requirement": "Vues CALM validées contre schémas officiels",
+      "summary_key": "calm_views_validated",
+      "minimum_expected": 19
+    },
+    {
+      "id": "Q08",
+      "requirement": "Topologies hors contrat refusées",
+      "summary_key": "unsupported_patterns_rejected",
+      "minimum_expected": 8
+    },
+    {
+      "id": "Q09",
+      "requirement": "Requêtes concurrentes avec unicité des effets",
+      "summary_key": "concurrent_requests",
+      "minimum_expected": 40
+    },
+    {
+      "id": "Q10",
+      "requirement": "Révisions sans héritage et rejeux",
+      "summary_key": "revision_cases",
+      "minimum_expected": 18
+    },
+    {
+      "id": "Q11",
+      "requirement": "Cycle de vie et périmètre des politiques locales",
+      "summary_key": "governance_scenarios",
+      "minimum_expected": 6
+    },
+    {
+      "id": "Q12",
+      "requirement": "Fautes explicites détectées par les oracles",
+      "summary_key": "explicit_fault_seeds_detected",
+      "minimum_expected": 10
+    },
+    {
+      "id": "Q13",
+      "requirement": "Défauts de design bloqués à l’approbation",
+      "summary_key": "design_fault_probes",
+      "minimum_expected": 39
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "bundle_restores_exact_closure": true,
+    "contracts_preserved": true,
+    "dependency_order_preserved": true,
+    "migration_adds_observations_only": true,
+    "migration_requires_reconciliation": true,
+    "no_invented_approval": true,
+    "no_runtime_claim": true,
+    "requirements_preserved": true,
+    "same_intent_across_three_paths": true,
+    "target_change_requires_new_review": true,
+    "target_views_differ": true
+  },
+  "human_approval": "NOT_RECORDED",
+  "intent_sha256": "91a4ad18980a928252c80a9be053376f297300eb900fe4e9ad1dab74b786bdbe",
+  "passed": 11,
+  "platform_execution": "NOT_RUN",
+  "schema": "design-experiment/0.1",
+  "scope": "Synthetic design data and illustrative target views only"
+}

@@ -1,0 +1,26 @@
+{
+ "method": "Project created with the 1.19.2 tree; server then started from a copy of the package with (1) one comment line appended to iaf/demo.py, (2) the same plus a changed finding wording in iaf/pilot.py; Studio \"/\" driven by jsdom (synthetic data).",
+ "scenarios": [
+  {
+   "expected": "IDENTICAL_UNDER_CURRENT_ENGINE",
+   "list_label": "Création de commande synthétiquev1 · Partial",
+   "load_notice": "Version 1 chargée. Les modifications créent une nouvelle revue.",
+   "replay_text": "Résultat produit par une version antérieure du moteur ; la version courante le recalcule à l’identique. Vous pouvez décider sur ce dossier.",
+   "rerun_offered": true,
+   "decision_form_hidden": false
+  },
+  {
+   "expected": "CHANGED_UNDER_CURRENT_ENGINE",
+   "list_label": "Création de commande synthétiquev1 · Partial · à rejouer",
+   "load_notice": "Version 1 chargée. Les modifications créent une nouvelle revue.",
+   "replay_text": "Résultat archivé tel qu’enregistré par une version antérieure du moteur : la version courante calcule un résultat différent. Le dossier reste consultable et exportable, mais une nouvelle décision exige de le rejouer (nouvelle version, mêmes données).",
+   "rerun_offered": true,
+   "decision_form_hidden": true,
+   "rerun_confirm_asked": true,
+   "rerun_notice": "Version 2 créée par rejeu : Résultat produit par le moteur courant.",
+   "after_rerun_offered": false,
+   "after_rerun_form_hidden": false,
+   "history_mentions_rerun": true
+  }
+ ]
+}

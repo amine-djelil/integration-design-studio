@@ -1,0 +1,236 @@
+{
+  "classification": "synthetic",
+  "exceptions": [],
+  "id": "benchmark-org-pack",
+  "organization_id": "benchmark-org",
+  "owner": "BENCHMARK-OWNER",
+  "policies": [
+    {
+      "applies_when": [
+        {
+          "facet": "context.erp_write",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-BOARD",
+        "record_id": "SYNTHETIC-DEC-P-ERP",
+        "source_id": "BENCH-REG"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.idempotency_owner",
+        "operator": "eq",
+        "value": "erp_owner"
+      },
+      "id": "P-ERP",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "Fictional organization assumption to test scope-aware violation detection.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL benchmark rule P-ERP",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.event_fanout",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-BOARD",
+        "record_id": "SYNTHETIC-DEC-P-FANOUT",
+        "source_id": "BENCH-REG"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.consumer_topology",
+        "operator": "eq",
+        "value": "independent_subscribers"
+      },
+      "id": "P-FANOUT",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "Fictional organization assumption to test scope-aware violation detection.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL benchmark rule P-FANOUT",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.business_validation",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-BOARD",
+        "record_id": "SYNTHETIC-DEC-P-BUSINESS",
+        "source_id": "BENCH-REG"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.business_validation_owner",
+        "operator": "eq",
+        "value": "owning_application"
+      },
+      "id": "P-BUSINESS",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "Fictional organization assumption to test scope-aware violation detection.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL benchmark rule P-BUSINESS",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.transco",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-BOARD",
+        "record_id": "SYNTHETIC-DEC-P-TRANSCO",
+        "source_id": "BENCH-REG"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.transco_master",
+        "operator": "eq",
+        "value": "governed_catalog"
+      },
+      "id": "P-TRANSCO",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "Fictional organization assumption to test scope-aware violation detection.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL benchmark rule P-TRANSCO",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.agent_write",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-BOARD",
+        "record_id": "SYNTHETIC-DEC-P-AGENT",
+        "source_id": "BENCH-REG"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.agent_write_approval",
+        "operator": "eq",
+        "value": "human_gate"
+      },
+      "id": "P-AGENT",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "Fictional organization assumption to test scope-aware violation detection.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL benchmark rule P-AGENT",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [
+        {
+          "facet": "context.external_api",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "approval": {
+        "approved_on": "2026-10-01",
+        "authority": "FICTIONAL-BOARD",
+        "record_id": "SYNTHETIC-DEC-P-SECRETS",
+        "source_id": "BENCH-REG"
+      },
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.secret_store",
+        "operator": "eq",
+        "value": "vault"
+      },
+      "id": "P-SECRETS",
+      "kind": "standard",
+      "lifecycle": "declared_approved",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "Fictional organization assumption to test scope-aware violation detection.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL benchmark rule P-SECRETS",
+      "version": "1.0"
+    },
+    {
+      "applies_when": [],
+      "effective_from": "2026-10-01",
+      "expectation": {
+        "facet": "design.always_queue",
+        "operator": "eq",
+        "value": true
+      },
+      "id": "P-PROPOSED",
+      "kind": "standard",
+      "lifecycle": "proposed",
+      "owner": "BENCHMARK-POLICY-OWNER",
+      "rationale": "This policy must NEVER be enforced because it is a proposal.",
+      "severity": "mandatory",
+      "source_ids": [
+        "BENCH-REG"
+      ],
+      "title": "FICTIONAL unapproved blanket queue rule",
+      "version": "0.1"
+    }
+  ],
+  "schema": "organization-policy-pack/0.1",
+  "sources": [
+    {
+      "classification": "synthetic",
+      "id": "BENCH-REG",
+      "issuer": "Fictional Board",
+      "kind": "standard",
+      "locator": "Whole file",
+      "sha256": "2f3cd67dd3bfbb128eeb9294d3559960fb8f320b4d38acccb245742467e903c5",
+      "snapshot_path": "sources/fictional-policy-register.md",
+      "title": "Fictional benchmark policy register",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0"
+}

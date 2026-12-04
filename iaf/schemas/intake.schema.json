@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$","type":"string"},"objective":{"minLength":1,"type":"string"},"schema":{"const":"intake/0.1"}},"required":["schema","id","objective"],"type":"object"}

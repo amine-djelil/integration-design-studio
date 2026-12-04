@@ -1,0 +1,93 @@
+{
+  "type": "SYNTHETIC_COUNTERFACTUAL_PROBES",
+  "cases": 6,
+  "checks": 12,
+  "passed": 12,
+  "probes": [
+    {
+      "case": "sap-synchronous-order",
+      "probe": "scoped_policy_off",
+      "expected": "NOT_APPLICABLE",
+      "actual": "NOT_APPLICABLE",
+      "pass": true
+    },
+    {
+      "case": "sap-synchronous-order",
+      "probe": "human_rating_flip",
+      "expected": "DECISION_JUDGEMENT_CHANGES_WHILE_ORG_VIOLATION_PERSISTS",
+      "actual": "HUMAN_QUALIFICATION_REQUIRED / POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+      "pass": true
+    },
+    {
+      "case": "event-fanout",
+      "probe": "scoped_policy_off",
+      "expected": "NOT_APPLICABLE",
+      "actual": "NOT_APPLICABLE",
+      "pass": true
+    },
+    {
+      "case": "event-fanout",
+      "probe": "human_rating_flip",
+      "expected": "DECISION_JUDGEMENT_CHANGES_WHILE_ORG_VIOLATION_PERSISTS",
+      "actual": "HUMAN_QUALIFICATION_REQUIRED / POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+      "pass": true
+    },
+    {
+      "case": "esb-to-ipaas",
+      "probe": "scoped_policy_off",
+      "expected": "NOT_APPLICABLE",
+      "actual": "NOT_APPLICABLE",
+      "pass": true
+    },
+    {
+      "case": "esb-to-ipaas",
+      "probe": "human_rating_flip",
+      "expected": "DECISION_JUDGEMENT_CHANGES_WHILE_ORG_VIOLATION_PERSISTS",
+      "actual": "HUMAN_QUALIFICATION_REQUIRED / POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+      "pass": true
+    },
+    {
+      "case": "transco-governance",
+      "probe": "scoped_policy_off",
+      "expected": "NOT_APPLICABLE",
+      "actual": "NOT_APPLICABLE",
+      "pass": true
+    },
+    {
+      "case": "transco-governance",
+      "probe": "human_rating_flip",
+      "expected": "DECISION_JUDGEMENT_CHANGES_WHILE_ORG_VIOLATION_PERSISTS",
+      "actual": "HUMAN_QUALIFICATION_REQUIRED / POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+      "pass": true
+    },
+    {
+      "case": "agentic-erp-write",
+      "probe": "scoped_policy_off",
+      "expected": "NOT_APPLICABLE",
+      "actual": "NOT_APPLICABLE",
+      "pass": true
+    },
+    {
+      "case": "agentic-erp-write",
+      "probe": "human_rating_flip",
+      "expected": "DECISION_JUDGEMENT_CHANGES_WHILE_ORG_VIOLATION_PERSISTS",
+      "actual": "HUMAN_QUALIFICATION_REQUIRED / POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+      "pass": true
+    },
+    {
+      "case": "edi-cross-boundary",
+      "probe": "scoped_policy_off",
+      "expected": "NOT_APPLICABLE",
+      "actual": "NOT_APPLICABLE",
+      "pass": true
+    },
+    {
+      "case": "edi-cross-boundary",
+      "probe": "human_rating_flip",
+      "expected": "DECISION_JUDGEMENT_CHANGES_WHILE_ORG_VIOLATION_PERSISTS",
+      "actual": "HUMAN_QUALIFICATION_REQUIRED / POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+      "pass": true
+    }
+  ],
+  "interpretation": "Scope checking works. Declared alternative ratings still drive decision judgement; independently verified architectural correctness is not established."
+}

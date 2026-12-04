@@ -1,0 +1,299 @@
+{
+  "assessment_sha256": "226f04ad7c6f00175a90b96a052c59f4d5b96b69afbfe38947d098d18fa5826e",
+  "brief": {
+    "constraints": [],
+    "contracts": [
+      {
+        "format": "JSON-or-EDI",
+        "id": "contract",
+        "sha256": "25090067f66dac9931bc6e3e042162156fc150a1504fc82e794dacda5f5b34d1",
+        "version": "synthetic-0.1"
+      }
+    ],
+    "dependencies": [
+      {
+        "after": "invoke",
+        "before": "receive"
+      }
+    ],
+    "id": "brief-transco-governance",
+    "name": "Code mapping (transco): ownership and source of truth",
+    "objective": "Choose governed reference data with a local serving copy",
+    "participants": [
+      {
+        "id": "sender",
+        "role": "System sending data"
+      },
+      {
+        "id": "mediation",
+        "role": "Integration mediation"
+      },
+      {
+        "id": "target",
+        "role": "System of record"
+      }
+    ],
+    "requirements": [
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-master",
+        "statement": "Qualify master with the responsible domain owner"
+      },
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-approval",
+        "statement": "Qualify approval with the responsible domain owner"
+      },
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-latency",
+        "statement": "Qualify latency with the responsible domain owner"
+      }
+    ],
+    "schema": "design-brief/0.1",
+    "steps": [
+      {
+        "contract_ids": [
+          "contract"
+        ],
+        "id": "receive",
+        "kind": "receive",
+        "requirement_ids": [
+          "req-master",
+          "req-approval",
+          "req-latency"
+        ],
+        "source": "sender",
+        "target": "mediation"
+      },
+      {
+        "contract_ids": [
+          "contract"
+        ],
+        "id": "invoke",
+        "kind": "invoke",
+        "requirement_ids": [
+          "req-master",
+          "req-approval",
+          "req-latency"
+        ],
+        "source": "mediation",
+        "target": "target"
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unknown-1",
+        "owner": "SYNTHETIC-ARCHITECT",
+        "question": "Which functional owner approves the code mapping?"
+      },
+      {
+        "id": "unknown-2",
+        "owner": "SYNTHETIC-ARCHITECT",
+        "question": "What convergence policy applies from the SoT to the local copy?"
+      }
+    ]
+  },
+  "classification": "synthetic",
+  "criterion_links": [
+    {
+      "control_ids": [
+        "master"
+      ],
+      "criterion_id": "master",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify master",
+      "requirement_ids": [
+        "req-master"
+      ]
+    },
+    {
+      "control_ids": [
+        "approval"
+      ],
+      "criterion_id": "approval",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify approval",
+      "requirement_ids": [
+        "req-approval"
+      ]
+    },
+    {
+      "control_ids": [
+        "latency"
+      ],
+      "criterion_id": "latency",
+      "importance": "tradeoff",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify latency",
+      "requirement_ids": [
+        "req-latency"
+      ]
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "master"
+      ],
+      "criterion_id": "master",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [],
+      "criterion_id": "approval",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "latency"
+      ],
+      "criterion_id": "latency",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "master"
+      ],
+      "criterion_id": "master",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [],
+      "criterion_id": "approval",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "latency"
+      ],
+      "criterion_id": "latency",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    }
+  ],
+  "id": "decision-transco-governance",
+  "options": {
+    "alternatives": [
+      {
+        "assessments": [
+          {
+            "assessment": "unfavorable",
+            "criterion_id": "master",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "uncertain",
+            "criterion_id": "approval",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "favorable",
+            "criterion_id": "latency",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          }
+        ],
+        "assumptions": [
+          "No enterprise facts or approvals are asserted"
+        ],
+        "benefits": [
+          "Illustrates one potential design direction"
+        ],
+        "description": "Fictional option proposed for review",
+        "drawbacks": [
+          "Needs engineering qualification"
+        ],
+        "id": "risky",
+        "title": "Code mapping table maintained and edited directly in the iPaaS, used at runtime"
+      },
+      {
+        "assessments": [
+          {
+            "assessment": "favorable",
+            "criterion_id": "master",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "uncertain",
+            "criterion_id": "approval",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "favorable",
+            "criterion_id": "latency",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          }
+        ],
+        "assumptions": [
+          "No enterprise facts or approvals are asserted"
+        ],
+        "benefits": [
+          "Illustrates one potential design direction"
+        ],
+        "description": "Fictional option proposed for review",
+        "drawbacks": [
+          "Needs engineering qualification"
+        ],
+        "id": "guarded",
+        "title": "Code mapping maintained in a reference-data catalog, published as versioned copies to the iPaaS for runtime lookup"
+      }
+    ],
+    "brief_sha256": "364bf235e6c14aac7e2d61c782aaaff0228f1480a3df9b89bcba57d35f5041fd",
+    "consequences": [
+      "No option is approved, even where documentary checks pass."
+    ],
+    "criteria": [
+      {
+        "description": "Qualify master",
+        "id": "master"
+      },
+      {
+        "description": "Qualify approval",
+        "id": "approval"
+      },
+      {
+        "description": "Qualify latency",
+        "id": "latency"
+      }
+    ],
+    "proposed_option": "risky",
+    "question": "What architecture meets these explicitly fictional requirements?",
+    "revisit_when": [
+      "Owner resolves open questions and confirms genuine policy authority."
+    ],
+    "schema": "design-options/0.1"
+  },
+  "schema": "architecture-decision-evaluation/0.1",
+  "title": "Code mapping (transco): ownership and source of truth"
+}

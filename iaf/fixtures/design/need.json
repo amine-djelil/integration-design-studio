@@ -1,0 +1,106 @@
+{
+  "schema": "design-brief/0.1",
+  "id": "order-demo",
+  "name": "Order to ERP",
+  "objective": "Transmit an order to the ERP system with a stable business identity and a traceable result.",
+  "requirements": [
+    {
+      "id": "order-delivery",
+      "statement": "Route the order to the ERP.",
+      "acceptance": "A valid order is presented to the ERP with its identity and revision."
+    },
+    {
+      "id": "no-duplicate",
+      "statement": "Prevent a second business creation on replay.",
+      "acceptance": "Replaying the same order does not create a second business order."
+    }
+  ],
+  "participants": [
+    {
+      "id": "producer",
+      "role": "Order sender"
+    },
+    {
+      "id": "integration",
+      "role": "Technical mediation"
+    },
+    {
+      "id": "erp",
+      "role": "Business recipient"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "order",
+      "version": "1.0",
+      "sha256": "03191103e46029db8e9a4d58a1ff6d53c84ce2abd8203a75b7555400dbb8ce86",
+      "format": "synthetic teaching contract"
+    }
+  ],
+  "steps": [
+    {
+      "id": "receive-order",
+      "kind": "receive",
+      "source": "producer",
+      "target": "integration",
+      "contract_ids": [
+        "order"
+      ],
+      "requirement_ids": [
+        "order-delivery"
+      ]
+    },
+    {
+      "id": "map-order",
+      "kind": "transform",
+      "source": "integration",
+      "target": "integration",
+      "contract_ids": [
+        "order"
+      ],
+      "requirement_ids": [
+        "order-delivery"
+      ]
+    },
+    {
+      "id": "send-order",
+      "kind": "invoke",
+      "source": "integration",
+      "target": "erp",
+      "contract_ids": [
+        "order"
+      ],
+      "requirement_ids": [
+        "order-delivery",
+        "no-duplicate"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "before": "receive-order",
+      "after": "map-order"
+    },
+    {
+      "before": "map-order",
+      "after": "send-order"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "business-idempotency",
+      "statement": "Qualify the business identity and the owner of duplicate protection.",
+      "requirement_ids": [
+        "no-duplicate"
+      ],
+      "capability": "business-idempotency"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "erp-guarantee",
+      "question": "Which ERP contract guarantees the behaviour when the response is lost after a write?",
+      "owner": "ERP owner"
+    }
+  ]
+}

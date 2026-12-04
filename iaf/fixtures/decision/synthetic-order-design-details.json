@@ -1,0 +1,186 @@
+{
+  "candidate_option_id": "sync",
+  "classification": "synthetic",
+  "components": [
+    {
+      "boundary": "External sender",
+      "name": "Synthetic Partner",
+      "owner": "partner-owner",
+      "participant_id": "partner",
+      "responsibility": "Submit purchase orders"
+    },
+    {
+      "boundary": "Mediation domain",
+      "name": "Integration Mediation",
+      "owner": "integration-owner",
+      "participant_id": "integration",
+      "responsibility": "Receive orders and call ERP API"
+    },
+    {
+      "boundary": "Mock ERP trust boundary",
+      "name": "Mock ERP",
+      "owner": "erp-owner",
+      "participant_id": "erp",
+      "responsibility": "Accept or reject sales order operations"
+    }
+  ],
+  "contracts": [
+    {
+      "contract_id": "order-json",
+      "error_semantics": "Distinguish rejection from unknown outcome; response codes to define",
+      "owner": "erp-owner",
+      "payload_semantics": "Order body mapped to synthetic ERP fields, details to validate",
+      "source_claim_ids": [
+        "api"
+      ],
+      "verification_plan": "Review field-level schema with ERP owner and sign off"
+    }
+  ],
+  "criterion_responses": [
+    {
+      "criterion_id": "acceptance",
+      "design_response": "Response semantics remain open; do not infer ERP persistence from HTTP success",
+      "owner": "business-owner",
+      "source_claim_ids": [],
+      "verification_plan": "Document and approve acceptance contract"
+    },
+    {
+      "criterion_id": "idempotency",
+      "design_response": "Business order identity and reconciliation proposed, not verified",
+      "owner": "erp-owner",
+      "source_claim_ids": [],
+      "verification_plan": "Confirm de-duplication key and uncertain result handling"
+    },
+    {
+      "criterion_id": "service",
+      "design_response": "Use the documented synthetic service identifier, subject to contract approval",
+      "owner": "sap-owner",
+      "source_claim_ids": [
+        "api"
+      ],
+      "verification_plan": "Obtain full request, response and error schema"
+    }
+  ],
+  "cross_cutting": [
+    {
+      "control_ids": [
+        "service"
+      ],
+      "description": "OAuth/secret distribution requires security owner review",
+      "domain": "security",
+      "owner": "security-owner",
+      "requirement_ids": [
+        "erp-contract"
+      ],
+      "source_claim_ids": [],
+      "status": "open",
+      "verification_plan": "Review credential lifecycle"
+    },
+    {
+      "control_ids": [
+        "idempotency"
+      ],
+      "description": "Potential duplicate and unknown outcome must be managed, mechanism unverified",
+      "domain": "reliability",
+      "owner": "erp-owner",
+      "requirement_ids": [
+        "order-identity"
+      ],
+      "source_claim_ids": [],
+      "status": "declared",
+      "verification_plan": "Review idempotence and recovery design"
+    },
+    {
+      "control_ids": [
+        "ack"
+      ],
+      "description": "Correlate incoming orders and backend requests",
+      "domain": "observability",
+      "owner": "integration-owner",
+      "requirement_ids": [
+        "order-acceptance"
+      ],
+      "source_claim_ids": [],
+      "status": "declared",
+      "verification_plan": "Verify correlation fields in contract"
+    },
+    {
+      "control_ids": [
+        "ack"
+      ],
+      "description": "Peak load and timeout bounds not provided",
+      "domain": "performance",
+      "owner": "business-owner",
+      "requirement_ids": [
+        "order-acceptance"
+      ],
+      "source_claim_ids": [],
+      "status": "open",
+      "verification_plan": "Collect accepted response SLA and peak distribution"
+    },
+    {
+      "control_ids": [
+        "service"
+      ],
+      "description": "Synthetic case claims no personally identifying fields; needs owner confirmation",
+      "domain": "privacy",
+      "owner": "privacy-owner",
+      "requirement_ids": [
+        "erp-contract"
+      ],
+      "source_claim_ids": [],
+      "status": "not_applicable",
+      "verification_plan": "Check payload classification and data inventory"
+    },
+    {
+      "control_ids": [
+        "service"
+      ],
+      "description": "ADR and approval remain human responsibilities",
+      "domain": "governance",
+      "owner": "architect",
+      "requirement_ids": [
+        "erp-contract"
+      ],
+      "source_claim_ids": [],
+      "status": "declared",
+      "verification_plan": "Record committee sign-off"
+    }
+  ],
+  "decision_request_sha256": "db42dcffb922cb7a30c0532adf65ed88265e631a4eeb73e352c7a0552f0fc376",
+  "exchanges": [
+    {
+      "acknowledgement": "Acknowledgement semantics unknown; business owner to confirm",
+      "assumptions": [
+        "Proposed synchronous request, not an attested partner contract"
+      ],
+      "contract_id": "order-json",
+      "error_handling": "Source error contract not specified; do not automatically retry unknown results",
+      "idempotency": "Order identity to be reviewed with ERP owner",
+      "mode": "synchronous",
+      "observability": "Correlation identifier to be agreed in detailed contract",
+      "owner": "integration-owner",
+      "security": "Authentication mechanism pending security review",
+      "source_claim_ids": [],
+      "step_id": "receive"
+    },
+    {
+      "assumptions": [
+        "Backend API exists in synthetic document"
+      ],
+      "contract_id": "order-json",
+      "error_handling": "Distinguish technical failure, functional rejection and ambiguous result",
+      "mode": "synchronous",
+      "observability": "Trace calls using request correlation key; storage policy to define",
+      "owner": "erp-owner",
+      "security": "Use an approved client identity; exact scheme not specified",
+      "source_claim_ids": [
+        "api"
+      ],
+      "step_id": "invoke"
+    }
+  ],
+  "id": "synthetic-orders-design-dossier",
+  "schema": "architecture-design-details/0.1",
+  "title": "Synthetic partner orders — HLD and DD, unresolved for review"
+}

@@ -1,0 +1,50 @@
+{
+ "ids": {
+  "design_decided": "p-4551dcfb899a440ba04d91f8bcb1a9d5",
+  "design_archived": "p-2d4963c21e324fdbac646cca884c96ce",
+  "design_from_review": "p-e0093b9dc7f44a128a9ba3a87dbff86e",
+  "review_full": "r-c0b243f1abb5b4df534bc033",
+  "review_from_design": "r-2725fee74a3e4794976e4248",
+  "review_archived": "r-a2834f47955ac43fb40b175d"
+ },
+ "banner": "6 dossier(s) from an earlier version are read-only until they are migrated.Close the application, then run: iaf migrate-dossiers --root <root> --dry-run → --apply (backup, replay before and after, reversible with --rollback).",
+ "legacy_rows": [
+  "Design · v1 · Partial · ↳ derived from a review · read-only until migrated",
+  "Review · REVISION_REQUIRED · ↳ derived from a design · read-only until migrated",
+  "Review · REVISION_REQUIRED · read-only until migrated",
+  "Design · v2 · Partial · read-only until migrated"
+ ],
+ "legacy_review_panel": "Review decision and minutesRecorded as a declaration by your local account: IAF authenticates nobody and approves nothing. The review is recomputed first and the record pins its exact result.No decision or minutes recorded for this review.This review is stored in the layout of an earlier version: read-only until it is migrated (iaf migrate-dossiers).",
+ "migration": {
+  "status": "MIGRATED",
+  "counts": {
+   "design": 3,
+   "dossiers": 6,
+   "migrated": 6,
+   "review": 3,
+   "verified": 6
+  }
+ },
+ "banner_after": null,
+ "opened_project": "p-4551dcfb899a440ba04d91f8bcb1a9d5",
+ "rows_after": [
+  "Design · v1 · Partial · ↳ derived from a review",
+  "Review · REVISION_REQUIRED · ↳ derived from a design",
+  "Review · REVISION_REQUIRED",
+  "Design · v2 · Partial"
+ ],
+ "records_before": 0,
+ "notice": "Record saved (declared, not authenticated).",
+ "records": [
+  "#1 · approve_with_exceptions · 2026-11-11 00:23:44 · declared by root"
+ ],
+ "api": {
+  "approval": "DECLARED_NOT_AUTHENTICATED",
+  "schema": "iaf-dossier-decision/0.1",
+  "conditions": [
+   "Document the acknowledgement contract",
+   "Name the ERP owner"
+  ]
+ }
+}
+OK ui_dossier_store_e2e

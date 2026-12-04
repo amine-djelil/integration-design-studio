@@ -1,0 +1,29 @@
+{
+  "schema": "design-profile/0.1",
+  "id": "workato-illustrative",
+  "version": "0.1",
+  "target": "Workato",
+  "assurance": "unverified-declaration",
+  "capabilities": [
+    {
+      "id": "business-idempotency",
+      "status": "unknown",
+      "evidence": "No vendor or tenant evidence loaded; behaviour to be qualified."
+    }
+  ],
+  "bindings": [
+    {
+      "kind": "receive",
+      "candidate": "Recipe trigger to be qualified"
+    },
+    {
+      "kind": "transform",
+      "candidate": "Transformation step to be qualified"
+    },
+    {
+      "kind": "invoke",
+      "candidate": "Connector action to be qualified"
+    }
+  ],
+  "organization_rules": []
+}

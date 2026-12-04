@@ -1,0 +1,31 @@
+{
+ "en": {
+  "lang": "en",
+  "design": "+ Design",
+  "start": "Design from a need",
+  "switch": "en",
+  "notice": "Synthetic case loaded. You can edit it, then save."
+ },
+ "fr": {
+  "lang": "fr",
+  "design": "+ Concevoir",
+  "start": "Concevoir à partir d’un besoin",
+  "title": "IAF Studio — architecture d’intégration",
+  "remembered": "fr",
+  "switch": "fr",
+  "notice": "Cas synthétique chargé. Vous pouvez le modifier puis enregistrer.",
+  "tab": "1 · Besoin"
+ },
+ "review_fr": {
+  "lang": "fr",
+  "back": "← Mes dossiers (conception et revue)",
+  "legend": "1. Dossier",
+  "validity": "✓ Conforme au contrat. Conforme ne veut ",
+  "report_head": "# IAF — Revue de dossier d'architecture : Synthetic EDI orders — evidence-linked architecture choices |  | > **Portée de ce document.** IAF vérifie la cohérence et la traçabilité des déclarations (citations, empreintes, critères et règles déclarés). Il ne porte aucun jugement d’architecture : les appréciations sont celles de l’auteur et aucune approbation n’en découle."
+ },
+ "review_en": {
+  "lang": "en",
+  "back": "← My dossiers (design and review)",
+  "report_head": "# IAF — Architecture dossier review: Synthetic EDI orders — evidence-linked architecture choices |  | > **Scope of this document.** IAF checks the consistency and traceability of declarations (quotations, fingerprints, declared criteria and rules). It makes no architecture judgement: ratings are the author's and no approval follows from them."
+ }
+}

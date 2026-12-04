@@ -1,0 +1,804 @@
+{
+ "schema": "knowledge-source/0.1",
+ "id": "eip-hohpe-woolf",
+ "kind": "market_reference",
+ "issuer": "Gregor Hohpe and Bobby Woolf (Enterprise Integration Patterns)",
+ "title": "Enterprise Integration Patterns — messaging catalogue",
+ "version": "Unversioned website; accessed 2026-11-09",
+ "checked_on": "2026-11-10",
+ "classification": "public",
+ "reuse_limit": "Summaries written by IAF in its own words; pattern names and page locators cited; no text copied. The book and the website remain the reference. The summaries are IAF paraphrases not reviewed by the authors: lifecycle “proposed”.",
+ "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/",
+ "locator": "Messaging Patterns",
+ "entries": [
+  {
+   "id": "eip.request-reply",
+   "type": "pattern",
+   "title": "Request-Reply",
+   "summary": "A requester sends a message and waits for a correlated reply on a return channel.",
+   "text": "The requester and the replier exchange two messages; the reply must be correlated with the request and a timeout bounds the interaction. Temporal coupling is strong: the replier's availability and latency become the requester's. An expired timeout is not a confirmed failure: distinguish not received, received but not processed, and processed without a reply.",
+   "facets": [
+    "ack_semantics",
+    "timeout_policy",
+    "correlation_id",
+    "reconciliation"
+   ],
+   "styles": [
+    "erp-sync-api",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "messaging",
+    "synchronous"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+   "locator": "Request-Reply",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.request-reply"
+  },
+  {
+   "id": "eip.return-address",
+   "type": "pattern",
+   "title": "Return Address",
+   "summary": "The request message states where to send the reply.",
+   "text": "Decouples the reply channel from the replier; useful when several requesters share one replier.",
+   "facets": [
+    "correlation_id"
+   ],
+   "styles": [
+    "erp-sync-api"
+   ],
+   "tags": [
+    "eip",
+    "messaging"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html",
+   "locator": "Return Address",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.correlation-identifier",
+   "type": "pattern",
+   "title": "Correlation Identifier",
+   "summary": "A unique identifier links a reply to its request.",
+   "text": "The identifier must be propagated by every intermediary and kept by the replier; it also serves traceability and reconciliation after an incident.",
+   "facets": [
+    "correlation_id",
+    "observability"
+   ],
+   "styles": [
+    "erp-sync-api",
+    "event-fanout",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "messaging"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html",
+   "locator": "Correlation Identifier",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.correlation-identifier"
+  },
+  {
+   "id": "eip.message-sequence",
+   "type": "pattern",
+   "title": "Message Sequence",
+   "summary": "A large message is split into a numbered sequence.",
+   "text": "Each item carries a sequence identifier, a position and a total size; the receiver must handle missing items and ordering.",
+   "facets": [
+    "ordering_contract"
+   ],
+   "styles": [
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "messaging"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSequence.html",
+   "locator": "Message Sequence",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.message-expiration",
+   "type": "pattern",
+   "title": "Message Expiration",
+   "summary": "A message carries a date after which it must no longer be processed.",
+   "text": "Avoids processing obsolete requests after an outage; requires consistent clocks and an exit route for expired messages.",
+   "facets": [
+    "timeout_policy",
+    "dead_letter_handling"
+   ],
+   "styles": [
+    "event-fanout",
+    "erp-sync-api"
+   ],
+   "tags": [
+    "eip",
+    "messaging"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html",
+   "locator": "Message Expiration",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.guaranteed-delivery",
+   "type": "pattern",
+   "title": "Guaranteed Delivery",
+   "summary": "The channel persists messages until delivery.",
+   "text": "Persistence protects against loss on failure but introduces possible duplicates (at-least-once): it calls for an idempotent receiver.",
+   "facets": [
+    "delivery_guarantee",
+    "consumer_idempotency"
+   ],
+   "styles": [
+    "event-fanout",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "channel"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html",
+   "locator": "Guaranteed Delivery",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.dead-letter-channel",
+   "type": "pattern",
+   "title": "Dead Letter Channel",
+   "summary": "Messages that cannot be delivered are rerouted to a dedicated channel.",
+   "text": "The dead letter channel must have an owner, an alert and a replay procedure; without them it becomes a silent graveyard.",
+   "facets": [
+    "dead_letter_handling",
+    "observability"
+   ],
+   "styles": [
+    "event-fanout",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "channel"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html",
+   "locator": "Dead Letter Channel",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.invalid-message-channel",
+   "type": "pattern",
+   "title": "Invalid Message Channel",
+   "summary": "Malformed messages are separated from valid but unprocessable messages.",
+   "text": "Distinguishing format errors (sender) from processing errors (receiver) determines who is responsible for the fix.",
+   "facets": [
+    "error_contract",
+    "dead_letter_handling"
+   ],
+   "styles": [
+    "b2b-file-edi",
+    "erp-sync-api"
+   ],
+   "tags": [
+    "eip",
+    "channel"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/InvalidMessageChannel.html",
+   "locator": "Invalid Message Channel",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.publish-subscribe",
+   "type": "pattern",
+   "title": "Publish-Subscribe Channel",
+   "summary": "A published message is delivered to each subscriber independently.",
+   "text": "Each subscriber receives its own copy; a slow or failed subscriber must not block the others. Ordering is guaranteed only per subscriber and per partition key; retention determines replay.",
+   "facets": [
+    "delivery_pattern",
+    "consumer_topology",
+    "ordering_contract",
+    "replay_capability"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "channel",
+    "event"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+   "locator": "Publish-Subscribe Channel",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.point-to-point",
+   "type": "pattern",
+   "title": "Point-to-Point Channel",
+   "summary": "A message is consumed by exactly one receiver.",
+   "text": "Suited to commands and concurrent processing; unsuited to broadcasting to several independent consumers.",
+   "facets": [
+    "delivery_pattern"
+   ],
+   "styles": [
+    "event-fanout",
+    "erp-sync-api"
+   ],
+   "tags": [
+    "eip",
+    "channel"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html",
+   "locator": "Point-to-Point Channel",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.datatype-channel",
+   "type": "pattern",
+   "title": "Datatype Channel",
+   "summary": "One channel per message type so that the receiver knows what to expect.",
+   "text": "Channel typing and schema versioning go together; an incompatible schema change requires a new channel or a new version.",
+   "facets": [
+    "schema_versioning"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "channel"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html",
+   "locator": "Datatype Channel",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.idempotent-receiver",
+   "type": "pattern",
+   "title": "Idempotent Receiver",
+   "summary": "The receiver tolerates receiving the same message more than once.",
+   "text": "Relies on a stable business identity, a retention period for identifiers already seen, and a defined behaviour when a duplicate carries different content. A technical transmission identifier is not enough to establish a business identity.",
+   "facets": [
+    "idempotency_key",
+    "idempotency_owner",
+    "duplicate_handling",
+    "consumer_idempotency"
+   ],
+   "styles": [
+    "erp-sync-api",
+    "event-fanout",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "endpoint"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+   "locator": "Idempotent Receiver",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.idempotent-receiver"
+  },
+  {
+   "id": "eip.transactional-client",
+   "type": "pattern",
+   "title": "Transactional Client",
+   "summary": "The client controls the transaction with the channel.",
+   "text": "Couples consumption and processing; beware of distributed transactions and of the consumer offset commit, which is not a business receipt.",
+   "facets": [
+    "delivery_guarantee",
+    "reconciliation"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "endpoint"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html",
+   "locator": "Transactional Client",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.competing-consumers",
+   "type": "pattern",
+   "title": "Competing Consumers",
+   "summary": "Several consumers share a point-to-point channel.",
+   "text": "Increases throughput but destroys global ordering; order is preserved per partition.",
+   "facets": [
+    "ordering_contract",
+    "throughput_limit"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "endpoint"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html",
+   "locator": "Competing Consumers",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.message-dispatcher",
+   "type": "pattern",
+   "title": "Message Dispatcher",
+   "summary": "A dispatcher distributes the messages of a channel to performers.",
+   "text": "Centralizes the distribution logic and can preserve ordering per key.",
+   "facets": [
+    "ordering_contract"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "endpoint"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html",
+   "locator": "Message Dispatcher",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.selective-consumer",
+   "type": "pattern",
+   "title": "Selective Consumer",
+   "summary": "The consumer filters the messages it accepts.",
+   "text": "Consumer-side filtering shifts the load; prefer upstream routing when volume is high.",
+   "facets": [
+    "delivery_pattern"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "endpoint"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html",
+   "locator": "Selective Consumer",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.durable-subscriber",
+   "type": "pattern",
+   "title": "Durable Subscriber",
+   "summary": "A disconnected subscriber retrieves the messages published during its absence.",
+   "text": "Subscription durability and channel retention define the replay capability.",
+   "facets": [
+    "replay_capability",
+    "delivery_guarantee"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "endpoint"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html",
+   "locator": "Durable Subscriber",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.content-based-router",
+   "type": "pattern",
+   "title": "Content-Based Router",
+   "summary": "The message is routed according to its content.",
+   "text": "The routing rule is a business or technical rule: its owner and its governance must be explicit, especially during a mediation migration.",
+   "facets": [
+    "business_validation_owner",
+    "mapping_scope"
+   ],
+   "styles": [
+    "esb-ipaas-migration",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "routing"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html",
+   "locator": "Content-Based Router",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.content-based-router"
+  },
+  {
+   "id": "eip.recipient-list",
+   "type": "pattern",
+   "title": "Recipient List",
+   "summary": "The router computes the list of recipients of a message.",
+   "text": "An alternative to pub/sub when the list depends on the content; recipient independence still has to be ensured.",
+   "facets": [
+    "delivery_pattern",
+    "consumer_topology"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "routing"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html",
+   "locator": "Recipient List",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.recipient-list"
+  },
+  {
+   "id": "eip.splitter",
+   "type": "pattern",
+   "title": "Splitter",
+   "summary": "A composite message is split into individual messages.",
+   "text": "Each fragment must carry the correlation and the position to allow re-aggregation and the handling of partial failures.",
+   "facets": [
+    "correlation_id",
+    "ordering_contract"
+   ],
+   "styles": [
+    "b2b-file-edi",
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "routing"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html",
+   "locator": "Splitter",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.splitter"
+  },
+  {
+   "id": "eip.aggregator",
+   "type": "pattern",
+   "title": "Aggregator",
+   "summary": "Correlated messages are combined into a single one.",
+   "text": "Three explicit decisions: correlation, completeness condition (including timeout) and aggregation algorithm; the intermediate state must survive failures.",
+   "facets": [
+    "correlation_id",
+    "timeout_policy"
+   ],
+   "styles": [
+    "b2b-file-edi",
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "routing"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html",
+   "locator": "Aggregator",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.aggregator"
+  },
+  {
+   "id": "eip.resequencer",
+   "type": "pattern",
+   "title": "Resequencer",
+   "summary": "Messages that arrived out of order are put back in order.",
+   "text": "Requires a sequence identifier and bounded memory; prefer guaranteeing order at the source through partitioning.",
+   "facets": [
+    "ordering_contract"
+   ],
+   "styles": [
+    "event-fanout"
+   ],
+   "tags": [
+    "eip",
+    "routing"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html",
+   "locator": "Resequencer",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.resequencer"
+  },
+  {
+   "id": "eip.scatter-gather",
+   "type": "pattern",
+   "title": "Scatter-Gather",
+   "summary": "Broadcast a request to several recipients, then aggregate the replies.",
+   "text": "Combines recipient list and aggregator; the completeness condition and the overall timeout are the risk points.",
+   "facets": [
+    "timeout_policy",
+    "correlation_id"
+   ],
+   "styles": [
+    "event-fanout",
+    "erp-sync-api"
+   ],
+   "tags": [
+    "eip",
+    "routing"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html",
+   "locator": "Scatter-Gather",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.process-manager",
+   "type": "pattern",
+   "title": "Process Manager",
+   "summary": "A central component drives a stateful sequence of steps.",
+   "text": "Explicit orchestration: process state, compensations and recovery must be designed; compare with event-based choreography.",
+   "facets": [
+    "reconciliation",
+    "effect_reversibility"
+   ],
+   "styles": [
+    "esb-ipaas-migration",
+    "agentic-tooling"
+   ],
+   "tags": [
+    "eip",
+    "routing",
+    "orchestration"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html",
+   "locator": "Process Manager",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.process-manager"
+  },
+  {
+   "id": "eip.message-translator",
+   "type": "pattern",
+   "title": "Message Translator",
+   "summary": "Translates a message from one format to another.",
+   "text": "Format translation is technical; as soon as it applies business rules (default values, validations), ownership changes hands.",
+   "facets": [
+    "mapping_scope",
+    "business_validation_owner",
+    "schema_versioning"
+   ],
+   "styles": [
+    "esb-ipaas-migration",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "transformation"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html",
+   "locator": "Message Translator",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.content-enricher",
+   "type": "pattern",
+   "title": "Content Enricher",
+   "summary": "Completes a message with external data.",
+   "text": "The enrichment source becomes an availability and latency dependency; its version and governance matter, notably for code mappings.",
+   "facets": [
+    "source_of_truth",
+    "lookup_latency",
+    "cache_refresh_policy"
+   ],
+   "styles": [
+    "reference-data-transco",
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "transformation"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html",
+   "locator": "Content Enricher",
+   "lifecycle": "proposed",
+   "pattern_id": "eip.content-enricher"
+  },
+  {
+   "id": "eip.content-filter",
+   "type": "pattern",
+   "title": "Content Filter",
+   "summary": "Removes from a message the elements the recipient does not need.",
+   "text": "Useful for data minimization and classification.",
+   "facets": [
+    "data_classification"
+   ],
+   "styles": [
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "transformation"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html",
+   "locator": "Content Filter",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.claim-check",
+   "type": "pattern",
+   "title": "Claim Check",
+   "summary": "Bulky content is stored separately; the message carries only a reference.",
+   "text": "Reduces message size; the lifetime and security of the store become requirements.",
+   "facets": [
+    "data_classification",
+    "secret_storage"
+   ],
+   "styles": [
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "transformation"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html",
+   "locator": "Claim Check",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.normalizer",
+   "type": "pattern",
+   "title": "Normalizer",
+   "summary": "Messages in different formats are brought to a common format.",
+   "text": "A router in front of several translators; the version of the common format is a contract to be governed.",
+   "facets": [
+    "schema_versioning",
+    "mapping_scope"
+   ],
+   "styles": [
+    "esb-ipaas-migration",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "transformation"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html",
+   "locator": "Normalizer",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.canonical-data-model",
+   "type": "pattern",
+   "title": "Canonical Data Model",
+   "summary": "A canonical model limits the number of translations.",
+   "text": "The canonical model is a governance asset: owner, version, compatibility; it must not become an implicit source of truth.",
+   "facets": [
+    "schema_versioning",
+    "source_of_truth"
+   ],
+   "styles": [
+    "esb-ipaas-migration",
+    "reference-data-transco"
+   ],
+   "tags": [
+    "eip",
+    "transformation"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html",
+   "locator": "Canonical Data Model",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.control-bus",
+   "type": "pattern",
+   "title": "Control Bus",
+   "summary": "A dedicated channel administers and monitors the integration components.",
+   "text": "Foundation of observability: configuration, state, alerts.",
+   "facets": [
+    "observability"
+   ],
+   "styles": [
+    "event-fanout",
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "management"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html",
+   "locator": "Control Bus",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.wire-tap",
+   "type": "pattern",
+   "title": "Wire Tap",
+   "summary": "Copies messages to an observation channel without altering the flow.",
+   "text": "Enables monitoring and audit; beware of the classification of the copied data.",
+   "facets": [
+    "observability",
+    "data_classification",
+    "audit_events"
+   ],
+   "styles": [
+    "event-fanout",
+    "agentic-tooling"
+   ],
+   "tags": [
+    "eip",
+    "management"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html",
+   "locator": "Wire Tap",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.message-history",
+   "type": "pattern",
+   "title": "Message History",
+   "summary": "The message carries the list of components it has passed through.",
+   "text": "Helps diagnosis and end-to-end traceability.",
+   "facets": [
+    "observability",
+    "correlation_id"
+   ],
+   "styles": [
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "management"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html",
+   "locator": "Message History",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.message-store",
+   "type": "pattern",
+   "title": "Message Store",
+   "summary": "Messages are kept in a store for analysis and replay.",
+   "text": "Basis for replay and reconciliation; retention and classification to be defined.",
+   "facets": [
+    "replay_capability",
+    "reconciliation"
+   ],
+   "styles": [
+    "event-fanout",
+    "b2b-file-edi"
+   ],
+   "tags": [
+    "eip",
+    "management"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html",
+   "locator": "Message Store",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.test-message",
+   "type": "pattern",
+   "title": "Test Message",
+   "summary": "Test messages flow through the system to verify that it works.",
+   "text": "Useful as non-regression evidence during a migration.",
+   "facets": [
+    "regression_contract"
+   ],
+   "styles": [
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "management"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html",
+   "locator": "Test Message",
+   "lifecycle": "proposed"
+  },
+  {
+   "id": "eip.channel-purger",
+   "type": "pattern",
+   "title": "Channel Purger",
+   "summary": "Empties a channel of residual messages before a test or a cutover.",
+   "text": "To be controlled: messages may be lost during a cutover.",
+   "facets": [
+    "cutover_strategy"
+   ],
+   "styles": [
+    "esb-ipaas-migration"
+   ],
+   "tags": [
+    "eip",
+    "management"
+   ],
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelPurger.html",
+   "locator": "Channel Purger",
+   "lifecycle": "proposed"
+  }
+ ]
+}

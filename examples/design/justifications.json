@@ -1,0 +1,32 @@
+{
+  "schema": "design-justifications/0.1",
+  "brief_sha256": "6fc10be240597130064a3af9405ea412552a0a395ba78f14e59c249500861329",
+  "items": [
+    {
+      "requirement_id": "order-delivery",
+      "step_ids": [
+        "receive-order",
+        "map-order",
+        "send-order"
+      ],
+      "owner": "Synthetic integration owner",
+      "mechanism": "Carry stable order identity and revision from reception through transformation to ERP delivery.",
+      "assumptions": [
+        "The destination contract will be qualified before implementation."
+      ],
+      "verification_plan": "Exercise valid delivery and rejected payload cases; inspect the identity in the emitted request."
+    },
+    {
+      "requirement_id": "no-duplicate",
+      "step_ids": [
+        "send-order"
+      ],
+      "owner": "Synthetic ERP owner",
+      "mechanism": "Propose ERP duplicate protection using order identity and revision, with reconciliation after an ambiguous response.",
+      "assumptions": [
+        "This is a design proposal; no ERP guarantee has been demonstrated."
+      ],
+      "verification_plan": "Test successful write with lost response, replay with a new event identifier, and conflicting payload for the same identity."
+    }
+  ]
+}

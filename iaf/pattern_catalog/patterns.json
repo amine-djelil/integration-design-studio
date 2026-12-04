@@ -1,0 +1,2396 @@
+{
+  "schema": "pattern-library/0.1",
+  "id": "iaf-pattern-library",
+  "version": "0.2.0",
+  "patterns": [
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.request-reply",
+      "version": "1.0.0",
+      "title": "Request-Reply",
+      "family": "integration",
+      "purpose": "Associate a request with its reply.",
+      "preconditions": [
+        "Define the reply recipient and the correlation."
+      ],
+      "limits": [
+        "A request-reply exchange can be implemented asynchronously; the term does not mean synchronous HTTP only."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.request-reply",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Request-Reply",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+          "locator": "Request-Reply",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Associate a request with its reply.",
+          "limitations": [
+            "A request-reply exchange can be implemented asynchronously; the term does not mean synchronous HTTP only."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.request-reply.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define the reply recipient and the correlation.",
+          "source_ids": [
+            "source-eip.request-reply"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.correlation-identifier",
+      "version": "1.0.0",
+      "title": "Correlation Identifier",
+      "family": "integration",
+      "purpose": "Link a reply to the request it concerns.",
+      "preconditions": [
+        "Describe the key and who is responsible for propagating it."
+      ],
+      "limits": [
+        "A declared key proves neither business uniqueness nor protection against duplicates."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.correlation-identifier",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Correlation Identifier",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html",
+          "locator": "Correlation Identifier",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Link a reply to the request it concerns.",
+          "limitations": [
+            "A declared key proves neither business uniqueness nor protection against duplicates."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.correlation-identifier.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Describe the key and who is responsible for propagating it.",
+          "source_ids": [
+            "source-eip.correlation-identifier"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.idempotent-receiver",
+      "version": "1.0.0",
+      "title": "Idempotent Receiver",
+      "family": "integration",
+      "purpose": "Control the effects of repeated messages.",
+      "preconditions": [
+        "Define the business identity, the retention period and the behaviour when content differs."
+      ],
+      "limits": [
+        "Deduplication by event_id is not enough to establish a stable business identity."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.idempotent-receiver",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Idempotent Receiver",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+          "locator": "Idempotent Receiver",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Control the effects of repeated messages.",
+          "limitations": [
+            "Deduplication by event_id is not enough to establish a stable business identity."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.idempotent-receiver.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define the business identity, the retention period and the behaviour when content differs.",
+          "source_ids": [
+            "source-eip.idempotent-receiver"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.content-based-router",
+      "version": "1.0.0",
+      "title": "Content-Based Router",
+      "family": "integration",
+      "purpose": "Choose a destination based on the content.",
+      "preconditions": [
+        "Define conditions, ambiguities and handling when nothing matches."
+      ],
+      "limits": [
+        "The IAF model uses JSON equality and a single destination; it does not represent every rule language."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.content-based-router",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Content-Based Router",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html",
+          "locator": "Content-Based Router",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Choose a destination based on the content.",
+          "limitations": [
+            "The IAF model uses JSON equality and a single destination; it does not represent every rule language."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.content-based-router.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define conditions, ambiguities and handling when nothing matches.",
+          "source_ids": [
+            "source-eip.content-based-router"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "bounded-model",
+        "component": "router",
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": "pattern-lab-report/0.1"
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.recipient-list",
+      "version": "1.0.0",
+      "title": "Recipient List",
+      "family": "integration",
+      "purpose": "Distribute a message to selected recipients.",
+      "preconditions": [
+        "Define the allowed list and the handling of partial results."
+      ],
+      "limits": [
+        "Fan-out and competing consumers are different decisions."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.recipient-list",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Recipient List",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html",
+          "locator": "Recipient List",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Distribute a message to selected recipients.",
+          "limitations": [
+            "Fan-out and competing consumers are different decisions."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.recipient-list.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define the allowed list and the handling of partial results.",
+          "source_ids": [
+            "source-eip.recipient-list"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.splitter",
+      "version": "1.0.0",
+      "title": "Splitter",
+      "family": "integration",
+      "purpose": "Detach the items of a composite message.",
+      "preconditions": [
+        "Define the group identity, the fragment identity and the ordering."
+      ],
+      "limits": [
+        "Recovery and distribution of the fragments are not provided by splitting alone."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.splitter",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Splitter",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html",
+          "locator": "Splitter",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Detach the items of a composite message.",
+          "limitations": [
+            "Recovery and distribution of the fragments are not provided by splitting alone."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.splitter.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define the group identity, the fragment identity and the ordering.",
+          "source_ids": [
+            "source-eip.splitter"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "bounded-model",
+        "component": "splitter",
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": "pattern-lab-report/0.1"
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.aggregator",
+      "version": "1.0.0",
+      "title": "Aggregator",
+      "family": "integration",
+      "purpose": "Group correlated messages according to a completeness rule.",
+      "preconditions": [
+        "Describe correlation, completeness and how the result is computed."
+      ],
+      "limits": [
+        "The IAF model waits for all items and uses explicit logical time, without a network clock."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.aggregator",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Aggregator",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html",
+          "locator": "Aggregator / Correlation / Completeness Condition / Aggregation Algorithm",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Group correlated messages according to a completeness rule.",
+          "limitations": [
+            "The IAF model waits for all items and uses explicit logical time, without a network clock."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.aggregator.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Describe correlation, completeness and how the result is computed.",
+          "source_ids": [
+            "source-eip.aggregator"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "bounded-model",
+        "component": "aggregator",
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": "pattern-lab-report/0.1"
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.content-enricher",
+      "version": "1.0.0",
+      "title": "Content Enricher",
+      "family": "integration",
+      "purpose": "Complete a message with additional information.",
+      "preconditions": [
+        "Name the reference source and the behaviour when data is missing."
+      ],
+      "limits": [
+        "A technical enrichment does not decide the business validity of the external data."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.content-enricher",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Content Enricher",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html",
+          "locator": "Content Enricher",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Complete a message with additional information.",
+          "limitations": [
+            "A technical enrichment does not decide the business validity of the external data."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.content-enricher.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Name the reference source and the behaviour when data is missing.",
+          "source_ids": [
+            "source-eip.content-enricher"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "bounded-model",
+        "component": "enricher",
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": "pattern-lab-report/0.1"
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.resequencer",
+      "version": "1.0.0",
+      "title": "Resequencer",
+      "family": "integration",
+      "purpose": "Restore the order of messages.",
+      "preconditions": [
+        "Define the sequence, the retention limit and the handling of missing items."
+      ],
+      "limits": [
+        "The catalogue does not provide distributed resequencing."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.resequencer",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Resequencer",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html",
+          "locator": "Resequencer",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Restore the order of messages.",
+          "limitations": [
+            "The catalogue does not provide distributed resequencing."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.resequencer.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define the sequence, the retention limit and the handling of missing items.",
+          "source_ids": [
+            "source-eip.resequencer"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "eip.process-manager",
+      "version": "1.0.0",
+      "title": "Process Manager",
+      "family": "integration",
+      "purpose": "Coordinate a stateful processing path.",
+      "preconditions": [
+        "Describe transitions, errors and the owner of recovery."
+      ],
+      "limits": [
+        "Central coordination and business compensations must be qualified separately."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.process-manager",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Process Manager",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html",
+          "locator": "Process Manager",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Coordinate a stateful processing path.",
+          "limitations": [
+            "Central coordination and business compensations must be qualified separately."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "eip.process-manager.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Describe transitions, errors and the owner of recovery.",
+          "source_ids": [
+            "source-eip.process-manager"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "microservices.database-per-service",
+      "version": "1.0.0",
+      "title": "Database per Service",
+      "family": "microservices",
+      "purpose": "Make data ownership and encapsulation per service explicit.",
+      "preconditions": [
+        "Describe the owner, authorized access and transactional boundaries."
+      ],
+      "limits": [
+        "This choice does not necessarily require a physical database server per service."
+      ],
+      "sources": [
+        {
+          "id": "source-microservices.database-per-service",
+          "authors": [
+            "Chris Richardson"
+          ],
+          "title": "Database per Service",
+          "url": "https://microservices.io/patterns/data/database-per-service.html",
+          "locator": "Solution / Resulting context",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Make data ownership and encapsulation per service explicit.",
+          "limitations": [
+            "This choice does not necessarily require a physical database server per service."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "microservices.database-per-service.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Describe the owner, authorized access and transactional boundaries.",
+          "source_ids": [
+            "source-microservices.database-per-service"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "microservices.api-composition",
+      "version": "1.0.0",
+      "title": "API Composition",
+      "family": "microservices",
+      "purpose": "Build a view from the APIs that own the data.",
+      "preconditions": [
+        "Specify source availability and the size of intermediate results."
+      ],
+      "limits": [
+        "A composition of reads does not guarantee a global transactional view."
+      ],
+      "sources": [
+        {
+          "id": "source-microservices.api-composition",
+          "authors": [
+            "Chris Richardson"
+          ],
+          "title": "API Composition",
+          "url": "https://microservices.io/patterns/data/api-composition.html",
+          "locator": "Solution / Resulting context",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Build a view from the APIs that own the data.",
+          "limitations": [
+            "A composition of reads does not guarantee a global transactional view."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "microservices.api-composition.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Specify source availability and the size of intermediate results.",
+          "source_ids": [
+            "source-microservices.api-composition"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "microservices.saga",
+      "version": "1.0.0",
+      "title": "Saga",
+      "family": "microservices",
+      "purpose": "Coordinate local transactions and their compensations.",
+      "preconditions": [
+        "Define compensations, irreversible steps and compensation failures."
+      ],
+      "limits": [
+        "A business compensation is not a global ACID rollback."
+      ],
+      "sources": [
+        {
+          "id": "source-microservices.saga",
+          "authors": [
+            "Chris Richardson"
+          ],
+          "title": "Saga",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "locator": "Solution / Choreography / Orchestration",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Coordinate local transactions and their compensations.",
+          "limitations": [
+            "A business compensation is not a global ACID rollback."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "microservices.saga.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define compensations, irreversible steps and compensation failures.",
+          "source_ids": [
+            "source-microservices.saga"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "microservices.transactional-outbox",
+      "version": "1.0.0",
+      "title": "Transactional Outbox",
+      "family": "microservices",
+      "purpose": "Bind the business write and the deferred emission through a local transaction.",
+      "preconditions": [
+        "Describe the shared transaction, the relay and potential duplicates."
+      ],
+      "limits": [
+        "Merely persisting a message in our laboratory does not prove this pattern."
+      ],
+      "sources": [
+        {
+          "id": "source-microservices.transactional-outbox",
+          "authors": [
+            "Chris Richardson"
+          ],
+          "title": "Transactional Outbox",
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+          "locator": "Solution / Resulting context",
+          "source_version": "Unversioned web page; observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Bind the business write and the deferred emission through a local transaction.",
+          "limitations": [
+            "Merely persisting a message in our laboratory does not prove this pattern."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "microservices.transactional-outbox.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Describe the shared transaction, the relay and potential duplicates.",
+          "source_ids": [
+            "source-microservices.transactional-outbox"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "ai.prompt-chaining",
+      "version": "1.0.0",
+      "title": "Prompt Chaining",
+      "family": "agentic-workflow",
+      "purpose": "Chain predefined LLM tasks.",
+      "preconditions": [
+        "Set intermediate contracts and continuation conditions."
+      ],
+      "limits": [
+        "The correctness of the output depends on the model and the data."
+      ],
+      "sources": [
+        {
+          "id": "source-ai.prompt-chaining",
+          "authors": [
+            "Anthropic Engineering"
+          ],
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "locator": "Workflow: Prompt chaining",
+          "source_version": "Published 2024-12-19; page observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Chain predefined LLM tasks.",
+          "limitations": [
+            "The correctness of the output depends on the model and the data."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "ai.prompt-chaining.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Set intermediate contracts and continuation conditions.",
+          "source_ids": [
+            "source-ai.prompt-chaining"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "ai.prompt-chaining.bounds",
+          "kind": "iaf-adaptation",
+          "statement": "Declare contracts, allowed tools, budgets, stop conditions, model version and situations requiring human validation.",
+          "source_ids": [
+            "source-ai.prompt-chaining"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Governance profile proposed by IAF; the article is neither a universal standard nor a test of this project."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "ai.routing",
+      "version": "1.0.0",
+      "title": "LLM Routing",
+      "family": "agentic-workflow",
+      "purpose": "Direct a request to specialized processing.",
+      "preconditions": [
+        "Plan for an uncertain decision and a fallback."
+      ],
+      "limits": [
+        "The quality of the choice is not determined by the JSON schema alone."
+      ],
+      "sources": [
+        {
+          "id": "source-ai.routing",
+          "authors": [
+            "Anthropic Engineering"
+          ],
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "locator": "Workflow: Routing",
+          "source_version": "Published 2024-12-19; page observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Direct a request to specialized processing.",
+          "limitations": [
+            "The quality of the choice is not determined by the JSON schema alone."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "ai.routing.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Plan for an uncertain decision and a fallback.",
+          "source_ids": [
+            "source-ai.routing"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "ai.routing.bounds",
+          "kind": "iaf-adaptation",
+          "statement": "Declare contracts, allowed tools, budgets, stop conditions, model version and situations requiring human validation.",
+          "source_ids": [
+            "source-ai.routing"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Governance profile proposed by IAF; the article is neither a universal standard nor a test of this project."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "ai.parallelization",
+      "version": "1.0.0",
+      "title": "Parallelization",
+      "family": "agentic-workflow",
+      "purpose": "Distribute independent tasks and combine the results.",
+      "preconditions": [
+        "Define independence and the handling of disagreements."
+      ],
+      "limits": [
+        "Several similar answers do not constitute proof of truth."
+      ],
+      "sources": [
+        {
+          "id": "source-ai.parallelization",
+          "authors": [
+            "Anthropic Engineering"
+          ],
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "locator": "Workflow: Parallelization",
+          "source_version": "Published 2024-12-19; page observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Distribute independent tasks and combine the results.",
+          "limitations": [
+            "Several similar answers do not constitute proof of truth."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "ai.parallelization.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define independence and the handling of disagreements.",
+          "source_ids": [
+            "source-ai.parallelization"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "ai.parallelization.bounds",
+          "kind": "iaf-adaptation",
+          "statement": "Declare contracts, allowed tools, budgets, stop conditions, model version and situations requiring human validation.",
+          "source_ids": [
+            "source-ai.parallelization"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Governance profile proposed by IAF; the article is neither a universal standard nor a test of this project."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "ai.orchestrator-workers",
+      "version": "1.0.0",
+      "title": "Orchestrator-Workers",
+      "family": "agentic-workflow",
+      "purpose": "Delegate dynamically chosen subtasks.",
+      "preconditions": [
+        "Bound delegation and the work budget."
+      ],
+      "limits": [
+        "Dynamic decomposition requires representative evaluations."
+      ],
+      "sources": [
+        {
+          "id": "source-ai.orchestrator-workers",
+          "authors": [
+            "Anthropic Engineering"
+          ],
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "locator": "Workflow: Orchestrator-workers",
+          "source_version": "Published 2024-12-19; page observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Delegate dynamically chosen subtasks.",
+          "limitations": [
+            "Dynamic decomposition requires representative evaluations."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "ai.orchestrator-workers.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Bound delegation and the work budget.",
+          "source_ids": [
+            "source-ai.orchestrator-workers"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "ai.orchestrator-workers.bounds",
+          "kind": "iaf-adaptation",
+          "statement": "Declare contracts, allowed tools, budgets, stop conditions, model version and situations requiring human validation.",
+          "source_ids": [
+            "source-ai.orchestrator-workers"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Governance profile proposed by IAF; the article is neither a universal standard nor a test of this project."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "ai.evaluator-optimizer",
+      "version": "1.0.0",
+      "title": "Evaluator-Optimizer",
+      "family": "agentic-workflow",
+      "purpose": "Revise a proposal through successive evaluations.",
+      "preconditions": [
+        "Make the criteria and the stop condition explicit."
+      ],
+      "limits": [
+        "An LLM evaluator does not replace an available deterministic check."
+      ],
+      "sources": [
+        {
+          "id": "source-ai.evaluator-optimizer",
+          "authors": [
+            "Anthropic Engineering"
+          ],
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "locator": "Workflow: Evaluator-optimizer",
+          "source_version": "Published 2024-12-19; page observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Revise a proposal through successive evaluations.",
+          "limitations": [
+            "An LLM evaluator does not replace an available deterministic check."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "ai.evaluator-optimizer.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Make the criteria and the stop condition explicit.",
+          "source_ids": [
+            "source-ai.evaluator-optimizer"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "ai.evaluator-optimizer.bounds",
+          "kind": "iaf-adaptation",
+          "statement": "Declare contracts, allowed tools, budgets, stop conditions, model version and situations requiring human validation.",
+          "source_ids": [
+            "source-ai.evaluator-optimizer"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Governance profile proposed by IAF; the article is neither a universal standard nor a test of this project."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "ai.autonomous-agent",
+      "version": "1.0.0",
+      "title": "Agent with Tools",
+      "family": "agent",
+      "purpose": "Let the model choose steps and tools based on feedback.",
+      "preconditions": [
+        "Define permissions, limits and escalation."
+      ],
+      "limits": [
+        "A log or a scripted test does not qualify the autonomy of a real model."
+      ],
+      "sources": [
+        {
+          "id": "source-ai.autonomous-agent",
+          "authors": [
+            "Anthropic Engineering"
+          ],
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "locator": "Agents / Appendix 2: Prompt Engineering your Tools",
+          "source_version": "Published 2024-12-19; page observed 2026-11-01",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Let the model choose steps and tools based on feedback.",
+          "limitations": [
+            "A log or a scripted test does not qualify the autonomy of a real model."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "ai.autonomous-agent.design-1",
+          "kind": "iaf-adaptation",
+          "statement": "Define permissions, limits and escalation.",
+          "source_ids": [
+            "source-ai.autonomous-agent"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "ai.autonomous-agent.bounds",
+          "kind": "iaf-adaptation",
+          "statement": "Declare contracts, allowed tools, budgets, stop conditions, model version and situations requiring human validation.",
+          "source_ids": [
+            "source-ai.autonomous-agent"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Governance profile proposed by IAF; the article is neither a universal standard nor a test of this project."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": false,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "studio.pubsub-fanout",
+      "version": "1.0.0",
+      "title": "Publish/subscribe fan-out",
+      "family": "integration",
+      "purpose": "Publish each business event once to a channel from which every independent subscriber receives its own copy.",
+      "preconditions": [
+        "Several consumers need the same event and can process it independently of the producer.",
+        "No immediate business result is expected from the subscribers in the same interaction.",
+        "A channel offering durable subscriptions is available or can be qualified."
+      ],
+      "limits": [
+        "Ordering is not global by default; at best it holds per declared key.",
+        "A delivery can be repeated: each subscriber must tolerate duplicates.",
+        "The producer does not learn whether each subscriber succeeded; a business outcome needs its own feedback path."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.publish-subscribe",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Publish-Subscribe Channel",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html",
+          "locator": "Publish-Subscribe Channel",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Deliver a copy of each published message to every subscriber of the channel.",
+          "limitations": [
+            "The source describes the channel, not a broker product or its guarantees."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.durable-subscriber",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Durable Subscriber",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html",
+          "locator": "Durable Subscriber",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Keep the messages published while a subscriber is disconnected so that it receives them later.",
+          "limitations": [
+            "The retention period is a design decision, not given by the source."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.idempotent-receiver",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Idempotent Receiver",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+          "locator": "Idempotent Receiver",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Control the effects of repeated messages.",
+          "limitations": [
+            "Deduplication by event_id is not enough to establish a stable business identity."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.dead-letter-channel",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Dead Letter Channel",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html",
+          "locator": "Dead Letter Channel",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Move messages that cannot be delivered to a dedicated channel instead of losing them.",
+          "limitations": [
+            "Who handles and replays dead letters is not prescribed by the source."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.datatype-channel",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Datatype Channel",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html",
+          "locator": "Datatype Channel",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Carry one kind of data per channel so that receivers know how to interpret it.",
+          "limitations": [
+            "Schema versioning policies are an IAF adaptation, not a statement of the source."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-ms.publisher-subscriber",
+          "authors": [
+            "Microsoft (Azure Architecture Center, Microsoft Learn)"
+          ],
+          "title": "Publisher-Subscriber pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+          "locator": "Problems and considerations",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Announce events to several interested consumers asynchronously, without coupling the sender to the receivers; the considerations cover ordering, repeated and poison messages.",
+          "limitations": [
+            "Vendor documentation: the cited services are examples, not requirements of this pattern."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "studio.pubsub-fanout.ordering-duplicates",
+          "kind": "iaf-adaptation",
+          "statement": "Declare the ordering key and the duplicate handling of every subscriber.",
+          "source_ids": [
+            "source-ms.publisher-subscriber",
+            "source-eip.idempotent-receiver"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "studio.pubsub-fanout.dead-letter",
+          "kind": "iaf-adaptation",
+          "statement": "Route unprocessable events to a dead-letter destination with an owner and a replay procedure.",
+          "source_ids": [
+            "source-eip.dead-letter-channel"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": true,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      },
+      "studio": {
+        "option_id": "pubsub-fanout",
+        "base_delivery": "durable-async",
+        "starter": "pubsub-fanout",
+        "signals": [
+          {
+            "answer": "fan_out",
+            "equals": true,
+            "effect": "supports",
+            "reason": "Several independent consumers must each receive every message."
+          },
+          {
+            "answer": "fan_out",
+            "equals": false,
+            "effect": "contradicts",
+            "reason": "Only one consumer receives the message: a publish/subscribe channel adds a broker without a second subscriber."
+          },
+          {
+            "answer": "response_required",
+            "equals": true,
+            "effect": "contradicts",
+            "reason": "An immediate business result is required in the same interaction; delivery to subscribers is asynchronous."
+          }
+        ],
+        "facts": [
+          {
+            "id": "subscriber_ownership",
+            "title": "Subscribers and subscription ownership",
+            "question": "Which subscribers are known today, who owns each subscription, and how is a new subscriber added without changing the producer?",
+            "reference_control": "ref.event.topology",
+            "source_ids": [
+              "source-eip.publish-subscribe",
+              "source-ms.publisher-subscriber"
+            ]
+          },
+          {
+            "id": "ordering_key",
+            "title": "Ordering contract",
+            "question": "Which ordering is required (none, per business key, global), and on which key?",
+            "reference_control": "ref.event.ordering",
+            "source_ids": [
+              "source-ms.publisher-subscriber"
+            ]
+          },
+          {
+            "id": "consumer_idempotency",
+            "title": "Subscriber idempotency",
+            "question": "How does each subscriber detect and ignore a repeated delivery (business key, retention of processed identifiers)?",
+            "reference_control": "ref.event.guarantee",
+            "source_ids": [
+              "source-eip.idempotent-receiver"
+            ]
+          },
+          {
+            "id": "replay_retention",
+            "title": "Retention and replay",
+            "question": "What retention and replay window must the channel guarantee to a stopped subscriber?",
+            "reference_control": "ref.event.replay",
+            "source_ids": [
+              "source-eip.durable-subscriber"
+            ]
+          },
+          {
+            "id": "dead_letter",
+            "title": "Dead-letter handling",
+            "question": "Where do unprocessable (poison) events go, who is alerted and who replays them?",
+            "reference_control": "ref.event.dlq",
+            "source_ids": [
+              "source-eip.dead-letter-channel",
+              "source-ms.publisher-subscriber"
+            ]
+          },
+          {
+            "id": "event_versioning",
+            "title": "Event contract versioning",
+            "question": "Which compatibility rule applies when the event contract evolves, and where are its versions registered?",
+            "reference_control": "ref.event.schema",
+            "source_ids": [
+              "source-eip.datatype-channel"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "studio.file-transfer",
+      "version": "1.0.0",
+      "title": "File transfer (B2B/EDI batch)",
+      "family": "integration",
+      "purpose": "Exchange business data as files or batches across an organization boundary, store each file durably, load it once and acknowledge it to the partner.",
+      "preconditions": [
+        "The partner exchanges files or batches on an agreed schedule rather than individual calls.",
+        "A business key identifies each interchange or file (for example an interchange control number).",
+        "No immediate business result is expected in the same interaction."
+      ],
+      "limits": [
+        "Data is only as fresh as the batch window.",
+        "A transport receipt is not a business acknowledgement: technical, functional and business acknowledgements differ.",
+        "Integrity checks and duplicate detection must be designed; the transport alone does not prevent reprocessing."
+      ],
+      "sources": [
+        {
+          "id": "source-eip.file-transfer",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "File Transfer",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html",
+          "locator": "File Transfer (integration styles)",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Integrate applications by having one produce files that another consumes, with agreed file names, locations, formats and timing.",
+          "limitations": [
+            "The source describes an integration style; integrity checksums are an IAF adaptation."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.guaranteed-delivery",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Guaranteed Delivery",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html",
+          "locator": "Guaranteed Delivery",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Persist a message so that it is not lost if a system fails before it is delivered.",
+          "limitations": [
+            "Applied to files by IAF: store the received file before acknowledging or processing it."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.idempotent-receiver",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Idempotent Receiver",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+          "locator": "Idempotent Receiver",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Control the effects of repeated messages.",
+          "limitations": [
+            "Deduplication by event_id is not enough to establish a stable business identity."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-ms.b2b-enterprise-integration",
+          "authors": [
+            "Microsoft (Azure Logic Apps documentation, Microsoft Learn)"
+          ],
+          "title": "B2B enterprise integration workflows with Azure Logic Apps",
+          "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-enterprise-integration-overview",
+          "locator": "What is the Enterprise Integration Pack?",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "B2B exchanges rely on trading partners, agreements and standard formats such as X12 or EDIFACT over transports such as AS2.",
+          "limitations": [
+            "Vendor documentation: the cited services are examples, not requirements of this pattern."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-x12",
+          "authors": [
+            "ASC X12"
+          ],
+          "title": "X12",
+          "url": "https://x12.org/",
+          "locator": "TA1 Interchange Acknowledgment, 997 Functional Acknowledgment, 999 Implementation Acknowledgment",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "The X12 standard defines distinct interchange, functional and implementation acknowledgements.",
+          "limitations": [
+            "Standard body home page; the standard itself is not reproduced. EDIFACT partners use CONTRL instead."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "studio.file-transfer.durable-before-ack",
+          "kind": "iaf-adaptation",
+          "statement": "Store each received file durably and verify its integrity before acknowledging or processing it.",
+          "source_ids": [
+            "source-eip.guaranteed-delivery",
+            "source-eip.file-transfer"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "studio.file-transfer.duplicates-ack",
+          "kind": "iaf-adaptation",
+          "statement": "Declare the duplicate key of an interchange and each acknowledgement returned to the partner.",
+          "source_ids": [
+            "source-eip.idempotent-receiver",
+            "source-x12"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": true,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      },
+      "studio": {
+        "option_id": "file-transfer",
+        "base_delivery": "durable-async",
+        "starter": "file-transfer-b2b",
+        "signals": [
+          {
+            "answer": "batch_files",
+            "equals": true,
+            "effect": "supports",
+            "reason": "The data is exchanged as files or batches."
+          },
+          {
+            "answer": "batch_files",
+            "equals": false,
+            "effect": "contradicts",
+            "reason": "The data is not exchanged as files or batches: a file transfer adds a batch delay without need."
+          },
+          {
+            "answer": "response_required",
+            "equals": true,
+            "effect": "contradicts",
+            "reason": "An immediate business result is required in the same interaction; a file is processed after its reception."
+          }
+        ],
+        "facts": [
+          {
+            "id": "durable_receipt",
+            "title": "Durable reception",
+            "question": "Where is each received file stored durably before it is acknowledged or processed, and for how long?",
+            "reference_control": null,
+            "source_ids": [
+              "source-eip.guaranteed-delivery"
+            ]
+          },
+          {
+            "id": "file_integrity",
+            "title": "File integrity",
+            "question": "How is the integrity of each received file verified (checksum or signature, size, record count) before processing?",
+            "reference_control": null,
+            "source_ids": [
+              "source-eip.file-transfer"
+            ]
+          },
+          {
+            "id": "duplicate_file_key",
+            "title": "Duplicate files",
+            "question": "Which business key detects a re-sent file or interchange, and what happens to a duplicate?",
+            "reference_control": "ref.edi.duplicates",
+            "source_ids": [
+              "source-eip.idempotent-receiver"
+            ]
+          },
+          {
+            "id": "partner_ack",
+            "title": "Partner acknowledgements",
+            "question": "Which acknowledgement (technical, functional, business) is returned to the partner, and within which delay?",
+            "reference_control": "ref.edi.ack",
+            "source_ids": [
+              "source-x12",
+              "source-ms.b2b-enterprise-integration"
+            ]
+          },
+          {
+            "id": "record_rejection",
+            "title": "Partial rejection",
+            "question": "Is a file processed all-or-nothing or record by record, and how are rejected records reported?",
+            "reference_control": "ref.edi.errors",
+            "source_ids": [
+              "source-eip.file-transfer"
+            ]
+          },
+          {
+            "id": "format_version",
+            "title": "Format and partner onboarding",
+            "question": "Which standard, version and partner variants are accepted, and how is a new partner onboarded?",
+            "reference_control": "ref.edi.format",
+            "source_ids": [
+              "source-x12",
+              "source-ms.b2b-enterprise-integration"
+            ]
+          },
+          {
+            "id": "transfer_security",
+            "title": "Transport and security",
+            "question": "Which transport and security apply (for example AS2 or SFTP, certificates, partner agreement)?",
+            "reference_control": null,
+            "source_ids": [
+              "source-ms.b2b-enterprise-integration"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "studio.saga-compensation",
+      "version": "1.0.0",
+      "title": "Saga with compensation",
+      "family": "microservices",
+      "purpose": "Run a business transaction across several services as a sequence of local steps; when a later step fails, undo the completed steps with compensating actions and record the outcome.",
+      "preconditions": [
+        "The transaction spans several services, each with its own local transaction.",
+        "Each step completed before the point of no return has a compensating business action.",
+        "An owner holds the saga state (orchestration) or the event choreography is documented."
+      ],
+      "limits": [
+        "A compensation is a new business action, not a global rollback: intermediate states can be visible.",
+        "Steps and compensations can be retried, so they must be idempotent.",
+        "A compensation can itself fail and needs its own handling."
+      ],
+      "sources": [
+        {
+          "id": "source-ms.saga",
+          "authors": [
+            "Microsoft (Azure Architecture Center, Microsoft Learn)"
+          ],
+          "title": "Saga distributed transactions pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+          "locator": "Solution; Problems and considerations",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Manage consistency across services as a sequence of local transactions, with compensating transactions when a step fails; the considerations cover the pivot transaction and data anomalies.",
+          "limitations": [
+            "Vendor documentation: the cited services are examples, not requirements of this pattern."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-ms.compensating-transaction",
+          "authors": [
+            "Microsoft (Azure Architecture Center, Microsoft Learn)"
+          ],
+          "title": "Compensating Transaction pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction",
+          "locator": "Solution; Problems and considerations",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Undo the work of completed steps with business-specific compensating actions, which should be idempotent and may themselves fail.",
+          "limitations": [
+            "A compensation does not necessarily restore the exact original state."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-microservices.saga",
+          "authors": [
+            "Chris Richardson"
+          ],
+          "title": "Pattern: Saga",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "locator": "Saga",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Coordinate local transactions and their compensations, by choreography or orchestration.",
+          "limitations": [
+            "A business compensation is not a global ACID rollback."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-eip.process-manager",
+          "authors": [
+            "Gregor Hohpe et Bobby Woolf"
+          ],
+          "title": "Process Manager",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html",
+          "locator": "Process Manager",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "A central component keeps the state of a multi-step process and decides the next step.",
+          "limitations": [
+            "The source does not prescribe compensations; their use here is an IAF adaptation."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "studio.saga-compensation.compensations",
+          "kind": "iaf-adaptation",
+          "statement": "Declare a compensating action for each step completed before the point of no return, and its failure handling.",
+          "source_ids": [
+            "source-ms.compensating-transaction",
+            "source-ms.saga"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "studio.saga-compensation.state-outcome",
+          "kind": "iaf-adaptation",
+          "statement": "Persist the saga state and record a final outcome the requester can observe.",
+          "source_ids": [
+            "source-eip.process-manager",
+            "source-microservices.saga"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": true,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      },
+      "studio": {
+        "option_id": "saga-compensation",
+        "base_delivery": "depends-on-response",
+        "starter": "saga-compensation",
+        "signals": [
+          {
+            "answer": "multi_step",
+            "equals": true,
+            "effect": "supports",
+            "reason": "The business transaction spans several services that must all complete or be undone."
+          },
+          {
+            "answer": "multi_step",
+            "equals": false,
+            "effect": "contradicts",
+            "reason": "A single service or step is involved: a saga adds coordination without need."
+          },
+          {
+            "answer": "compensation_possible",
+            "equals": true,
+            "effect": "supports",
+            "reason": "Completed steps can be undone by compensating business actions."
+          },
+          {
+            "answer": "compensation_possible",
+            "equals": false,
+            "effect": "contradicts",
+            "reason": "Completed steps cannot be compensated: a saga cannot restore a consistent outcome; revisit the transaction boundary."
+          }
+        ],
+        "facts": [
+          {
+            "id": "saga_coordination",
+            "title": "Coordination and saga state",
+            "question": "Orchestration or choreography, and who owns and persists the saga state?",
+            "reference_control": null,
+            "source_ids": [
+              "source-microservices.saga",
+              "source-eip.process-manager"
+            ]
+          },
+          {
+            "id": "compensation_actions",
+            "title": "Compensating actions",
+            "question": "Which compensating action undoes each completed step, and which steps cannot be undone?",
+            "reference_control": null,
+            "source_ids": [
+              "source-ms.compensating-transaction",
+              "source-ms.saga"
+            ]
+          },
+          {
+            "id": "pivot_step",
+            "title": "Point of no return",
+            "question": "Which step is the point of no return (pivot) after which the saga only moves forward?",
+            "reference_control": null,
+            "source_ids": [
+              "source-ms.saga"
+            ]
+          },
+          {
+            "id": "step_idempotency",
+            "title": "Idempotent steps and compensations",
+            "question": "How are each step and each compensation made idempotent so that a retry has no double effect?",
+            "reference_control": null,
+            "source_ids": [
+              "source-ms.compensating-transaction"
+            ]
+          },
+          {
+            "id": "compensation_failure",
+            "title": "Failed compensation",
+            "question": "What happens when a compensation fails (retry, timeout, manual intervention), and who is alerted?",
+            "reference_control": null,
+            "source_ids": [
+              "source-ms.compensating-transaction"
+            ]
+          },
+          {
+            "id": "intermediate_visibility",
+            "title": "Intermediate states",
+            "question": "Which intermediate states may other users see before the saga ends, and how are data anomalies handled?",
+            "reference_control": null,
+            "source_ids": [
+              "source-ms.saga"
+            ]
+          },
+          {
+            "id": "outcome_record",
+            "title": "Final outcome",
+            "question": "Where is the final outcome (completed or compensated) recorded, and how does the requester obtain it?",
+            "reference_control": null,
+            "source_ids": [
+              "source-eip.process-manager"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schema": "pattern-definition/0.1",
+      "id": "studio.api-led-layers",
+      "version": "1.0.0",
+      "title": "API-led layers (experience, process, system)",
+      "family": "integration",
+      "purpose": "Give a consumer an experience API that calls a reusable process API, which composes system APIs that alone reach the systems of record.",
+      "preconditions": [
+        "A consumer needs a result composed from one or more systems of record.",
+        "Each layer has an identified owner and a versioned contract.",
+        "The end-to-end deadline can be split into a timeout budget per layer."
+      ],
+      "limits": [
+        "Each layer adds latency and an operational dependency.",
+        "A composition of reads does not give a transactional view across systems.",
+        "Layering is justified by reuse and isolation; for one consumer and one system, fewer layers may be enough."
+      ],
+      "sources": [
+        {
+          "id": "source-trailhead.api-led",
+          "authors": [
+            "Salesforce Trailhead (MuleSoft module)"
+          ],
+          "title": "Understanding API-Led Connectivity Essentials",
+          "url": "https://trailhead.salesforce.com/content/learn/modules/application-networks-and-api-led-connectivity-in-mulesoft/explore-api-led-connectivity",
+          "locator": "System, process and experience APIs",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Organize APIs in three layers: system APIs unlock systems of record, process APIs compose them, experience APIs shape data for a consumer.",
+          "limitations": [
+            "Vendor training content: the layering is a vendor-promoted approach, not a standard."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-ms.backends-for-frontends",
+          "authors": [
+            "Microsoft (Azure Architecture Center, Microsoft Learn)"
+          ],
+          "title": "Backends for Frontends pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+          "locator": "Context and problem; Problems and considerations",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Give each consumer a dedicated backend that shapes the calls and data it needs, at the cost of more services to own.",
+          "limitations": [
+            "Vendor documentation: the cited services are examples, not requirements of this pattern."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        },
+        {
+          "id": "source-microservices.api-composition",
+          "authors": [
+            "Chris Richardson"
+          ],
+          "title": "Pattern: API Composition",
+          "url": "https://microservices.io/patterns/data/api-composition.html",
+          "locator": "API Composition",
+          "source_version": "Unversioned web page; observed 2026-11-10",
+          "checked_on": "2026-11-10",
+          "access_status": "accessed",
+          "relationship": "conceptual-reference",
+          "interpretation": "Build a view from the APIs that own the data.",
+          "limitations": [
+            "A composition of reads does not guarantee a global transactional view."
+          ],
+          "reuse": {
+            "mode": "citation-and-own-paraphrase",
+            "source_license": "not established by this catalogue",
+            "copied_assets": false
+          }
+        }
+      ],
+      "review": {
+        "state": "proposed",
+        "owner_role": "architecture-pattern-owner",
+        "reviewed_by": null,
+        "approval_reference": null
+      },
+      "rules": [
+        {
+          "id": "studio.api-led-layers.ownership",
+          "kind": "iaf-adaptation",
+          "statement": "Declare an owner and a versioned contract for each layer, and keep systems of record behind their system APIs.",
+          "source_ids": [
+            "source-trailhead.api-led"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        },
+        {
+          "id": "studio.api-led-layers.budget",
+          "kind": "iaf-adaptation",
+          "statement": "Split the end-to-end deadline into a timeout per layer and declare the result when one system API is unavailable.",
+          "source_ids": [
+            "source-microservices.api-composition",
+            "source-ms.backends-for-frontends"
+          ],
+          "scope": "generic",
+          "authority": "project-owner-review-required",
+          "mandatory_by_default": false,
+          "justification": "Control proposed by IAF from the pattern context; not a universal obligation attributed to the source."
+        }
+      ],
+      "implementation": {
+        "level": "reference-only",
+        "component": null,
+        "studio_selectable": true,
+        "native_targets": [],
+        "qualification": "external-evidence-required",
+        "evidence_contract": null
+      },
+      "studio": {
+        "option_id": "api-led-layers",
+        "base_delivery": "request-response",
+        "starter": "api-led-layers",
+        "signals": [
+          {
+            "answer": "system_composition",
+            "equals": true,
+            "effect": "supports",
+            "reason": "One consumer needs a result composed from several systems of record."
+          },
+          {
+            "answer": "system_composition",
+            "equals": false,
+            "effect": "contradicts",
+            "reason": "No result composed across systems of record is needed: three API layers add latency and owners without reuse."
+          },
+          {
+            "answer": "response_required",
+            "equals": true,
+            "effect": "supports",
+            "reason": "The consumer expects its result in the same interaction, as a layered API call provides."
+          }
+        ],
+        "facts": [
+          {
+            "id": "layer_ownership",
+            "title": "Owner of each layer",
+            "question": "Who owns each layer (experience, process, system) and its contract?",
+            "reference_control": null,
+            "source_ids": [
+              "source-trailhead.api-led"
+            ]
+          },
+          {
+            "id": "layer_versioning",
+            "title": "Contract versioning per layer",
+            "question": "Which versioning and compatibility policy applies to the contract of each layer?",
+            "reference_control": "ref.erp.contract",
+            "source_ids": [
+              "source-trailhead.api-led"
+            ]
+          },
+          {
+            "id": "system_isolation",
+            "title": "Isolation of the systems of record",
+            "question": "How is it enforced that no consumer or experience API reaches a system of record directly?",
+            "reference_control": null,
+            "source_ids": [
+              "source-trailhead.api-led"
+            ]
+          },
+          {
+            "id": "latency_budget",
+            "title": "Deadline budget per layer",
+            "question": "How is the end-to-end deadline split into a timeout per layer, and what is measured?",
+            "reference_control": null,
+            "source_ids": [
+              "source-microservices.api-composition",
+              "source-ms.backends-for-frontends"
+            ]
+          },
+          {
+            "id": "composition_failure",
+            "title": "Unavailable system API",
+            "question": "What does the consumer receive when one system API is unavailable: an error or a partial view?",
+            "reference_control": null,
+            "source_ids": [
+              "source-microservices.api-composition"
+            ]
+          },
+          {
+            "id": "identity_propagation",
+            "title": "Identity between layers",
+            "question": "How are the caller identity and its authorizations propagated or exchanged between layers?",
+            "reference_control": "ref.erp.security",
+            "source_ids": [
+              "source-ms.backends-for-frontends"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

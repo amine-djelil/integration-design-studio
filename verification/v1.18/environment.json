@@ -1,0 +1,13 @@
+{
+  "python": "3.13 (CPython, Linux x86_64) and 3.10.12 (CPython, Linux, macOS virtual machine, three batches test_[a-c]*/test_[d-k]*/test_[l-z]*)",
+  "tests_executed": 659,
+  "tests_passed": 659,
+  "test_runner": "python -m unittest discover -s tests -v",
+  "source": "IAF Studio 1.18.0 as received for the independent technical audit (reviews/IAF-v1.18/01-technical-audit)",
+  "ci_steps_replayed_locally": 13,
+  "ci_steps_passed": 13,
+  "wheel": "integration_architecture_framework-1.18.0-py3-none-any.whl built and installed with --no-deps --no-index in a separate venv; demos replayed",
+  "github_actions_run_consulted": "NONE (no remote configured at audit time)",
+  "independent_semantic_validation": "NOT_PERFORMED",
+  "note": "Replay performed by the independent technical audit, not by the maintainer. Logs carry no local paths."
+}

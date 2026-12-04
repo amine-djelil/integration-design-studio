@@ -1,0 +1,229 @@
+name: framework-checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[qualification]"
+      - run: python tools/check.py
+      - run: python -m unittest discover -s tests -v
+      - run: python -m iaf demo --output "${{ runner.temp }}/iaf-demo"
+      - run: python -m iaf design-demo --output "${{ runner.temp }}/iaf-design-demo"
+      - run: python -m iaf review-demo --output "${{ runner.temp }}/iaf-review-demo"
+      - run: python -m iaf guide-demo --output "${{ runner.temp }}/iaf-guide-demo"
+      - run: python -m iaf behavior-demo --output "${{ runner.temp }}/iaf-behavior-demo"
+      - run: python tools/evaluate_cases.py --output "${{ runner.temp }}/iaf-case-evaluation"
+      - run: python tools/validate_calm.py "${{ runner.temp }}/iaf-case-evaluation/01-sync/architecture.calm.json" "${{ runner.temp }}/iaf-case-evaluation/02-async/architecture.calm.json" "${{ runner.temp }}/iaf-case-evaluation/03-migration/architecture.calm.json" "${{ runner.temp }}/iaf-case-evaluation/03-migration/migration.calm.json"
+      - run: python tools/qualify.py --output "${{ runner.temp }}/iaf-qualification"
+      - run: python tools/check_patterns.py --output "${{ runner.temp }}/iaf-pattern-lab"
+      - run: python -m iaf compose --file iaf/fixtures/composition/design.json --witness iaf/fixtures/composition/input.json --output "${{ runner.temp }}/iaf-composition"
+      - run: python -m iaf knowledge-controls --style erp-sync-api
+      - run: python -m iaf evaluate-decision --source examples/architecture_benchmark/cases/sap-synchronous-order/source.pptx --assessment examples/architecture_benchmark/cases/sap-synchronous-order/assessment.json --file examples/architecture_benchmark/cases/sap-synchronous-order/decision.json --style erp-sync-api --calm --output "${{ runner.temp }}/iaf-style-review"
+      - run: python -m iaf llm-assist-prepare --op challenge --assessment examples/evidence/synthetic-assessment.json --style b2b-file-edi --classification synthetic --output "${{ runner.temp }}/iaf-assist-challenge"
+
+  git_native_review:
+    name: git-native-review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Review versioned architecture dossiers
+        run: python tools/git_review.py --output "$RUNNER_TEMP/iaf-git-review"
+      - name: Publish report to PR checks summary
+        if: always()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/iaf-git-review/REPORT.md"; then
+            cat "$RUNNER_TEMP/iaf-git-review/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'IAF git review stopped before producing a report.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Attach immutable evidence to workflow run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iaf-git-reviews
+          path: ${{ runner.temp }}/iaf-git-review/
+          if-no-files-found: warn
+          retention-days: 14
+
+  decision_evaluation:
+    name: evidence-linked-decision
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare architecture alternatives from synthetic evidence
+        run: |
+          python -m iaf evaluate-decision \
+            --source examples/evidence/synthetic-orders.pptx \
+            --assessment examples/evidence/synthetic-assessment.json \
+            --file examples/decision/synthetic-order-decision.json \
+            --stress examples/stress/synthetic-order-stress.json \
+            --dependencies examples/decision/synthetic-order-dependencies.json \
+            --design-details examples/decision/synthetic-order-design-details.json \
+            --org-pack examples/organization/synthetic-organization-pack.json \
+            --org-context examples/organization/synthetic-organization-context.json \
+            --output "$RUNNER_TEMP/iaf-decision-review"
+      - name: Prepare optional LLM advisory review offline (no API or secrets)
+        run: |
+          python -m iaf llm-prepare \
+            --result "$RUNNER_TEMP/iaf-decision-review/result.json" \
+            --output "$RUNNER_TEMP/iaf-llm-request"
+      - name: Verify architectural stress oracles on four synthetic domains
+        run: python -m tools.check_stress_corpus --output "$RUNNER_TEMP/iaf-stress-corpus.json"
+      - name: Verify contextual rules on synthetic corpus
+        run: |
+          python -m iaf evaluate-rule-corpus \
+            --rulebook examples/contextual/synthetic-rulebook.json \
+            --cases examples/contextual/synthetic-corpus.json \
+            --output "$RUNNER_TEMP/iaf-rule-corpus"
+      - name: Publish review for human evaluation
+        if: always()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/iaf-decision-review/DECISION-REVIEW.md"; then
+            cat "$RUNNER_TEMP/iaf-decision-review/DECISION-REVIEW.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -f "$RUNNER_TEMP/iaf-decision-review/DESIGN-COVERAGE.md"; then
+            cat "$RUNNER_TEMP/iaf-decision-review/DESIGN-COVERAGE.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -f "$RUNNER_TEMP/iaf-decision-review/ORGANIZATION-GOVERNANCE.md"; then
+            cat "$RUNNER_TEMP/iaf-decision-review/ORGANIZATION-GOVERNANCE.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Attach synthetic evidence matrix
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iaf-synthetic-decision
+          path: |
+            ${{ runner.temp }}/iaf-decision-review/
+            ${{ runner.temp }}/iaf-stress-corpus.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  architecture_validation_benchmark:
+    name: synthetic-architecture-benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay six fictional architecture cases with pinned evidence and policies
+        run: |
+          python -m iaf benchmark-architectures \
+            --manifest examples/architecture_benchmark/manifest.json \
+            --output "$RUNNER_TEMP/iaf-architecture-benchmark"
+      - name: Publish software checks, not an expert validation score
+        if: always()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/iaf-architecture-benchmark/BENCHMARK-REPORT.md"; then
+            cat "$RUNNER_TEMP/iaf-architecture-benchmark/BENCHMARK-REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep synthetic evaluation and unsigned expert form
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iaf-architecture-benchmark-synthetic
+          path: ${{ runner.temp }}/iaf-architecture-benchmark/
+          if-no-files-found: warn
+          retention-days: 14
+
+  semantic_rating_challenges:
+    name: synthetic-semantic-rating-challenges
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Detect seeded favorable rating contradictions with scoped organization rules
+        run: |
+          python -m iaf benchmark-semantic \
+            --corpus examples/semantic_challenges/manifest.json \
+            --benchmark examples/architecture_benchmark/manifest.json \
+            --output "$RUNNER_TEMP/iaf-semantic-challenges"
+      - name: Publish bounded conclusions — no architectural accuracy claim
+        if: always()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/iaf-semantic-challenges/SEMANTIC-BENCHMARK.md"; then
+            cat "$RUNNER_TEMP/iaf-semantic-challenges/SEMANTIC-BENCHMARK.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Attach synthetic semantic challenge evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iaf-semantic-challenges-synthetic
+          path: ${{ runner.temp }}/iaf-semantic-challenges/
+          if-no-files-found: warn
+          retention-days: 14
+
+  technical_warrant_challenges:
+    name: synthetic-technical-warrant-challenges
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay project-level technical tensions and negative controls
+        run: |
+          python -m iaf benchmark-technical \
+            --corpus examples/technical_warrants/manifest.json \
+            --benchmark examples/architecture_benchmark/manifest.json \
+            --output "$RUNNER_TEMP/iaf-technical-warrants"
+      - name: Publish bounded software results
+        if: always()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/iaf-technical-warrants/TECHNICAL-BENCHMARK.md"; then
+            cat "$RUNNER_TEMP/iaf-technical-warrants/TECHNICAL-BENCHMARK.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep synthetic check artifacts (no reviewer identities)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iaf-technical-warrants-synthetic
+          path: ${{ runner.temp }}/iaf-technical-warrants/
+          if-no-files-found: warn
+          retention-days: 14

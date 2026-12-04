@@ -1,0 +1,16 @@
+======================================================================
+ERROR: test_boundaries (unittest.loader._FailedTest.test_boundaries)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_boundaries
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/mnt/data/iaf-v19-work/IAF-Studio-v1.8.0/tests/test_boundaries.py", line 12, in <module>
+    from test_framework import Fixture, ROOT
+ModuleNotFoundError: No module named 'test_framework'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

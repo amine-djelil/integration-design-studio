@@ -1,0 +1,23 @@
+{
+  "version": "1.7.0",
+  "modules": {
+    "test_behavior": 36,
+    "test_guided_policy": 28,
+    "test_composition": 12,
+    "test_git_review": 16,
+    "test_qualification": 8,
+    "test_framework": 67,
+    "test_web": 5,
+    "test_architecture_assessment": 21,
+    "test_studio_composition": 4,
+    "test_design_review": 32,
+    "test_design": 25,
+    "test_patterns": 14,
+    "test_boundaries": 18,
+    "test_calm": 9,
+    "test_pilot": 18
+  },
+  "total": 313,
+  "passed": 313,
+  "method": "unittest modules executed separately locally; no single command full-suite success claimed"
+}

@@ -1,0 +1,27 @@
+{
+ "demo_alternatives": [
+  "sync",
+  "durable"
+ ],
+ "demo_pack_rendered": true,
+ "blank_context_options": [
+  "sync",
+  "durable"
+ ],
+ "sha_computed": true,
+ "snapshot_written": true,
+ "rename_propagates": true,
+ "pack_valid": true,
+ "context_stale": true,
+ "context_valid": true,
+ "pinned": true,
+ "run_notice": "Review saved locally. Status REVISION_REQUIRED; human approval not recorded.",
+ "report_lists_policy": true,
+ "report_lists_exception": true,
+ "report_excerpt": [
+  "| sync | POL-ACK-1 | APPLICABLE | ACTIVE_DECLARED | mandatory | POTENTIAL_VIOLATION_REVIEW_REQUIRED | DECLARED_NOT_VERIFIED | NO_DOCUMENT_FACT ⚠ declaration without source | — |",
+  "| durable | POL-ACK-1 | APPLICABLE | ACTIVE_DECLARED | mandatory | DECLARED_ALIGNMENT_NOT_APPROVAL | DECLARED_NOT_VERIFIED | OPTION_NOT_DOCUMENTED | — |",
+  "- **EXC-1** (rule POL-ACK-1, alternative sync): not in force; lifecycle PROPOSED; valid until 2026-12-31 (55 d); owner Fictional risk owner; approval declared, not authenticated.",
+  "### POL-ACK-1 — Separate technical receipt from business completion"
+ ]
+}

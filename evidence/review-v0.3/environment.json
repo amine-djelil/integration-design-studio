@@ -1,0 +1,10 @@
+{
+  "version": "0.3.0",
+  "python": "3.12.14",
+  "os": "Linux",
+  "executor_sha256": "9cffdb979a29f4f00e1581ada56b52c4f02c3269bd057f7060042aaaf115b402",
+  "source_check": "passed",
+  "remote_ci": "not_run",
+  "platform_runtime": "not_run",
+  "llm_api": "not_run"
+}

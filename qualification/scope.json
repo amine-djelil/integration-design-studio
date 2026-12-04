@@ -1,0 +1,10 @@
+{
+  "schema":"qualification-scope/0.1",
+  "supported_patterns":["request-response","durable-async"],
+  "business_case_count":18,
+  "wire_protocols":["synthetic-v1-http-client","synthetic-v2-urllib-envelope"],
+  "behavior_event_alphabet_size":13,
+  "exhaustive_attempt_budgets":[1,2,3,4,5],
+  "unsupported_patterns":["fan-out","fan-in","saga","conditional-routing","batch-scheduler","stream-window","distributed-transaction","human-task"],
+  "excluded_claims":["native iPaaS qualification","production SLA","market superiority","human business decision"]
+}

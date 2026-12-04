@@ -1,0 +1,25 @@
+{
+  "schema": "iaf-git-review/0.1",
+  "classification": "synthetic",
+  "reviewer_role": "integration-architect",
+  "id": "eip-composition",
+  "title": "Commande multi-lignes : Splitter / Enricher / Router / Aggregator",
+  "description": "Pipeline EIP et témoin borné, sans interprétation de plateforme.",
+  "inputs": {
+    "need": "examples/design/need.json",
+    "profile": "examples/design/workato.json"
+  },
+  "patterns": [
+    "eip.splitter",
+    "eip.content-enricher",
+    "eip.content-based-router",
+    "eip.aggregator"
+  ],
+  "composition": {
+    "design": "iaf/fixtures/composition/design.json",
+    "witness": "iaf/fixtures/composition/input.json"
+  },
+  "contracts": {
+    "order": "examples/design/order-contract.json"
+  }
+}

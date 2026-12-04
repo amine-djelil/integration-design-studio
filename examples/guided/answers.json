@@ -1,0 +1,40 @@
+{
+  "schema": "guided-answers/0.1",
+  "intake_sha256": "60bd109e9ddde753aad332ca890f1013517c4c735bba1714ea4c2ce35ae88af5",
+  "values": {
+    "source": "Fictional order application",
+    "target": "Fictional ERP",
+    "business_object": "Synthetic order creation",
+    "acceptance": "A valid order is created only once with its business identity.",
+    "response_required": false,
+    "deadline_ms": 30000,
+    "peak_per_minute": 120,
+    "contract": {
+      "id": "order",
+      "version": "1.0",
+      "format": "JSON Schema teaching example",
+      "document": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "revision"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "transformation_required": false,
+    "idempotency_owner": "Fictional ERP owner",
+    "idempotency_mechanism": "Assumption to be qualified: atomic ERP register by order_id and revision with content comparison.",
+    "idempotency_verification": "Create then lose the response; replay and verify a single creation; reject the same identity with different content.",
+    "preferred_pattern": "durable-async"
+  }
+}

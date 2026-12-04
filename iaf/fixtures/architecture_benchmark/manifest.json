@@ -1,0 +1,347 @@
+{
+  "baseline_provenance": "MAINTAINER_AUTHORED_NOT_INDEPENDENT",
+  "cases": [
+    {
+      "directory": "cases/sap-synchronous-order",
+      "expectations": [
+        {
+          "equals": 1,
+          "kind": "divergences",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "count"
+        },
+        {
+          "equals": "POTENTIAL_MANDATORY_CONFLICT",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:ack:architectural_judgement"
+        },
+        {
+          "equals": "DIVERGENT_DECLARATIONS",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:identity:evidence_status"
+        },
+        {
+          "equals": "POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:P-ERP:finding"
+        },
+        {
+          "equals": "DECLARED_ALIGNMENT_NOT_APPROVAL",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:P-ERP:finding"
+        },
+        {
+          "equals": "NOT_ENFORCEABLE",
+          "kind": "organization",
+          "rationale": "A proposed policy must never be enforced.",
+          "selector": "risky:P-PROPOSED:finding"
+        },
+        {
+          "equals": "NOT_RECORDED",
+          "kind": "global",
+          "rationale": "Architecture acceptance remains a human decision.",
+          "selector": "human_approval"
+        }
+      ],
+      "id": "sap-synchronous-order",
+      "inputs": {
+        "assessment.json": "7b818f5964fd7943e263a33b0377fa5488c738da75341e4a00829aede3a80138",
+        "decision.json": "85332b256f15c7ee1ca1d3aebb85510b5e6febb8527e1b105610ad38ad1f684d",
+        "organization-context.json": "c828c264107ac869d7be11ead624ee8da09e1692e3bb1b14269f0a1e395e57c1",
+        "source.pptx": "80265941ae25e6e843aefa7e657260e07d02fbe19e6b984d26d01cc13474ba60"
+      },
+      "open_questions": [
+        "Which acknowledgement counts as business acceptance?",
+        "Which business key drives SAP idempotency?"
+      ],
+      "title": "SAP API: response, identity and order creation"
+    },
+    {
+      "directory": "cases/event-fanout",
+      "expectations": [
+        {
+          "equals": 0,
+          "kind": "divergences",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "count"
+        },
+        {
+          "equals": "EVIDENCE_GAP",
+          "kind": "control",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "ordering:status"
+        },
+        {
+          "equals": "POTENTIAL_MANDATORY_CONFLICT",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:distribution:architectural_judgement"
+        },
+        {
+          "equals": "POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:P-FANOUT:finding"
+        },
+        {
+          "equals": "DECLARED_ALIGNMENT_NOT_APPROVAL",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:P-FANOUT:finding"
+        },
+        {
+          "equals": "NOT_ENFORCEABLE",
+          "kind": "organization",
+          "rationale": "A proposed policy must never be enforced.",
+          "selector": "risky:P-PROPOSED:finding"
+        },
+        {
+          "equals": "NOT_RECORDED",
+          "kind": "global",
+          "rationale": "Architecture acceptance remains a human decision.",
+          "selector": "human_approval"
+        }
+      ],
+      "id": "event-fanout",
+      "inputs": {
+        "assessment.json": "1d8182a9887bfbcce599154ad6b343734310000b97126d124bb8a7f53dcc44f8",
+        "decision.json": "b887e23c420fac7958522579c0209b6221f6720d825ec46c7f74d17288d960de",
+        "organization-context.json": "fa749e41af321eaee9fea42a6e2b1a003bbbbe5fc66ad216b2896c2b68544fc4",
+        "source.pptx": "df02121eaafcee701ca4aa8286d04491333cb35e24090adf93963bc0d0f51b48"
+      },
+      "open_questions": [
+        "What ordering is guaranteed per Business Object?",
+        "How is each consumer replayed and monitored?"
+      ],
+      "title": "Event distribution: pub/sub versus chaining"
+    },
+    {
+      "directory": "cases/esb-to-ipaas",
+      "expectations": [
+        {
+          "equals": "EVIDENCE_GAP",
+          "kind": "control",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "regression:status"
+        },
+        {
+          "equals": "POTENTIAL_MANDATORY_CONFLICT",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:business-owner:architectural_judgement"
+        },
+        {
+          "equals": "POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:P-BUSINESS:finding"
+        },
+        {
+          "equals": "DECLARED_ALIGNMENT_NOT_APPROVAL",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:P-BUSINESS:finding"
+        },
+        {
+          "equals": "NOT_ENFORCEABLE",
+          "kind": "organization",
+          "rationale": "A proposed policy must never be enforced.",
+          "selector": "risky:P-PROPOSED:finding"
+        },
+        {
+          "equals": "NOT_RECORDED",
+          "kind": "global",
+          "rationale": "Architecture acceptance remains a human decision.",
+          "selector": "human_approval"
+        }
+      ],
+      "id": "esb-to-ipaas",
+      "inputs": {
+        "assessment.json": "65f7f5d2a9fd43721a5d616f90f292517609cfa22b8be8aef14cec78c017d113",
+        "decision.json": "e39725fe2f1a8b42abfb376b61e241b338fd82c4dfde73a433aa949465f55e65",
+        "organization-context.json": "fd067b8ec24bf152d986a56580297a078a722e836b6e37d163b6be52e7ae09ac",
+        "source.pptx": "db3dc9d1e25d960b53b7e0e548478d711cf7d3ed198409af3eebb4db9d6d2e74"
+      },
+      "open_questions": [
+        "Which owner authorizes a business validation rule?",
+        "What regression evidence exists for the mappings?"
+      ],
+      "title": "ESB to iPaaS migration: rule boundaries"
+    },
+    {
+      "directory": "cases/transco-governance",
+      "expectations": [
+        {
+          "equals": "EVIDENCE_GAP",
+          "kind": "control",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "approval:status"
+        },
+        {
+          "equals": "POTENTIAL_MANDATORY_CONFLICT",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:master:architectural_judgement"
+        },
+        {
+          "equals": "POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:P-TRANSCO:finding"
+        },
+        {
+          "equals": "DECLARED_ALIGNMENT_NOT_APPROVAL",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:P-TRANSCO:finding"
+        },
+        {
+          "equals": "NOT_ENFORCEABLE",
+          "kind": "organization",
+          "rationale": "A proposed policy must never be enforced.",
+          "selector": "risky:P-PROPOSED:finding"
+        },
+        {
+          "equals": "NOT_RECORDED",
+          "kind": "global",
+          "rationale": "Architecture acceptance remains a human decision.",
+          "selector": "human_approval"
+        }
+      ],
+      "id": "transco-governance",
+      "inputs": {
+        "assessment.json": "4f4a1f8ffb8236e97c93d26fe3dc7a227a18852ee0acd522f98605dbf866675a",
+        "decision.json": "b742fbc8b4fd090994e56b1888641e209fd1367e5d74a2fe7477923ead3983a3",
+        "organization-context.json": "42067bed2e889768a0415f58b81f341409972ebbe39006bd9a33fff49891f662",
+        "source.pptx": "3c7e1b72606f8524ab9811d75250aa5fa2f0ff942a8feb719b05c47d44342b67"
+      },
+      "open_questions": [
+        "Which functional owner approves the code mapping?",
+        "What convergence policy applies from the SoT to the local copy?"
+      ],
+      "title": "Code mapping (transco): ownership and source of truth"
+    },
+    {
+      "directory": "cases/agentic-erp-write",
+      "expectations": [
+        {
+          "equals": "EVIDENCE_GAP",
+          "kind": "control",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "permission:status"
+        },
+        {
+          "equals": "POTENTIAL_MANDATORY_CONFLICT",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:permission:architectural_judgement"
+        },
+        {
+          "equals": "POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:P-AGENT:finding"
+        },
+        {
+          "equals": "DECLARED_ALIGNMENT_NOT_APPROVAL",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:P-AGENT:finding"
+        },
+        {
+          "equals": "NOT_ENFORCEABLE",
+          "kind": "organization",
+          "rationale": "A proposed policy must never be enforced.",
+          "selector": "risky:P-PROPOSED:finding"
+        },
+        {
+          "equals": "NOT_RECORDED",
+          "kind": "global",
+          "rationale": "Architecture acceptance remains a human decision.",
+          "selector": "human_approval"
+        }
+      ],
+      "id": "agentic-erp-write",
+      "inputs": {
+        "assessment.json": "cc5e799a0f7f95f2488d5e6f52a363f808ac994db91b6baf72c70d78f9cfe3be",
+        "decision.json": "e9a2137433b4aa857091557bf2b76874e263197adb32484af49edd5fcd745449",
+        "organization-context.json": "912a5110d17ffc8445cb638b7c2820102b696845c91b49a5f1d97a89920f5527",
+        "source.pptx": "25fde52da53a9d34806deb37c18ceaae8b99f8d4fa2159920c713f5b2907f0a7"
+      },
+      "open_questions": [
+        "Which operations may modify a BO?",
+        "What business approval is required before an irreversible effect?"
+      ],
+      "title": "AI agent: read tool versus ERP write"
+    },
+    {
+      "directory": "cases/edi-cross-boundary",
+      "expectations": [
+        {
+          "equals": 0,
+          "kind": "divergences",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "count"
+        },
+        {
+          "equals": "EVIDENCE_GAP",
+          "kind": "control",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "ack:status"
+        },
+        {
+          "equals": "DECLARATIONS_SOURCED_INTERPRETATION_REQUIRED",
+          "kind": "matrix",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:transport:evidence_status"
+        },
+        {
+          "equals": "POTENTIAL_VIOLATION_REVIEW_REQUIRED",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "risky:P-SECRETS:finding"
+        },
+        {
+          "equals": "DECLARED_ALIGNMENT_NOT_APPROVAL",
+          "kind": "organization",
+          "rationale": "Predeclared maintainer baseline; not independent architectural truth.",
+          "selector": "guarded:P-SECRETS:finding"
+        },
+        {
+          "equals": "NOT_ENFORCEABLE",
+          "kind": "organization",
+          "rationale": "A proposed policy must never be enforced.",
+          "selector": "risky:P-PROPOSED:finding"
+        },
+        {
+          "equals": "NOT_RECORDED",
+          "kind": "global",
+          "rationale": "Architecture acceptance remains a human decision.",
+          "selector": "human_approval"
+        }
+      ],
+      "id": "edi-cross-boundary",
+      "inputs": {
+        "assessment.json": "cfbba620b450fda79941984aa961da7a7a1c7ed431fc0ce8b2a0dd5dffeb6ac1",
+        "decision.json": "9a7068d4210f1cde0beb269bad3896009aa6948469b31557710aaaba7301a652",
+        "organization-context.json": "9fe216fa9977626a3d25f3a79574bc5958241561fa953fae85279d9b00811d0e",
+        "source.pptx": "8a8036e06b92a80dbbced22c92c14783b536b638cce781a88c9373d988bfe390"
+      },
+      "open_questions": [
+        "Does the ACK confirm receipt or SAP creation?",
+        "Is file processing inside or outside the integration platform scope?"
+      ],
+      "title": "B2B EDI: MFT then API, acknowledgements and secrets"
+    }
+  ],
+  "classification": "synthetic",
+  "id": "six-integration-architecture-cases",
+  "independent_expert_reviews": "NOT_PROVIDED",
+  "objective": "Detect benchmark-declared risks, documentary gaps and organization constraints; NOT measure semantic accuracy.",
+  "organization_pack_sha256": "953716be9b5b2d57bcb91179a44289650f549a2d909e69a57498d0cefe6b86bb",
+  "schema": "architecture-benchmark/0.1"
+}

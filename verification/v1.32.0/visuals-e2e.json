@@ -1,0 +1,84 @@
+{
+ "capabilities": {
+  "render_available": true,
+  "modes": [
+   "none",
+   "embedded",
+   "rendered"
+  ],
+  "limits": {
+   "max_images": 40,
+   "max_image_bytes": 4194304,
+   "max_total_bytes": 25165824
+  },
+  "sendable_formats": [
+   "image/png",
+   "image/jpeg",
+   "image/gif"
+  ]
+ },
+ "options": [
+  [
+   "none",
+   "None: text only",
+   false
+  ],
+  [
+   "embedded",
+   "Embedded pictures",
+   false
+  ],
+  [
+   "rendered",
+   "Rendered slides (LibreOffice)",
+   false
+  ]
+ ],
+ "embedded": {
+  "summary": "Images that will leave the machine when you attach them to your LLM tool: 4 (483.2 KiB). Attach exactly these files with the prompt; each is pinned by its SHA-256 in the request. Public tools: synthetic documents only; internal or restricted documents: only a private endpoint authorised for that classification. Redaction does not apply to images.",
+  "files": [
+   "img-001.png · slide 10 · 228.3 KiB · SHA e17d5bb26e99…",
+   "img-002.png · slide 11 · 123.7 KiB · SHA c619fccf3f72… · alt text: ALT-TEXT: WMS-North polls GateOne every 5 minutes",
+   "img-003.png · slide 17 · 2.2 KiB · SHA 3fb6b7c7ecea…",
+   "img-004.png · slide 32 · 128.9 KiB · SHA 8a89c7611285…"
+  ]
+ },
+ "rendered": {
+  "count": 10,
+  "status": "RENDERED"
+ },
+ "claims": [
+  "vis-topic · orders.transport = TOPIC ORDERS V2 · img-001 · slide 10 · LLM_TRANSCRIBED_REVIEW_REQUIREDERP-X -> EVENTHUB TOPIC ORDERS V2Confirm transcription"
+ ],
+ "added": {
+  "id": "vis-topic",
+  "subject": "orders",
+  "attribute": "transport",
+  "scope": {
+   "phase": "TO_BE",
+   "flow": "orders",
+   "boundary": "erp-inbound"
+  },
+  "value": "TOPIC ORDERS V2",
+  "evidence": [
+   {
+    "slide": 10,
+    "kind": "visual"
+   }
+  ]
+ },
+ "redaction_prompt": "Redaction does not apply to images: the pictures and rendered slides leave unredacted. Do you confirm that the target LLM tool is authorised to see them for this classification?",
+ "calls_after": [
+  "/api/review/validate"
+ ],
+ "fr": {
+  "options": [
+   "Aucun : texte seulement",
+   "Images incorporées",
+   "Diapositives rendues (LibreOffice)"
+  ],
+  "rule": "Les images quittent la machine avec le prompt quand vous les joignez à votre outil LLM. Outils publics : documents synthétiques uniquement ; documents internes ou restreints : uniquement un point d'accès privé autorisé pour cette classification. Le masquage ne s'applique pas aux images. Ce que le modèle lit dans une image est une transcription à confirmer, jamais une citation vérifiée.",
+  "summary": "Images qui quitteront la machine quand vous les joindrez à votre outil LLM : 4 (483.2 KiB). Joignez exactement ces fichiers au prompt ; chacun est épinglé par son SHA-256 dans la requête. Outils publics : documents synthétiques uniquement ; documents internes ou restreints : uniquement un point d'accès privé autorisé pour cette classification. Le masquage ne s'applique pas aux images."
+ }
+}
+OK ui_visuals_e2e

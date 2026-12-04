@@ -1,0 +1,34 @@
+IAF Studio 1.7.0 — vérification des preuves et conception d'architecture
+
+Depuis le dossier extrait, Python >= 3.10 :
+  python -m iaf evidence-review --source examples/evidence/synthetic-orders.pptx --file examples/evidence/synthetic-assessment.json --output ../revue-v17
+
+Rapport produit : ../revue-v17/REVIEW.md
+Index des slides (sans interprétation) :
+  python -m iaf evidence-index --source examples/evidence/synthetic-orders.pptx --classification synthetic --output ../index-v17.json
+
+Ouvrir le Studio : python -m iaf app --open
+Pour une source confidentielle, utiliser uniquement des dossiers de sortie locaux privés.
+Lire docs/architecture-evidence-review.md et LIRE-EN-PREMIER.md.
+
+--- Historique ---
+IAF 0.5.0 — comportements et défaillances
+
+Depuis ce dossier extrait :
+  python -m iaf behavior-demo --output ../mon-essai
+
+Python >= 3.10. Aucune installation ni clé API. Le dossier de sortie doit être nouveau.
+Lire docs/behavior-workflow.md et docs/remaining-work.md.
+Les preuves locales sont dans evidence/behavior-v0.5/.
+
+Dans l’archive livrée, les traces sont dans demonstration-comportements/ et
+le wheel validé hors réseau dans distribution/.
+Pour récupérer le dépôt depuis son bundle :
+  git clone -b feat/integration-behaviors history.bundle mon-depot
+
+Tag de livraison : v0.5.0. Le commit exact figure dans VERSION.json de l’archive.
+206 tests réussis localement ; cinq démonstrations source réussies.
+Les parcours guide et behavior ont aussi été exécutés depuis le wheel installé.
+Aucun appel ERP, broker, plateforme ou LLM ; aucune approbation réelle.
+Les événements des traces sont étiquetés par les scénarios, pas observés en production.
+Les anciens Runs et documents requièrent leur exécuteur d’origine.

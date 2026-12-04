@@ -1,0 +1,154 @@
+{
+  "schema": "architecture-assessment/0.1",
+  "id": "synthetic-pdf-orders",
+  "title": "Synthetic PDF design — fictional review case",
+  "classification": "synthetic",
+  "source_sha256": "cc6391c8422918755527796677c5ff5129960439b5c8f6f271861bc74af68568",
+  "claims": [
+    {
+      "id": "pdf-transport",
+      "subject": "orders",
+      "attribute": "transport",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound"
+      },
+      "value": "HTTPS",
+      "evidence": [
+        {
+          "page": 1,
+          "kind": "text",
+          "quote": "Orders flow from the web shop to the ERP over HTTPS."
+        }
+      ]
+    },
+    {
+      "id": "pdf-ack",
+      "subject": "orders",
+      "attribute": "acknowledgement",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound"
+      },
+      "value": "synchronous",
+      "evidence": [
+        {
+          "page": 1,
+          "kind": "text",
+          "quote": "Acknowledgement is synchronous"
+        }
+      ]
+    },
+    {
+      "id": "pdf-table-row",
+      "subject": "warehouse-files",
+      "attribute": "transport",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "warehouse-files",
+        "boundary": "erp-outbound"
+      },
+      "value": "SFTP",
+      "evidence": [
+        {
+          "page": 3,
+          "kind": "text",
+          "quote": "IF-02 ERP Warehouse SFTP"
+        }
+      ]
+    },
+    {
+      "id": "pdf-latency",
+      "subject": "orders",
+      "attribute": "latency",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound"
+      },
+      "value": "5 s",
+      "evidence": [
+        {
+          "page": 4,
+          "kind": "text",
+          "quote": "commandes reçues à Zürich sont traitées en moins de 5 s"
+        }
+      ]
+    },
+    {
+      "id": "pdf-scan",
+      "subject": "orders",
+      "attribute": "error_handling",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound"
+      },
+      "value": "see scanned page",
+      "evidence": [
+        {
+          "page": 2,
+          "kind": "visual"
+        }
+      ]
+    },
+    {
+      "id": "pdf-not-found",
+      "subject": "orders",
+      "attribute": "retry",
+      "scope": {
+        "phase": "TO_BE",
+        "flow": "orders",
+        "boundary": "erp-inbound"
+      },
+      "value": "five times",
+      "evidence": [
+        {
+          "page": 1,
+          "kind": "text",
+          "quote": "retried five times"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "ack",
+      "title": "Acknowledgement contract",
+      "priority": "P0",
+      "owner": "architect",
+      "question": "What does successful receipt mean?",
+      "required_facts": [
+        {
+          "subject": "orders",
+          "attribute": "acknowledgement",
+          "scope": {
+            "phase": "TO_BE",
+            "flow": "orders",
+            "boundary": "erp-inbound"
+          }
+        }
+      ],
+      "references": [
+        {
+          "title": "EIP pattern documentation",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html",
+          "relationship": "conceptual-reference",
+          "authors": [
+            "Gregor Hohpe",
+            "Bobby Woolf"
+          ],
+          "locator": "Request-Reply",
+          "source_version": "Unversioned EIP web page (catalogue v1.6)",
+          "checked_on": "2026-11-01",
+          "access_status": "accessed",
+          "interpretation": "IAF proposal to require a documented architecture argument; not a mandatory external policy.",
+          "reuse_limit": "Conceptual source only; architecture approval and target-specific constraints remain open."
+        }
+      ]
+    }
+  ],
+  "reconciliations": []
+}

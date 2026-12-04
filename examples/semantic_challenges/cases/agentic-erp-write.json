@@ -1,0 +1,18 @@
+{
+  "schema": "architecture-semantic-bridge/0.1",
+  "id": "bridge-agentic-erp-write",
+  "classification": "synthetic",
+  "decision_sha256": "629053f963c7bc9689f0dd089393ea2d8569ba0b06f328e47977380015e4b896",
+  "organization_pack_sha256": "0d94f9db63868a709f312e2540536b7e72b6734b200f1ac6e4e405dca06a5765",
+  "mappings": [
+    {
+      "policy_id": "P-AGENT",
+      "criterion_ids": [
+        "permission"
+      ],
+      "owner": "Fictional architecture board",
+      "rationale": "Synthetic reviewer mapping: the declared mandatory policy addresses this common criterion."
+    }
+  ],
+  "review_status": "HUMAN_MAPPING_NOT_AUTHENTICATED"
+}

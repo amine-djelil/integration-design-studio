@@ -1,0 +1,11 @@
+{
+  "python": "3.13 (CPython, Linux x86_64) and 3.10.20 (CPython, Linux x86_64, standalone build); one full run each",
+  "tests_executed": 811,
+  "tests_passed": 811,
+  "tests_skipped_py310": 4,
+  "ci_steps_replayed_locally": 23,
+  "ci_steps_passed": 23,
+  "ui_e2e": ["forms (new)", "review", "archive", "upgrade IDENTICAL", "upgrade CHANGED"],
+  "source": "IAF Studio 1.22.0 = 1.21.0 + T-E01 part 1 (guided decision form, live validation) + fix: decision review without organization pack",
+  "note": "Logs carry no local paths."
+}

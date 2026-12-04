@@ -1,0 +1,12 @@
+{
+ "hidden slide": "diapositive masquée",
+ "Quotations found on a hidden slide are QUOTE_PRESENT and marked `on_hidden_slide` (shown \"(hidden slide)\" above): {ids}.": "Les citations trouvées sur une diapositive masquée sont QUOTE_PRESENT et marquées `on_hidden_slide` (affichées « (diapositive masquée) » ci-dessus) : {ids}.",
+ "Text probably not visible on the slide": "Texte probablement invisible sur la diapositive",
+ "This text **was extracted** and quotations in it are verified like any other text, but nobody looking at the slide is likely to see it: placed outside the slide area, in a hidden shape, without fill or in the colour of its background, or in a near-zero font size. Check on the slide that it is meant to be part of the design.": "Ce texte **a été extrait** et les citations qui s'y trouvent sont vérifiées comme tout autre texte, mais personne regardant la diapositive ne le verra probablement : placé hors de la zone de la diapositive, dans une forme masquée, sans remplissage ou de la couleur de son fond, ou dans une taille de police quasi nulle. Vérifiez sur la diapositive qu'il fait bien partie du design.",
+ "| Slide | Warning | Shape | Text |": "| Diapositive | Avertissement | Forme | Texte |",
+ "outside the slide area": "hors de la zone de la diapositive",
+ "in a hidden shape": "dans une forme masquée",
+ "no fill or the background colour": "sans remplissage ou de la couleur du fond",
+ "font size below 2 pt": "taille de police inférieure à 2 pt",
+ "Claims quoting such text: {ids}.": "Affirmations citant ce texte : {ids}."
+}

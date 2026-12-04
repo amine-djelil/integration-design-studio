@@ -1,0 +1,10 @@
+{
+ "version": "1.19.1",
+ "wheel": "integration_architecture_framework-1.19.1-py3-none-any.whl",
+ "files": 208,
+ "ui_review_js": true,
+ "fixtures_warrants": 13,
+ "review_demo_exit": 0,
+ "benchmark_semantic_exit": 0,
+ "benchmark_semantic_tail": ".1\",\n  \"software_check\": \"MATCH\",\n  \"software_checks\": 6,\n  \"software_matches\": 6,\n  \"source_type\": \"SYNTHETIC\",\n  \"test_source\": \"MAINTAINER_AUTHORED_MUTATIONS\",\n  \"unrelated_criteria_preserved\": 6\n}"
+}

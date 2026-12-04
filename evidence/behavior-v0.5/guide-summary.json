@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "answers_produce_design": true,
+    "bundle_restores_exactly": true,
+    "design_replays": true,
+    "draft_policy_blocks_review": true,
+    "draft_policy_does_not_change_need": true,
+    "governed_design_replays": true,
+    "no_decisions_created": true,
+    "no_runtime_claim": true,
+    "phrase_produces_questions": true,
+    "policy_is_pinned": true,
+    "target_revision_preserves_need": true,
+    "unknown_target_remains_explicit": true
+  },
+  "human_approvals": 0,
+  "passed": 12,
+  "platform_execution": "NOT_RUN",
+  "publication_authentication": "NOT_IMPLEMENTED"
+}

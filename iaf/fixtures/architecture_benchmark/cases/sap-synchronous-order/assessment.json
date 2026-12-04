@@ -1,0 +1,194 @@
+{
+  "claims": [
+    {
+      "attribute": "response-semantics",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "response | response-semantics | received_not_committed | boundary=erp-inbound",
+          "slide": 2
+        }
+      ],
+      "id": "response",
+      "scope": {
+        "boundary": "erp-inbound",
+        "country": "XX",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "received_not_committed"
+    },
+    {
+      "attribute": "idempotency-key",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "identity-a | idempotency-key | external_order_id | boundary=erp-inbound",
+          "slide": 2
+        }
+      ],
+      "id": "identity-a",
+      "scope": {
+        "boundary": "erp-inbound",
+        "country": "XX",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "external_order_id"
+    },
+    {
+      "attribute": "idempotency-key",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "identity-b | idempotency-key | transmission_id | boundary=erp-inbound",
+          "slide": 2
+        }
+      ],
+      "id": "identity-b",
+      "scope": {
+        "boundary": "erp-inbound",
+        "country": "XX",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "transmission_id"
+    },
+    {
+      "attribute": "api-contract",
+      "evidence": [
+        {
+          "kind": "text",
+          "quote": "api | api-contract | named_endpoint_without_error_schema | boundary=erp-inbound",
+          "slide": 2
+        }
+      ],
+      "id": "api",
+      "scope": {
+        "boundary": "erp-inbound",
+        "country": "XX",
+        "flow": "orders",
+        "phase": "TO_BE"
+      },
+      "subject": "orders",
+      "value": "named_endpoint_without_error_schema"
+    }
+  ],
+  "classification": "synthetic",
+  "controls": [
+    {
+      "id": "ack",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address ack?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Request-Reply",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Request-Reply - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "response-semantics",
+          "scope": {
+            "boundary": "erp-inbound",
+            "country": "XX",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Qualify ack"
+    },
+    {
+      "id": "identity",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P0",
+      "question": "How does the design address identity?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "Gregor Hohpe, Bobby Woolf"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Request-Reply",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "Request-Reply - Enterprise Integration Patterns",
+          "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "idempotency-key",
+          "scope": {
+            "boundary": "erp-inbound",
+            "country": "XX",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Qualify identity"
+    },
+    {
+      "id": "contract",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "priority": "P2",
+      "question": "How does the design address contract?",
+      "references": [
+        {
+          "access_status": "accessed",
+          "authors": [
+            "SAP"
+          ],
+          "checked_on": "2026-11-06",
+          "interpretation": "Illustrative design checklist, not an automatically enforceable policy.",
+          "locator": "Inbound and Outbound Services",
+          "relationship": "conceptual-reference",
+          "reuse_limit": "Source explains concepts; suitability, constraints and local rules must be reviewed by an architect.",
+          "source_version": "Web documentation, snapshot consulted 2026-11-06",
+          "title": "APIs on SAP Business Accelerator Hub - SAP Help Portal",
+          "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/2628c891a3a04f05a293c7ca5d23e4b6/1e60f14bdc224c2c975c8fa8bcfd7f3f.html"
+        }
+      ],
+      "required_facts": [
+        {
+          "attribute": "api-contract",
+          "scope": {
+            "boundary": "erp-inbound",
+            "country": "XX",
+            "flow": "orders",
+            "phase": "TO_BE"
+          },
+          "subject": "orders"
+        }
+      ],
+      "title": "Qualify contract"
+    }
+  ],
+  "id": "assess-sap-synchronous-order",
+  "notes": "Scenario deliberately contains omissions or divergent claims.",
+  "reconciliations": [],
+  "schema": "architecture-assessment/0.1",
+  "source_sha256": "80265941ae25e6e843aefa7e657260e07d02fbe19e6b984d26d01cc13474ba60",
+  "title": "SAP API: response, identity and order creation"
+}

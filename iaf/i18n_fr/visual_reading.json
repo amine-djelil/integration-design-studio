@@ -1,0 +1,6 @@
+{
+ "Claims read in images (transcription to confirm)": "Affirmations lues dans les images (transcription à confirmer)",
+ "The model read these in the attached images. A transcription cannot be checked against extracted text: status `LLM_TRANSCRIBED_REVIEW_REQUIRED`. Nothing becomes a fact until a reviewer confirms the transcription against the image in the review workbench.": "Le modèle les a lues dans les images jointes. Une transcription ne peut pas être vérifiée dans le texte extrait : statut `LLM_TRANSCRIBED_REVIEW_REQUIRED`. Rien ne devient un fait tant qu'un relecteur n'a pas confirmé la transcription face à l'image dans l'atelier de revue.",
+ "| ID | Subject.attribute | Scope | Value | Image | Location | Transcription | Value in the transcription |": "| ID | Sujet.attribut | Portée | Valeur | Image | Emplacement | Transcription | Valeur dans la transcription |",
+ "No claim read in the images.": "Aucune affirmation lue dans les images."
+}

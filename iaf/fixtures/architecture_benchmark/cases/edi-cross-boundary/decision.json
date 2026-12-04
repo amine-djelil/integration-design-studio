@@ -1,0 +1,299 @@
+{
+  "assessment_sha256": "330f8b94dc7b991999705ee8cf99374a47e437fa4d5b7f63e7cdff2d5a2bb7a4",
+  "brief": {
+    "constraints": [],
+    "contracts": [
+      {
+        "format": "JSON-or-EDI",
+        "id": "contract",
+        "sha256": "43f4cbb114c252255fa96c9d97883c2e10d1e8ad90b98e3fa9b863a2d9cb9571",
+        "version": "synthetic-0.1"
+      }
+    ],
+    "dependencies": [
+      {
+        "after": "invoke",
+        "before": "receive"
+      }
+    ],
+    "id": "brief-edi-cross-boundary",
+    "name": "B2B EDI: MFT then API, acknowledgements and secrets",
+    "objective": "Distinguish MFT partner boundary from API to ERP in an EDI order design",
+    "participants": [
+      {
+        "id": "sender",
+        "role": "System sending data"
+      },
+      {
+        "id": "mediation",
+        "role": "Integration mediation"
+      },
+      {
+        "id": "target",
+        "role": "System of record"
+      }
+    ],
+    "requirements": [
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-transport",
+        "statement": "Qualify transport with the responsible domain owner"
+      },
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-ack",
+        "statement": "Qualify ack with the responsible domain owner"
+      },
+      {
+        "acceptance": "Explicit ownership, verification plan, and supported contract",
+        "id": "req-secrets",
+        "statement": "Qualify secrets with the responsible domain owner"
+      }
+    ],
+    "schema": "design-brief/0.1",
+    "steps": [
+      {
+        "contract_ids": [
+          "contract"
+        ],
+        "id": "receive",
+        "kind": "receive",
+        "requirement_ids": [
+          "req-transport",
+          "req-ack",
+          "req-secrets"
+        ],
+        "source": "sender",
+        "target": "mediation"
+      },
+      {
+        "contract_ids": [
+          "contract"
+        ],
+        "id": "invoke",
+        "kind": "invoke",
+        "requirement_ids": [
+          "req-transport",
+          "req-ack",
+          "req-secrets"
+        ],
+        "source": "mediation",
+        "target": "target"
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unknown-1",
+        "owner": "SYNTHETIC-ARCHITECT",
+        "question": "Does the ACK confirm receipt or SAP creation?"
+      },
+      {
+        "id": "unknown-2",
+        "owner": "SYNTHETIC-ARCHITECT",
+        "question": "Is file processing inside or outside the integration platform scope?"
+      }
+    ]
+  },
+  "classification": "synthetic",
+  "criterion_links": [
+    {
+      "control_ids": [
+        "transport"
+      ],
+      "criterion_id": "transport",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify transport",
+      "requirement_ids": [
+        "req-transport"
+      ]
+    },
+    {
+      "control_ids": [
+        "ack"
+      ],
+      "criterion_id": "ack",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify ack",
+      "requirement_ids": [
+        "req-ack"
+      ]
+    },
+    {
+      "control_ids": [
+        "secrets"
+      ],
+      "criterion_id": "secrets",
+      "importance": "mandatory",
+      "owner": "SYNTHETIC-ARCHITECT",
+      "question": "Verify secrets",
+      "requirement_ids": [
+        "req-secrets"
+      ]
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "mft"
+      ],
+      "criterion_id": "transport",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [],
+      "criterion_id": "ack",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "secret"
+      ],
+      "criterion_id": "secrets",
+      "option_id": "risky",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "mft"
+      ],
+      "criterion_id": "transport",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [],
+      "criterion_id": "ack",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    },
+    {
+      "assumptions": [
+        "Human owner must validate semantics"
+      ],
+      "claim_ids": [
+        "secret"
+      ],
+      "criterion_id": "secrets",
+      "option_id": "guarded",
+      "rationale": "References establish source declarations only, not design validity.",
+      "verification_plan": "Check requirements and policy authority with an architect before ADR."
+    }
+  ],
+  "id": "decision-edi-cross-boundary",
+  "options": {
+    "alternatives": [
+      {
+        "assessments": [
+          {
+            "assessment": "favorable",
+            "criterion_id": "transport",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "uncertain",
+            "criterion_id": "ack",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "unfavorable",
+            "criterion_id": "secrets",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          }
+        ],
+        "assumptions": [
+          "No enterprise facts or approvals are asserted"
+        ],
+        "benefits": [
+          "Illustrates one potential design direction"
+        ],
+        "description": "Fictional option proposed for review",
+        "drawbacks": [
+          "Needs engineering qualification"
+        ],
+        "id": "risky",
+        "title": "Partner MFT, then REST to the ERP; API credentials kept in a shared project document"
+      },
+      {
+        "assessments": [
+          {
+            "assessment": "favorable",
+            "criterion_id": "transport",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "uncertain",
+            "criterion_id": "ack",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          },
+          {
+            "assessment": "favorable",
+            "criterion_id": "secrets",
+            "rationale": "Maintainer-authored scenario rating, NOT validated architecture advice."
+          }
+        ],
+        "assumptions": [
+          "No enterprise facts or approvals are asserted"
+        ],
+        "benefits": [
+          "Illustrates one potential design direction"
+        ],
+        "description": "Fictional option proposed for review",
+        "drawbacks": [
+          "Needs engineering qualification"
+        ],
+        "id": "guarded",
+        "title": "Partner MFT, then REST to the ERP; API credentials kept in a vault, response contract documented"
+      }
+    ],
+    "brief_sha256": "45c74e3ef59b9a550b902b834d7cd25dc7066c1efa93a20927e8aa3004addca0",
+    "consequences": [
+      "No option is approved, even where documentary checks pass."
+    ],
+    "criteria": [
+      {
+        "description": "Qualify transport",
+        "id": "transport"
+      },
+      {
+        "description": "Qualify ack",
+        "id": "ack"
+      },
+      {
+        "description": "Qualify secrets",
+        "id": "secrets"
+      }
+    ],
+    "proposed_option": "risky",
+    "question": "What architecture meets these explicitly fictional requirements?",
+    "revisit_when": [
+      "Owner resolves open questions and confirms genuine policy authority."
+    ],
+    "schema": "design-options/0.1"
+  },
+  "schema": "architecture-decision-evaluation/0.1",
+  "title": "B2B EDI: MFT then API, acknowledgements and secrets"
+}
