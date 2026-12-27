@@ -11,7 +11,7 @@ from iaf.architecture_assessment import analyze
 from iaf.decision_evaluation import evaluate as decision_evaluate
 from iaf.design_dossier import build as design_build, render_hld, render_dd, render_coverage
 from iaf.model import FrameworkError, digest
-from iaf.organization_governance import check_pack, check_context, evaluate, render
+from iaf.organization_governance import evaluate, render
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT/'examples/organization'
@@ -289,7 +289,6 @@ class OrganizationGovernanceTests(unittest.TestCase):
 
     def test_restricted_results_cannot_be_written_into_git_checkout(self):
         # Parser rejects output inside repo when source classification is non-synthetic.
-        from iaf.decision_evaluation import run
         self.pack['classification']='restricted'
         self.context['classification']='restricted'
         for x in self.pack['sources']:

@@ -1,4 +1,4 @@
-# IAF Studio v1.18 — Atelier de revue de General Designs
+# IAF Studio — Atelier de revue de General Designs
 
 [English version](review-workbench.md) · [Index de la documentation (anglais)](README.md)
 
@@ -97,6 +97,42 @@ L'ingestion ne lit que le XML PowerPoint : pas de rendu, pas d'OCR, pas de macro
 **Lire ce que l'ingestion ne lit pas (v1.29) :** l'ingestion n'interprète toujours aucune image. L'assistant LLM amont peut lire les visuels à sa place : à l'étape 02, *Lire les visuels avec le LLM* (aucun / images incorporées / diapositives rendues, ce dernier seulement si LibreOffice est trouvé sur l'ordinateur) prépare une requête d'extraction qui liste les images, leur nombre et leur taille totale, et propose chaque fichier image au téléchargement, à joindre à l'outil LLM avec le prompt (la page elle-même ne fait aucun appel réseau). La règle de classification est affichée à côté de l'option : outils publics pour les documents synthétiques uniquement, sinon un point d'accès privé autorisé pour la classification, et le masquage ne s'applique pas aux images (avec des motifs de masquage sur un document non synthétique, la page demande une confirmation explicite). Les affirmations lues par le modèle dans une image sont listées à part avec le statut `LLM_TRANSCRIBED_REVIEW_REQUIRED` et une action **Confirmer la transcription** ; *Ajouter les propositions vérifiées* ne les ajoute jamais. Une affirmation confirmée entre dans le brouillon avec une preuve `visual` (`VISUAL_REVIEW_REQUIRED` dans la revue de preuves) et son origine, avec le SHA-256 de l'image, est consignée dans la provenance Studio. Ligne de commande et contrat : `llm-assisted-review.fr.md`, *Lecture des visuels par le LLM*.
 
 **Limites (refus `PPTX_SOURCE`) :** source ≤ 30 Mio (8 Mio dans le Studio), ≤ 3 000 membres d'archive, ≤ 80 Mio de XML déclaré, ≤ 8 Mio par diapositive, ≤ 500 diapositives, aucune DTD/entité dans une partie lue, une liste de diapositives pointant vers une partie absente ou répétée est refusée. Les notes de plus de 2 Mio ne sont pas lues et sont signalées `TOO_LARGE_NOT_READ` ; les parties graphiques de plus de 2 Mio, de plus de 100 séries ou de plus de 5 000 points par série ne sont pas lues et sont signalées `CHART_TOO_LARGE_NOT_READ` ; plus de 200 graphiques dans un document est refusé. Troncature d'affichage : 5 000 caractères par diapositive dans l'aperçu, 6 000 par unité dans l'index de document (signalée) ; les vérifications de preuves utilisent toujours le texte complet.
+
+### Inventaire des interfaces (ADR-038)
+
+Avec une source PowerPoint, l’étape 01 affiche un panneau **Inventaire des interfaces**. Il contrôle les tableaux qui listent des interfaces, sans aucun LLM.
+
+1. **Lire les tableaux.** IAF affiche chaque tableau et propose son usage, ses lignes d’en-tête et le rôle de chaque colonne. Les tableaux d’une slide masquée sont proposés comme ignorés. Une colonne qui ne fait que numéroter les lignes (« # », « N° », ou 1, 2, 3) n’est pas proposée comme identifiant quand une autre colonne porte le nom ou le code de l’interface.
+2. **Confirmer.** Corrigez la proposition si besoin, cochez toutes les graphies du système de référence, puis choisissez les champs obligatoires et le nombre d’interfaces annoncé. Un avertissement nomme deux tableaux aux en-têtes différents, sans identifiant commun, alors qu’ils citent les mêmes systèmes : soit une liste continue, soit la colonne identifiant est fausse et rien ne sera comparé. Il ne bloque rien ; la ligne de commande le donne aussi, dans `warnings`.
+3. **Contrôler.** Le panneau liste les constats avec leur slide et leur ligne, ce qui n’a pas pu être contrôlé et pourquoi, et les interfaces lues. Le résultat se télécharge en JSON (`interface-inventory/0.1`).
+
+Un constat est une observation à confirmer : il ne crée aucun fait et ne change aucun verdict. L’inventaire n’est pas enregistré avec la revue. La page appelle `POST /api/review/interfaces` ; les mêmes contrôles s’utilisent sans la page avec `iaf.pptx_tables.read_tables` et `iaf.interface_inventory` (`propose`, `inventory`).
+
+### Préanalyse (ADR-039)
+
+Après les contrôles, le même panneau rédige un brouillon : identité, besoin fonctionnel, flux métier, flux techniques, remarques
+par sévérité. Donnez l’ID de demande, cochez les phrases à citer, ajoutez les points ouverts, puis **Rédiger la préanalyse**. Le
+document se télécharge en Markdown ou en HTML imprimable, et la confirmation en JSON. Chaque valeur vient du deck (slide citée) ou de la
+confirmation ; le reste est marqué « à préciser » ou « à compléter par l’architecte ». Quand un champ n’a pas de colonne et que des
+colonnes n’ont pas été reconnues, le brouillon les nomme (« colonne non reconnue : Endpoint ») au lieu de « à préciser ». Aucun verdict
+n’est proposé.
+
+Pour plusieurs decks, utilisez la ligne de commande. Le premier appel écrit un fichier de confirmation par deck et s’arrête (code 2). Relisez-les, puis acceptez deck par deck :
+
+```sh
+python -m iaf --lang fr preanalysis --classification internal --output ~/brouillons/juin --source a.pptx --source b.pptx
+python -m iaf --lang fr preanalysis --classification internal --output ~/brouillons/juin --source a.pptx --source b.pptx \
+  --accept "a.pptx=ERP" --accept "b.pptx=ERP" --accept "b.pptx=ERP (S4)" --need "a.pptx=4"
+```
+
+- `--accept DECK=SYSTÈME` confirme la lecture et désigne le système de référence ; répétez-le pour plusieurs graphies, ou laissez le nom vide pour aucun.
+- `--need DECK=NUMÉRO` cite un texte numéroté dans le fichier de confirmation (`read.texts`).
+- Pour corriger une lecture, utilisez le panneau, téléchargez la confirmation et placez-la dans le dossier de sortie sous le nom `<deck>.confirmation.json`.
+- `--reuse FICHIER` propose la lecture confirmée pour un deck aux mêmes en-têtes. Elle reste à accepter.
+- `--settings FICHIER` change les sévérités : `{"schema": "preanalysis-settings/0.1", "severities": {"DIRECTION_MISMATCH": "condition"}}`. Valeurs : `blocker`, `condition`, `architecture`, `pending` (par défaut), `settled`, `documentary`, `disagreement`.
+- La commande écrit aussi l'inventaire de chaque deck (`<deck>.inventory.json`), que lit [la mesure](measure-preanalysis.fr.md).
+- `--rules FICHIER` applique [les règles de votre organisation](interface-rules.fr.md).
+- Le dossier de sortie doit être hors de tout dépôt Git, sauf avec `--classification synthetic`.
 
 ### Sources PDF (v1.30)
 

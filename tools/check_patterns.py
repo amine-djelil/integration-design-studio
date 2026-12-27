@@ -6,7 +6,7 @@ import itertools
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from iaf.model import FrameworkError,canonical,digest,read_json
+from iaf.model import FrameworkError,digest
 from iaf.patterns import load,check,export,COMPONENTS
 from iaf.pattern_models import route,enrich,split,Aggregator
 from iaf.store import atomic_json,Store

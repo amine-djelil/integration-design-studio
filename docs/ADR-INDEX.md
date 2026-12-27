@@ -43,5 +43,8 @@ This is an **English navigation and topic summary** of the ADRs; each ADR is at 
 | 035 | Studio pattern catalogue beyond two delivery patterns (proposed) | [ADR-035](decisions/ADR-035.md) |
 | 036 | Signed approvals with SSH signatures (optional `ssh-keygen -Y` signatures on decision records, proposed) | [ADR-036](decisions/ADR-036.md) |
 | 037 | Optional embedding retrieval (hybrid BM25 + embeddings by reciprocal rank fusion, opt-in, proposed) | [ADR-037](decisions/ADR-037.md) |
+| 038 | Interface inventory read from PowerPoint tables (columns and reference system confirmed by the user, accepted) | [ADR-038](decisions/ADR-038.md) |
+| 039 | Pre-analysis written from confirmed PowerPoint tables (one section per subject, no verdict, proposed) | [ADR-039](decisions/ADR-039.md) |
+| 040 | Organization rules applied to the interface inventory (declarative, outside the repository, proposed) | [ADR-040](decisions/ADR-040.md) |
 
 **Authority boundary:** these records document decisions about IAF itself. They do not authenticate a customer's policies or act as a substitute for an organization's approval board.

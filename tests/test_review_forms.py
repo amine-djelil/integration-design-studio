@@ -1,7 +1,5 @@
 """v1.22 (T-E01): live validation of the /review editors, and decision reviews without an organization pack."""
-import base64
 import copy
-import json
 import tempfile
 import unittest
 from pathlib import Path

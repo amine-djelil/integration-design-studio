@@ -5,15 +5,14 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sys
-import time
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from iaf.model import read_json,digest,FrameworkError,canonical
+from iaf.model import read_json,digest,FrameworkError
 from iaf.pilot import Pilot,prepare,demo_input
 from iaf.engine import fingerprint
 from iaf.store import atomic_json
 from evaluation.lab.behavior_oracle import explore
-from evaluation.lab.http_fixture import destination,execute,call,encode,fingerprint as payload_hash,run_scenario
+from evaluation.lab.http_fixture import destination,execute,call,run_scenario
 from evaluation.lab.contracts import differential
 from tools.evaluate_cases import evaluate
 from tools.validate_calm import validate_architecture

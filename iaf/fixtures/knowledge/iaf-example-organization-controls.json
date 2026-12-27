@@ -4,10 +4,10 @@
  "kind": "organization",
  "issuer": "Synthetic example shipped with IAF — organization controls without a public reference to established consensus",
  "title": "Example organization pack: complementary controls",
- "version": "0.1.0",
+ "version": "0.2.0",
  "checked_on": "2026-11-10",
  "classification": "synthetic",
- "reuse_limit": "Demonstration example: controls removed from the embedded base for lack of a direct public reference (D-07). An organization that adopts them becomes their source, sets their priority and cites them as its own rules.",
+ "reuse_limit": "Demonstration example: controls kept out of the embedded base for lack of a direct public reference (D-07). An organization that adopts them becomes their source, sets their priority and cites them as its own rules.",
  "locator": "checklists",
  "entries": [
   {
@@ -139,7 +139,7 @@
    "facets": [
     "business_validation_owner",
     "mapping_scope",
-    "regression_contract"
+    "deployment_variants"
    ],
    "tags": [
     "checklist",
@@ -182,22 +182,6 @@
      "priority_basis": "organization"
     },
     {
-     "id": "org.example.mig.regression",
-     "title": "Non-regression evidence",
-     "question": "Which test data sets and which differential comparison prove the equivalence of the migrated flows?",
-     "priority": "P0",
-     "required_attributes": [
-      {
-       "attribute": "regression_contract"
-      }
-     ],
-     "applies_to_styles": [
-      "esb-ipaas-migration"
-     ],
-     "rationale": "EIP Test Message; ISA-M quality checklist.",
-     "priority_basis": "organization"
-    },
-    {
      "id": "org.example.mig.inventory",
      "title": "Inventory and hidden dependencies",
      "question": "Are all interfaces, code mappings, sequencing and implicit consumers inventoried?",
@@ -231,6 +215,22 @@
      ],
      "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
      "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.mig.variants",
+     "title": "Variants of a flow",
+     "question": "Which variants of the flow exist (environment, region, data loading), which ones are still needed, and until when?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "deployment_variants"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "Variants multiply the work, and one that looks like a duplicate may serve a separate need.",
+     "priority_basis": "organization"
     }
    ],
    "locator": "checklist.esb-ipaas-migration"
@@ -246,7 +246,8 @@
    "facets": [
     "source_of_truth",
     "change_approval",
-    "cache_refresh_policy"
+    "cache_refresh_policy",
+    "mapping_cardinality"
    ],
    "tags": [
     "checklist",
@@ -317,6 +318,22 @@
       "reference-data-transco"
      ],
      "rationale": "IAF reference control derived from the style; to be adopted or adapted by the organization.",
+     "priority_basis": "organization"
+    },
+    {
+     "id": "org.example.rd.cardinality",
+     "title": "One key, how many values",
+     "question": "Can one key return several values; is it intended or an input error, and what does the flow do when no value is found?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "mapping_cardinality"
+      }
+     ],
+     "applies_to_styles": [
+      "reference-data-transco"
+     ],
+     "rationale": "A lookup that expects one value and finds several, or none, often fails silently.",
      "priority_basis": "organization"
     }
    ],

@@ -1,6 +1,5 @@
 """v1.17: typed project-level contradictions; no claim of semantic truth."""
 import copy
-import json
 import subprocess
 import sys
 import tempfile
@@ -8,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from iaf.decision_evaluation import evaluate,run
-from iaf.model import FrameworkError,digest,read_json
+from iaf.model import FrameworkError,read_json
 from iaf.technical_benchmark import evaluate_corpus,check_manifest
 from iaf.technical_expert_reviews import blank_template,compare,render as render_experts
 from iaf.technical_warrants import analyze,check_warrants,render

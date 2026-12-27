@@ -20,7 +20,6 @@ each and ``MAX_TOTAL_BYTES`` in all. Everything not sent is listed with a reason
 """
 import hashlib
 import os
-import posixpath
 import re
 import shutil
 import struct

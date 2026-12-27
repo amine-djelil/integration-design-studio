@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 from iaf.decision_evaluation import evaluate as evaluate_decision
-from iaf.decision_stress import _direction, check, evaluate, render
+from iaf.decision_stress import _direction, evaluate, render
 from iaf.model import FrameworkError, digest
 
 ROOT = Path(__file__).resolve().parents[1]

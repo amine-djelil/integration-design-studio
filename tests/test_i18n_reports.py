@@ -1,6 +1,5 @@
 """v1.25: English reports by default, French through catalogue fragments in iaf/i18n_fr/."""
 import ast
-import json
 import re
 import unittest
 from pathlib import Path

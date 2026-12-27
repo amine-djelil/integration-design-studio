@@ -13,7 +13,7 @@ from importlib.metadata import version
 
 def validate_architecture(value):
     from jsonschema import Draft202012Validator
-    from referencing import Registry, Resource
+    from referencing import Resource
     from jsonschema_specifications import REGISTRY as SPECIFICATIONS
     base = Path(__file__).resolve().parents[1] / 'third_party/calm-1.2'
     manifest = json.loads((base / 'PROVENANCE.json').read_text(encoding='utf-8'))

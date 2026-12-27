@@ -100,7 +100,6 @@ class ReviewWorkbenchTests(unittest.TestCase):
         self.assertFalse(self.workbench.list()['cases'])
 
     def test_synthetic_preview_cannot_be_bypassed_by_relabeled_document(self):
-        from iaf.review_workbench import _synthetic_only
         data=deepcopy(self.demo)
         data['source']['content_base64']=base64.b64encode(b'arbitrary data').decode()
         self.code('REVIEW_DEMO_ONLY',data)

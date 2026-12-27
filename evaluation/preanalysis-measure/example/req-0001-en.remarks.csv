@@ -1,0 +1,6 @@
+interface,field,type,on_table,minutes
+IF-02,volume,EMPTY_FIELD,yes,3
+IF-03,direction,DIRECTION_MISMATCH,yes,5
+IF-05,,OTHER,yes,2
+IF-04,pattern,OTHER,yes,4
+IF-02,transport,OTHER,no,10

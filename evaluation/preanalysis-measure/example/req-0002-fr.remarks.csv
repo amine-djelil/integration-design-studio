@@ -1,0 +1,6 @@
+interface;champ;type;sur_tableau;minutes
+F-04;volume;EMPTY_FIELD;oui;3
+F-02;identifiant;DUPLICATE_IDENTIFIER;oui;2
+;;COUNT_MISMATCH;oui;1
+F-03;source;DIRECTION_MISMATCH;oui;6
+F-07;;PARTLY_STRUCK_ROW;oui;1

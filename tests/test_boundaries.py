@@ -1,20 +1,14 @@
 """Additional acceptance boundaries for optional intelligence and portability."""
 import contextlib
 import io
-import json
-from pathlib import Path
-import subprocess
-import sys
-import tempfile
 import unittest
-from unittest.mock import patch
 
 from test_framework import Fixture, ROOT
 from iaf.cli import main
 from iaf.engine import collect_rules
 from iaf.guidance import NAMES, load
-from iaf.model import FrameworkError, canonical, digest, read_json
-from iaf.service import impact, replay, save
+from iaf.model import FrameworkError, digest
+from iaf.service import impact, save
 from iaf.store import Store, atomic_json
 
 

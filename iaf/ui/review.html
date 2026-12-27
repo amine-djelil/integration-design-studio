@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IAF Studio — Architecture review workbench</title>
-<link rel="stylesheet" href="/review.css"><script src="/i18n.js" defer></script><script src="/source-links.js" defer></script><script src="/review.js" defer></script><script src="/review-forms.js" defer></script><script src="/review-forms-org.js" defer></script><script src="/review-forms-design.js" defer></script><script src="/review-forms-risk.js" defer></script><script src="/dossier-store.js" defer></script>
+<link rel="stylesheet" href="/review.css"><script src="/i18n.js" defer></script><script src="/source-links.js" defer></script><script src="/interfaces.js" defer></script><script src="/review.js" defer></script><script src="/review-forms.js" defer></script><script src="/review-forms-org.js" defer></script><script src="/review-forms-design.js" defer></script><script src="/review-forms-risk.js" defer></script><script src="/dossier-store.js" defer></script>
 </head><body>
 <header class="topbar"><a href="/" class="identity">IAF<span>STUDIO</span></a><span class="top-subtitle">Architecture review workbench</span><a class="top-link" href="/">Back to the Studio</a></header>
 <div class="shell">
@@ -39,6 +39,13 @@
     <label class="field">Declared integration style (enables reference controls: what the dossier does not ask)<select id="style"><option value="">Not declared</option></select></label>
     <div id="style-summary" class="hint"></div>
     <div id="source-index" class="slide-index" aria-live="polite"></div>
+    <details class="assist" id="interfaces-panel" hidden><summary>Interface inventory: check the interface tables of this PowerPoint</summary>
+      <p class="hint">IAF reads the tables cell by cell and proposes a reading. You confirm it, then the checks run, without any LLM. A finding is an observation to confirm: it creates no fact and changes no verdict. Tables pasted as pictures and lines drawn over a row are not read.</p>
+      <label class="field compact">Reuse a confirmation of another deck with the same headers (optional)<input id="interfaces-previous" type="file" accept=".json,application/json"></label>
+      <div class="actions"><button id="interfaces-read" class="outline" type="button">1. Read the tables</button></div>
+      <div id="interfaces-form"></div>
+      <div id="interfaces-result" aria-live="polite"></div>
+    </details>
   </section>
   <section class="panel" id="step-assessment" hidden>
     <div class="panel-heading"><div><span class="eyebrow">02 / EVIDENCE</span><h2>Facts, quotations and controls</h2></div><span class="chip">Source required</span></div>

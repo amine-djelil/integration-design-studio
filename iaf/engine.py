@@ -6,7 +6,7 @@ through a ``Registry`` (ADR-034); without one, only the rules themselves are eva
 import hashlib
 from pathlib import Path
 from . import __version__
-from .model import (PROVIDER, FrameworkError, canonical, digest, expect, fail, ref_of, validate)
+from .model import (PROVIDER, FrameworkError, canonical, digest, expect, fail, validate)
 from .registry import Registry
 
 # The empty kernel registry: no finding source, no plugin predicate, no plugin.

@@ -1,3 +1,41 @@
+## 1.33.0 — 2026-12-27 — Interface inventory and pre-analysis
+
+**Before you upgrade.** A migration dossier that passed with 1.32.7 can now get `REVISION_REQUIRED`: the migration checklist has five more controls (see "Controls for flow migrations").
+
+**Experimental.** The pre-analysis (ADR-039) and the rules of an organization (ADR-040) are proposed, not ratified: their contracts, at version 0.1, can still change. They were tested on fictional decks only.
+
+### Controls for flow migrations
+
+The migration checklist had two controls. It now has seven. A migration dossier that does not address the P0 / P1 ones gets `REVISION_REQUIRED`, where it could pass before.
+
+- **Embedded base, 30 → 35 controls.** New for `esb-ipaas-migration`: reference version of the existing flow (`ref.mig.baseline`, P0), equivalence evidence (`ref.mig.regression`, P1, moved from the example organization pack, where it was P0, now that it has a neutral reference), limits of the evidence (`ref.mig.proof_coverage`, P1), existing behaviour kept, fixed or dropped (`ref.mig.behaviours`, P1), no success without the delivery (`ref.mig.completion`, P0). References checked on 2026-12-22: Feathers, *Patterns of Legacy Displacement*, Fowler, NIST SP 800-128, EIP. Priorities are proposed by IAF.
+- **Example organization pack, 14 → 15 controls.** New, with no direct public reference: variants of a flow, and number of values per key of a code mapping.
+- **Facets, 50 → 56**, one per new question, so that one fact never answers two controls.
+- **Search.** On the 20 synthetic paraphrases, the hybrid ranking with the test embedder goes from 17 to 15 at recall@5 (BM25 stays at 14). `RESULTS.json` and the guide are updated.
+
+### Interface inventory (ADR-038)
+
+- **Tables read cell by cell.** `iaf.pptx_tables.read_tables` keeps rows, columns, empty cells, case, merges, strikethrough and hidden slides. The existing slide text, and the quotations checked against it, do not change.
+- **Interface inventory and checks, without LLM.** `iaf.interface_inventory` proposes the header rows, the column roles and the announced number; the user confirms them and names the reference system. It then reports empty required fields, values to specify (TBD, "à définir"…), inconsistent directions, repeated identifiers, values that differ between lists, struck rows and a number of interfaces that does not match. New contract `interface-inventory/0.1`.
+- **Panel in the review workbench,** step 01, English and French: read the tables, confirm, check, download the inventory as JSON. Nothing is saved with the review.
+- **Same findings however the list is presented.** Measured on 768 generated decks (header words, column order, merges, lists over several slides, groups, inherited strikethrough): no finding missed, no false alert. Now read: strikethrough inherited from the cell's list style, a direction written "A to B" / "A -> B" / "A vers B" with the two systems of the row, a list that goes on without its header. A repeated header and a total row are set aside and listed. On headers never used to adjust the reader, 41 of 64 columns and 7 of 8 lists are proposed right: the confirmation stays necessary.
+
+### Pre-analysis (ADR-039, proposed) — experimental
+
+- **Draft of the pre-analysis,** without LLM, from one or several PowerPoint decks: identity, functional need, business flows, technical flows, remarks by severity. Markdown and printable HTML, English or French. Every value cites its slide or comes from the confirmation; what is missing is written "to specify". No verdict is proposed and no remark is a blocker by default.
+- **Command `preanalysis`.** The first call writes the confirmations to read and stops (code 2); `--accept deck.pptx=SYSTEM` confirms deck by deck. Nothing is written in a Git repository unless the decks are declared synthetic, and an existing document is never overwritten.
+- **Reading of an ordinary general design.** A column "#", "N°" or 1, 2, 3 is no longer the identifier when a column holds the name or the code of the interface; "API / Topic" is a transport. A field without a column names the columns that were not recognised instead of "to specify". Two tables that name the same systems without a common identifier are reported before the confirmation, unless they have the same headers (one list cut over several slides), on the panel and on the command line. New fictional deck `gd-like-deck.pptx`, its findings written before the correction. The 768 generated decks give the same findings as before.
+- **Workbench panel.** Same steps on screen, with the three downloads. A confirmation can serve another deck with the same headers; the reference system is always named again.
+- New contracts `preanalysis-confirmation/0.1` and `preanalysis-settings/0.1`.
+- **Rules of your organization (ADR-040, proposed), experimental.** A declarative file, `interface-rules/0.1`, kept outside the repository: required field, forbidden pattern or transport for a pair of systems, expected pattern by direction, volume limit, allowed values, identifier format. What cannot be read for certain is "not evaluated", never "respected". Fictional pack of eight rules in `examples/interface_rules/`.
+- **Measure on your own decks.** `tools/measure_preanalysis.py` compares the findings with the remarks an architect wrote by hand, in a folder outside the repository. It prints counts and minutes only; an uncertain match is left to the architect.
+
+### Consolidation
+
+- **Coverage of the reference controls.** The report says "question raised" instead of `ADDRESSED`: a question is raised, not answered. The recorded status does not change. A review with a declared style, replayed, is reported as different, as it already is since the migration controls.
+- **CI.** macOS, Python 3.14 and 3.15, and the interface tests with jsdom on Ubuntu and macOS.
+- **Documents.** The state documents no longer describe 1.18; the README says that the interface starts in English. Unused imports removed.
+
 ## 1.32.7 — 2026-12-04 — First public preview
 
 - **Bcc residue refused.** Removing the Bcc fields and recipients is no longer the last check. If a removed Bcc recipient still appears anywhere in the bytes kept, the email is refused (`DOCUMENT_TYPE`) and nothing is stored. A recipient is identified by its address, or by a display name of 5 characters or more. The places covered include another property, the unused bytes of a compound-file sector, a copy in the body or in an attached email. The search ignores ASCII case and covers 8-bit and UTF-16 text. An email that names a Bcc recipient elsewhere on purpose (for example the same person in To and Bcc) is therefore refused rather than stored. This answers an unconfirmed report from a counter-review of 1.32.6, whose reproduction was not supplied; it closes every place the report could have meant.

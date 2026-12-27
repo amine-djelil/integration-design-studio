@@ -17,14 +17,14 @@ This guide covers what v1.19 adds to the review chain. Principle: **the tool ing
 | Source | Content | Status |
 |---|---|---|
 | `eip-hohpe-woolf` | 36 EIP patterns, paraphrased by IAF (context, limits), with each pattern's URL on enterpriseintegrationpatterns.com | `public`, lifecycle `proposed` (paraphrases not reviewed by the authors) |
-| `iaf-reference-checklists` | 30 reference controls for six styles. Each cites its references, verified on 2026-11-10: RFC 9110 and 9457, OpenAPI 3.2, AsyncAPI 3.0, CloudEvents, W3C Trace Context, SemVer, ASC X12, ISO 9735 / UN/EDIFACT, OWASP (API 2023, Secrets Management, LLM 2026, Agentic 2026), EIP, *Release It!*, Fowler, DAMA-DMBOK, *Sagas* | `public`, lifecycle `proposed`. Priorities **proposed by IAF**, since no source sets them |
+| `iaf-reference-checklists` | 35 reference controls for six styles. Each cites its references, with the date they were verified: RFC 9110 and 9457, OpenAPI 3.2, AsyncAPI 3.0, CloudEvents, W3C Trace Context, SemVer, ASC X12, ISO 9735 / UN/EDIFACT, OWASP (API 2023, Secrets Management, LLM 2026, Agentic 2026), EIP, *Release It!*, Fowler, Feathers, NIST SP 800-128, DAMA-DMBOK, *Sagas* | `public`, lifecycle `proposed`. Priorities **proposed by IAF**, since no source sets them |
 
 Optional packs provided in `examples/knowledge/` (load with `--knowledge examples/knowledge` from a clone; they are also shipped in the wheel under `iaf/fixtures/knowledge/`):
 
 | Pack | Content | Why outside the base |
 |---|---|---|
 | `sap-isa-m` | 14 SAP ISA-M vocabulary entries (styles, use cases, phases) | **Vendor** framework (`kind: vendor_reference`). Corrected in 1.20.0: Process, Data, Analytics, User and Thing Integration are *styles*, not domains |
-| `iaf-example-organization-controls` | 14 controls removed from the base for lack of a direct public reference | Example of an **organization pack** (`kind: organization`, priorities `organization`). It shows how an organization adds and owns its own controls |
+| `iaf-example-organization-controls` | 15 controls kept out of the base for lack of a direct public reference | Example of an **organization pack** (`kind: organization`, priorities `organization`). It shows how an organization adds and owns its own controls |
 
 The `REFERENCE-CONTROLS.md` report shows, for each control, its references (title, section, kind, link) and marks priorities as "proposed by IAF".
 
@@ -120,13 +120,13 @@ class SentenceTransformerEmbedder:
 
 then `python -m iaf knowledge-embed --knowledge ./knowledge --embedder st-local` and `knowledge-search --semantic --embedder st-local`.
 
-**What it is worth.** `evaluation/semantic-retrieval/` holds 20 synthetic paraphrases of packaged entries (`tools/eval_semantic_retrieval.py`). With the **test embedder**, recall@3 goes from 13 (BM25) to 14 (hybrid) and recall@5 from 14 to 17, with no case lost. That embedder is **lexical** (plural and other word forms, shared word fragments): it is not semantic, and real semantic gains depend on the model. The paraphrases were written by people who know the entries; this is a smoke check, not a benchmark. Similarity ranks candidates for a human; it proves nothing.
+**What it is worth.** `evaluation/semantic-retrieval/` holds 20 synthetic paraphrases of packaged entries (`tools/eval_semantic_retrieval.py`). With the **test embedder**, recall@3 is 14 for both BM25 and hybrid and recall@5 goes from 14 to 15, and hybrid loses no case that BM25 finds alone. With 30 controls, hybrid reached 17 at recall@5: two paraphrases (`eip.claim-check`, `eip.aggregator`) leave the top five. That embedder is **lexical** (plural and other word forms, shared word fragments): it is not semantic, and real semantic gains depend on the model. The paraphrases were written by people who know the entries; this is a smoke check, not a benchmark. Similarity ranks candidates for a human; it proves nothing.
 
 ---
 
 ## 2. Facets and scope (`iaf/facets.py`, `knowledge/facets.json`)
 
-A dictionary of 50 canonical facets (`ack_semantics`, `idempotency_key`, `secret_storage`, `consumer_topology`…) with aliases. Fact attributes, the `design.*` facets of policies and the attributes of technical constraints are mapped to the same identifier. Each review contains a facet report (`CANONICAL`, `ALIAS` → canonical, `UNKNOWN` → suggestions); an unknown facet is not evaluated by the rules that name it.
+A dictionary of 56 canonical facets (`ack_semantics`, `idempotency_key`, `secret_storage`, `consumer_topology`…) with aliases. Fact attributes, the `design.*` facets of policies and the attributes of technical constraints are mapped to the same identifier. Each review contains a facet report (`CANONICAL`, `ALIAS` → canonical, `UNKNOWN` → suggestions); an unknown facet is not evaluated by the rules that name it.
 
 Unified scope accepted everywhere: `{phase, flow, boundary}` mandatory, `country`, `system`, `environment` optional.
 

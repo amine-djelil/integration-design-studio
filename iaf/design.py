@@ -5,8 +5,8 @@ from pathlib import Path
 
 from .design_contracts import (check_brief, check_profile, check_source,
                                check_options, check_justifications, DOCUMENT)
-from .engine import (ENGINE_CHANGED_RESULT_CHANGED, ENGINE_CHANGED_RESULT_IDENTICAL, RESULT_DIVERGENCE_CODES,
-                     SAME_ENGINE, fingerprint)
+from .engine import (ENGINE_CHANGED_RESULT_CHANGED, RESULT_DIVERGENCE_CODES,
+                     fingerprint)
 from .model import FrameworkError, canonical, digest, fail, read_json, validate, expect
 from .service import make_dossier, save
 from .store import Store, atomic_json

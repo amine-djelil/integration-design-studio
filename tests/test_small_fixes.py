@@ -1,7 +1,6 @@
 """v1.20.1 — archive/restore (T-E06), no local paths in errors (T-D02), document names (T-D03),
 crash-safe writer lock (T-D06), loopback preview (T-D08)."""
 import base64
-import copy
 import http.client
 import json
 import os

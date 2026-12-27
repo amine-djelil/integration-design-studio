@@ -9,7 +9,7 @@ from pathlib import Path
 from .context_rules import (CLASSIFICATIONS, _scalar, _unique,
                             applicability, check_rulebook, read_input)
 from .i18n import tr
-from .model import ID, SHA, STR, arr, digest, fail, obj, read_json, validate
+from .model import ID, SHA, STR, arr, digest, fail, obj, validate
 from .store import atomic_json
 
 EXPECTED = {'APPLICABLE', 'NOT_APPLICABLE', 'UNDETERMINED'}

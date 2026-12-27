@@ -1,7 +1,6 @@
 """Application services. Analysis, validation and decisions remain distinct operations."""
 import getpass
-from .catalog import import_catalogs
-from .engine import (ENGINE_CHANGED_RESULT_IDENTICAL, SAME_ENGINE, UNKNOWN_APPLICABILITY, collect_rules, evaluate,
+from .engine import (ENGINE_CHANGED_RESULT_IDENTICAL, SAME_ENGINE, UNKNOWN_APPLICABILITY, evaluate,
                      fingerprint, inputs, validate_analysis as kernel_validate_analysis)
 from .finding_sources import default_registry
 from .model import (canonical, digest, expect, fail, references, unique_refs)

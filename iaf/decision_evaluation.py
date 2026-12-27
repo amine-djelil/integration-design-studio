@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .architecture_assessment import analyze as assess_document
 from .design_contracts import BRIEF, OPTIONS, check_brief, check_options
-from .model import ID, SHA, STR, arr, canonical, digest, fail, obj, read_json, validate
+from .model import ID, SHA, STR, arr, digest, fail, obj, read_json, validate
 from .store import atomic_json
 from .assurance import SCOPE_NOTICE
 from .i18n import tr

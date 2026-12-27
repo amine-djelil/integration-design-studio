@@ -15,7 +15,7 @@ authenticate either. An empty or maintainer-authored record never produces a sco
 from datetime import date
 
 from .i18n import tr
-from .model import ID, STR, arr, digest, fail, obj, read_json, validate
+from .model import ID, STR, arr, digest, fail, obj, validate
 
 SCHEMA = 'expert-review-record/0.1'
 STATUSES = ['ACCEPT', 'REVISION', 'REJECT', 'UNKNOWN']

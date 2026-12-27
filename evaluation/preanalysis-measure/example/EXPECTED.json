@@ -1,0 +1,14 @@
+{
+ "before_decisions": {
+  "decks": 2,
+  "remarks": {"total": 10, "on_tables": 9, "found": 6, "missed": 1, "to_decide": 2, "outside_tables": 1},
+  "findings": {"total": 10, "matched": 6, "to_decide": 2, "right_but_not_noted": 0, "false_alerts": 2},
+  "minutes": {"total": 37, "found": 15, "missed": 4, "to_decide": 8, "outside_tables": 10}
+ },
+ "after_decisions": {
+  "decks": 2,
+  "remarks": {"total": 10, "on_tables": 9, "found": 7, "missed": 2, "to_decide": 0, "outside_tables": 1},
+  "findings": {"total": 10, "matched": 7, "to_decide": 0, "right_but_not_noted": 1, "false_alerts": 2},
+  "minutes": {"total": 37, "found": 17, "missed": 10, "to_decide": 0, "outside_tables": 10}
+ }
+}

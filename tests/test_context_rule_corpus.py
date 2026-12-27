@@ -1,8 +1,6 @@
 """Synthetic corpus and declared expert-label protocol; no simulated expert approval."""
 import copy
 import json
-import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path

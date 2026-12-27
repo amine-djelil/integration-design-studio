@@ -1,13 +1,15 @@
-# IAF — Compact restart v1.18 (2026-11-07)
+# IAF — Compact restart, 1.33.0 (2026-12-27)
 
 [Version française](STATE-COMPACT.fr.md) · [Documentation index](README.md)
 
 **Purpose**: an integration architecture assistant, not a flow engine. Vendor-independent architecture, general rules separate from each organization's policies, explicit evidence and human decision.
 
-**Version**: v1.18 after v1.17 (642 tests previously reported). New `/review` in the local server: imports PowerPoint and JSON for facts, alternatives, rules and HLD/DD; calls `architecture_assessment` and `decision_evaluation` without rewriting the engines; persists and exports locally. A form lets you add sourced facts and controls manually. Built-in fictional EDI case. **No automatic semantic extraction of facts and no LLM proposal in the Studio.**
+**Version**: 1.33.0, see the [changelog](../CHANGELOG.md). New since 1.32.7, the first public preview: seven migration controls, the interface inventory (ADR-038), the pre-analysis (ADR-039, proposed, experimental), the rules of an organization on the inventory (ADR-040, proposed, experimental) and the measure on real decks.
 
-**Launch**: `python -m iaf app --open` → **Review a design** → **Explore a fictional case** → **Run the review**. Guide: `docs/review-workbench.md`; ADR-030.
+**Two entry points**: `python -m iaf app --open` for the Studio (design a flow) and the [review workbench](review-workbench.md) (review a document); `python -m iaf --help` for the command line. The interface starts in English, French is an option.
 
-**Security**: loopback + session token; classifications, sources and fingerprints controlled; PPTX excluded from the export by default; network demonstration limited to the embedded fictional PPTX files. Do not publish client data or present the declared policies as approved.
+**From a PowerPoint**: read the tables, confirm, check, write the pre-analysis. No LLM. The optional LLM assistant is separate, and every proposal it makes needs a review ([knowledge and LLM assistance](knowledge-and-assist.md)).
 
-**Next**: measure ergonomic use on authorized real dossiers, check the quality of choices with independent reviewers, simplify the editing of alternatives and the qualification of evidence. No execution test of target flows is requested.
+**Security**: loopback and session token; no outbound call by default; classifications, sources and fingerprints controlled; PPTX excluded from the export by default. No real dossier in the repository, even anonymized.
+
+**Next**: ratify ADR-039 and ADR-040, then [measure the pre-analysis](measure-preanalysis.md) on real decks, outside the repository. An independent expert review is still to be done.

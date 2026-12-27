@@ -6,7 +6,7 @@ from .decision_evaluation import evaluate
 from .i18n import tr
 from .model import ID, SHA, arr, digest, fail, obj, read_json, validate
 from .store import atomic_json
-from .technical_warrants import REQUEST as WARRANT_SCHEMA, render as render_warrants
+from .technical_warrants import REQUEST as WARRANT_SCHEMA
 
 ENTRY = obj({
     'id': ID, 'directory': {'type': 'string', 'minLength': 1},

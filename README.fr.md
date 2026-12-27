@@ -2,7 +2,7 @@
 
 [English version](README.md) · [Index de la documentation (anglais)](docs/README.md) · [Démarrer en 5 étapes](COMMENCER-ICI.md) · [Historique des versions](CHANGELOG.md)
 
-**Version 1.32.7.** Application locale en Python (3.10 ou plus), sans dépendance d'exécution, sans compte et sans clé d'API.
+**Version 1.33.0.** Application locale en Python (3.10 ou plus), sans dépendance d'exécution, sans compte et sans clé d'API.
 
 ## À quoi sert IAF
 
@@ -10,6 +10,7 @@ IAF aide un architecte à **préparer, relire et tracer** un dossier d'architect
 
 - **vérifier les preuves** : chaque affirmation cite une slide, la citation est retrouvée mot pour mot et le document est épinglé par empreinte SHA-256 ;
 - **repérer ce qui manque ou se contredit** : faits non sourcés, déclarations divergentes sur un même périmètre, contrôles de référence que le dossier ne pose pas (`CONTROL_NOT_ADDRESSED`), règles de l'organisation non adressées ;
+- **contrôler les listes d'interfaces d'un deck PowerPoint**, sans LLM, une fois la lecture de ses tableaux confirmée par vous, et en tirer un brouillon de préanalyse (expérimental) ([guide](docs/review-workbench.fr.md)) ;
 - **comparer des alternatives** sur des critères explicites, en séparant ce que l'auteur **déclare** de ce que le moteur **déduit** ;
 - **produire les livrables de comité** : HLD et Detailed Design en brouillon, ADR au format MADR 4.0, projection CALM 1.2 ;
 - **garder la trace** des versions, des décisions humaines, de leurs justifications et de ce qui doit être revu quand une source change.
@@ -69,9 +70,9 @@ Codes de sortie : `0` réussite, `2` résultat partiel, `3` blocage fonctionnel,
 ## Limites
 
 - **Validation** : aucune revue experte indépendante n'a encore été menée. `iaf expert-metrics` et le [protocole de revue aveugle](docs/expert-review-protocol.fr.md) servent à la conduire. Le critère d'arrêt est d'au moins deux apports pertinents.
-- **Connaissance embarquée** : 30 contrôles de référence, chacun rattaché à une référence neutre vérifiée (normes IETF, W3C, OpenAPI, CNCF, ASC X12, ISO 9735 ; OWASP ; ouvrages de référence). Leurs priorités sont proposées par IAF : aucune source ne les fixe. Les références d'éditeur (SAP ISA-M) et vos propres règles se chargent en packs complémentaires ([détail](docs/knowledge-and-assist.fr.md)).
-- **Interface** en français ; documentation partiellement bilingue.
-- **Plateformes** : rejeux locaux sous Linux avec Python 3.10 et 3.13. La matrice CI GitHub couvre Ubuntu et Windows avec Python 3.10 et 3.12. macOS est utilisé par l'auteur, sans campagne de test dédiée.
+- **Connaissance embarquée** : 35 contrôles de référence, chacun rattaché à une référence neutre vérifiée (normes IETF, W3C, NIST, OpenAPI, CNCF, ASC X12, ISO 9735 ; OWASP ; ouvrages de référence). Leurs priorités sont proposées par IAF : aucune source ne les fixe. Les références d'éditeur (SAP ISA-M) et vos propres règles se chargent en packs complémentaires ([détail](docs/knowledge-and-assist.fr.md)).
+- **Langues** : l'interface démarre en anglais, avec le français en option (menu de langue, ou `iaf app --lang fr`). Documentation partiellement bilingue.
+- **Plateformes** : la matrice CI GitHub couvre Ubuntu et Windows avec Python 3.10 et 3.12, Ubuntu avec 3.14 et 3.15, et macOS avec 3.15. Les tests d'interface (jsdom) ne tournent que sur Ubuntu et macOS.
 - **Pas de** SSO d'entreprise, de multi-utilisateur, de sauvegarde distante ni de qualification à l'exécution. Voir [travaux restants](docs/remaining-work.fr.md).
 
 ## Licence

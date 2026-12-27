@@ -2,7 +2,7 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 from iaf.model import FrameworkError,read_json
-from iaf.composition import check,run
+from iaf.composition import run
 
 ROOT=Path(__file__).resolve().parents[1]/'iaf/fixtures/composition'
 class CompositionTests(unittest.TestCase):

@@ -9,7 +9,6 @@ from pathlib import Path
 import math
 
 from .model import ID, SHA, STR, arr, digest, fail, obj, read_json, validate
-from .store import atomic_json
 from .assurance import SCOPE_NOTICE
 from .i18n import tr
 

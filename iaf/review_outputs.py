@@ -10,7 +10,6 @@
   an integration style and an assessment: options drafted by `styles.alternatives`, criteria kept
   only when an assessment control covers their attribute (so links are real), bindings left empty.
 """
-from copy import deepcopy
 
 from .model import digest, fail
 from .assurance import SCOPE_NOTICE

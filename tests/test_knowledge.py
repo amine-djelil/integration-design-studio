@@ -27,7 +27,7 @@ class KnowledgeTests(unittest.TestCase):
         for style in ('erp-sync-api', 'event-fanout', 'b2b-file-edi', 'esb-ipaas-migration',
                       'reference-data-transco', 'agentic-tooling'):
             self.assertGreaterEqual(len(index.controls_for_style(style)), 2, style)
-        self.assertEqual(manifest['controls'], 30)
+        self.assertEqual(manifest['controls'], 35)
         for source in packaged_sources():
             self.assertEqual(source['classification'], 'public')
             self.assertTrue(source['reuse_limit'])

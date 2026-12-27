@@ -11,6 +11,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ['3.10', '3.12']
+        include:
+          - {os: ubuntu-latest, python: '3.14'}
+          - {os: ubuntu-latest, python: '3.15'}
+          - {os: macos-latest, python: '3.15'}   # one job only: macOS minutes cost more
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +23,16 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[qualification]"
       - run: python tools/check.py
+      # The interface tests need jsdom, for the tests only. They have not been run on Windows: skipped there.
+      - uses: actions/setup-node@v4
+        if: runner.os != 'Windows'
+        with:
+          node-version: '24'
+      - name: Install jsdom outside the checkout
+        if: runner.os != 'Windows'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/js" --ignore-scripts --no-audit --no-fund jsdom@29.1.1
+          echo "JSDOM_PATH=$RUNNER_TEMP/js/node_modules/jsdom/lib/api.js" >> "$GITHUB_ENV"
       - run: python -m unittest discover -s tests -v
       - run: python -m iaf demo --output "${{ runner.temp }}/iaf-demo"
       - run: python -m iaf design-demo --output "${{ runner.temp }}/iaf-design-demo"

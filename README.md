@@ -2,7 +2,7 @@
 
 [Version française](README.fr.md) · [Documentation index](docs/README.md) · [Start in 5 steps](START-HERE.md) · [Version history](CHANGELOG.md)
 
-**Version 1.32.7.** A local Python application (3.10 or later), with no runtime dependency, no account and no API key.
+**Version 1.33.0.** A local Python application (3.10 or later), with no runtime dependency, no account and no API key.
 
 ## What IAF is for
 
@@ -10,6 +10,7 @@ IAF helps an architect **prepare, review and trace** an integration architecture
 
 - **check the evidence**: each claim cites a slide, the quotation is matched word for word and the document is pinned by SHA-256 fingerprint;
 - **flag what is missing or contradictory**: unsourced facts, divergent statements on the same scope, reference controls the dossier does not address (`CONTROL_NOT_ADDRESSED`), organization rules left unaddressed;
+- **check the interface lists of a PowerPoint deck**, without LLM, once you have confirmed how its tables are read, and draft a pre-analysis from them (experimental) ([guide](docs/review-workbench.md));
 - **compare alternatives** on explicit criteria, keeping what the author **declares** apart from what the engine **deduces**;
 - **produce board deliverables**: draft HLD and Detailed Design, ADR in MADR 4.0 format, CALM 1.2 projection;
 - **keep the record** of versions, human decisions, their rationale and what must be reviewed again when a source changes.
@@ -69,9 +70,9 @@ Exit codes: `0` success, `2` partial result, `3` functional block, `4` invalid i
 ## Limits
 
 - **Validation**: no independent expert review has been conducted yet. `iaf expert-metrics` and the [blind review protocol](docs/expert-review-protocol.md) exist to conduct one. The stopping criterion is at least two relevant contributions.
-- **Embedded knowledge**: 30 reference controls, each linked to a verified neutral reference (IETF, W3C, OpenAPI, CNCF, ASC X12, ISO 9735 standards; OWASP; reference books). Their priorities are proposed by IAF: no source sets them. Vendor references (SAP ISA-M) and your own rules load as additional packs ([details](docs/knowledge-and-assist.md)).
-- **Interface** in French; documentation partially bilingual.
-- **Platforms**: local replays on Linux with Python 3.10 and 3.13. The GitHub CI matrix covers Ubuntu and Windows with Python 3.10 and 3.12. macOS is used by the author, without a dedicated test campaign.
+- **Embedded knowledge**: 35 reference controls, each linked to a verified neutral reference (IETF, W3C, NIST, OpenAPI, CNCF, ASC X12, ISO 9735 standards; OWASP; reference books). Their priorities are proposed by IAF: no source sets them. Vendor references (SAP ISA-M) and your own rules load as additional packs ([details](docs/knowledge-and-assist.md)).
+- **Languages**: the interface starts in English, with French as an option (language menu, or `iaf app --lang fr`). Documentation partially bilingual.
+- **Platforms**: the GitHub CI matrix covers Ubuntu and Windows with Python 3.10 and 3.12, Ubuntu with 3.14 and 3.15, and macOS with 3.15. The interface tests (jsdom) run on Ubuntu and macOS only.
 - **No** enterprise SSO, multi-user support, remote backup or runtime qualification. See [remaining work](docs/remaining-work.md).
 
 ## License

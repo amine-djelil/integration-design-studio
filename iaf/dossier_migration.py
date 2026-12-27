@@ -22,7 +22,6 @@ restores the last applied run from its backup. Both are idempotent.
 """
 import datetime
 import hashlib
-import json
 import os
 from pathlib import Path
 import secrets
@@ -30,7 +29,7 @@ import shutil
 import tarfile
 import tempfile
 
-from .model import FrameworkError, canonical, digest, fail, read_json
+from .model import FrameworkError, digest, fail, read_json
 from .store import Store, atomic_json
 
 

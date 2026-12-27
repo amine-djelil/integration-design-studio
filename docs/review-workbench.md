@@ -1,4 +1,4 @@
-# IAF Studio v1.18 — Review workbench for General Designs
+# IAF Studio — Review workbench for General Designs
 
 [Version française](review-workbench.fr.md) · [Documentation index](README.md)
 
@@ -96,6 +96,41 @@ The intake reads PowerPoint XML only: no rendering, no OCR, no macro, no externa
 **Reading what the intake does not read (v1.29):** the intake still never interprets an image. The upstream LLM assistant can read the visuals instead: in step 02, *Read visuals with the LLM* (none / embedded pictures / rendered slides, the latter only when LibreOffice is found on the computer) prepares an extraction request that lists the images, their count and total size, and offers each image file for download, to be attached to the LLM tool together with the prompt (the page itself makes no network call). The classification rule is shown next to the option: public tools for synthetic documents only, a private endpoint authorised for the classification otherwise, and redaction does not apply to images (with redaction patterns on a non-synthetic document the page asks for an explicit confirmation). Claims the model read in an image are listed separately with the status `LLM_TRANSCRIBED_REVIEW_REQUIRED` and a **Confirm transcription** action; *Add the verified proposals* never adds them. A confirmed claim enters the draft with `visual` evidence (`VISUAL_REVIEW_REQUIRED` in the evidence review) and its origin, with the image SHA-256, is recorded in the Studio provenance. Command line and contract: `llm-assisted-review.md`, *Reading visuals with the LLM*.
 
 **Limits (fail closed with `PPTX_SOURCE`):** source ≤ 30 MiB (8 MiB in the Studio), ≤ 3 000 archive members, ≤ 80 MiB of declared XML, ≤ 8 MiB per slide, ≤ 500 slides, no DTD/entity in any part read, a slide list pointing to a missing or repeated part is refused. Notes parts above 2 MiB are not read and reported `TOO_LARGE_NOT_READ`; chart parts above 2 MiB, more than 100 series or 5 000 points per series are not read and reported `CHART_TOO_LARGE_NOT_READ`; more than 200 charts in a document is refused. Display truncation: 5 000 characters per slide in the preview, 6 000 per unit in the document index (flagged); evidence checks always use the full slide text.
+
+### Interface inventory (ADR-038)
+
+With a PowerPoint source, step 01 shows an **Interface inventory** panel. It checks the tables that list interfaces, without any LLM.
+
+1. **Read the tables.** IAF shows each table and proposes its use, its header rows and the role of each column. Tables of a hidden slide are proposed as ignored. A column that only numbers the rows ("#", "N°", or 1, 2, 3) is not proposed as the identifier when another column holds the name or the code of the interface.
+2. **Confirm.** Correct the proposal if needed, tick every spelling of the reference system, then choose the required fields and the announced number of interfaces. A warning names two tables with different headers that share no identifier although they name the same systems: either one list goes on, or the identifier column is wrong and nothing will be compared. It blocks nothing; the command line gives it too, in `warnings`.
+3. **Check.** The panel lists the findings with their slide and row, what could not be checked and why, and the interfaces read. The result can be downloaded as JSON (`interface-inventory/0.1`).
+
+A finding is an observation to confirm: it creates no fact and changes no verdict. The inventory is not saved with the review. The page calls `POST /api/review/interfaces`; the same checks run without the page through `iaf.pptx_tables.read_tables` and `iaf.interface_inventory` (`propose`, `inventory`).
+
+### Pre-analysis (ADR-039)
+
+After the checks, the same panel writes a draft: identity, functional need, business flows, technical flows, remarks by severity.
+Give the request ID, tick the sentences to quote, add the open points, then **Write the pre-analysis**. It downloads as Markdown or
+printable HTML, with the confirmation as JSON. Every value comes from the deck (slide cited) or from the confirmation; the rest is
+marked "to specify" or "to be completed by the architect". When a field has no column and some columns were not recognised, the draft
+names them ("column not recognised: Endpoint") instead of saying "to specify". No verdict is proposed.
+
+For several decks, use the command line. The first call writes one confirmation file per deck and stops (exit code 2). Read them, then accept deck by deck:
+
+```sh
+python -m iaf preanalysis --classification internal --output ~/drafts/june --source a.pptx --source b.pptx
+python -m iaf preanalysis --classification internal --output ~/drafts/june --source a.pptx --source b.pptx \
+  --accept "a.pptx=ERP" --accept "b.pptx=ERP" --accept "b.pptx=ERP (S4)" --need "a.pptx=4"
+```
+
+- `--accept DECK=SYSTEM` confirms the reading and names the reference system; repeat it for several spellings, or leave the name empty for none.
+- `--need DECK=NUMBER` quotes a text numbered in the confirmation file (`read.texts`).
+- To correct a reading, use the panel, download the confirmation and put it in the output folder as `<deck>.confirmation.json`.
+- `--reuse FILE` proposes the reading confirmed for a deck with the same headers. It is still to be accepted.
+- `--settings FILE` changes severities: `{"schema": "preanalysis-settings/0.1", "severities": {"DIRECTION_MISMATCH": "condition"}}`. Values: `blocker`, `condition`, `architecture`, `pending` (default), `settled`, `documentary`, `disagreement`.
+- The command also writes the inventory of each deck (`<deck>.inventory.json`), which [the measure](measure-preanalysis.md) reads.
+- `--rules FILE` applies [the rules of your organization](interface-rules.md).
+- `--lang fr`, before the command name, gives the French document. The output folder must be outside any Git repository unless `--classification synthetic`.
 
 ### PDF sources (v1.30)
 

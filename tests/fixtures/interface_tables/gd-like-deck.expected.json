@@ -1,0 +1,26 @@
+{
+ "confirmation": {
+  "tables": [
+   {"slide": 3, "table": 1, "use": "ignore", "header_rows": [], "roles": ["other", "other", "other"]},
+   {"slide": 4, "table": 1, "use": "list", "header_rows": [1],
+    "roles": ["other", "identifier", "source", "target", "object", "direction", "pattern", "transport", "other", "volume"]},
+   {"slide": 5, "table": 1, "use": "repeats", "header_rows": [1],
+    "roles": ["identifier", "source", "target", "pattern", "other"]},
+   {"slide": 6, "table": 1, "use": "ignore", "header_rows": [], "roles": ["other", "other", "other"]}
+  ],
+  "reference_system": ["ERP"],
+  "required": ["source", "target", "object", "direction", "pattern", "transport", "volume"],
+  "announced": {"number": 6, "slide": 1}
+ },
+ "counts": {"announced": 6, "active": 4, "struck": 1, "without_identifier": 0},
+ "findings": [
+  {"check": "COUNT_MISMATCH", "interface": null, "field": null, "at": [[1]]},
+  {"check": "DIVERGENT_VALUES", "interface": "GLB_WMS_ERP_CONFIRM", "field": "pattern", "at": [[4, 1, 3], [5, 1, 2]],
+   "values": ["Synchronous API", "File"]},
+  {"check": "VALUE_TO_SPECIFY", "interface": "GLB_WMS_ERP_CONFIRM", "field": "volume", "at": [[4, 1, 3]], "values": ["TBC"]},
+  {"check": "DIRECTION_MISMATCH", "interface": "GLB_WMS_ERP_STOCK", "field": "direction", "at": [[4, 1, 4]], "values": ["OUT"]},
+  {"check": "STRUCK_ROW", "interface": "GLB_ERP_WMS_RETURN", "field": null, "at": [[4, 1, 6]]}
+ ],
+ "not_evaluated": [],
+ "raises_nothing": ["GLB_ERP_WMS_DELIVERY", "GLB_ERP_WMS_PRODUCT"]
+}

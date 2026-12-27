@@ -12,7 +12,9 @@ This index provides an **English reading path for IAF Studio 1.26.0**, while pre
 | Five-minute start | [Quick start](../START-HERE.md) | [Démarrer](../COMMENCER-ICI.md) |
 | Read-first instructions | [Read first (v1.18, historical)](releases/LIRE-EN-PREMIER.en.md) | [Lire en premier (v1.18, historique)](releases/LIRE-EN-PREMIER.md) |
 | Existing Studio workflow | [Studio guide](studio-guide.md) | [Guide Studio](studio-guide.fr.md) |
-| Advanced Review Workbench (v1.18) | [Review workbench guide](review-workbench.md) | [Atelier de revue](review-workbench.fr.md) |
+| Review workbench, interface inventory and pre-analysis | [Review workbench guide](review-workbench.md) | [Atelier de revue](review-workbench.fr.md) |
+| Rules of your organization on the interfaces | [Interface rules](interface-rules.md) | [Règles sur les interfaces](interface-rules.fr.md) |
+| Measure the pre-analysis on your own decks | [Measure](measure-preanalysis.md) | [Mesurer](measure-preanalysis.fr.md) |
 | Signed decision records (SSH signatures, optional) | [Signed decisions](signed-decisions.md) | [Décisions signées](signed-decisions.fr.md) |
 | Knowledge ingestion, styles, upstream LLM assistance, verdict, MADR/CALM, expert metrics (v1.19) | [Knowledge & assist guide](knowledge-and-assist.md) | [Guide](knowledge-and-assist.fr.md) |
 | PowerPoint evidence review | [Document evidence](architecture-evidence-review.md) | [Revue de preuves](architecture-evidence-review.fr.md) |

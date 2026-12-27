@@ -3,6 +3,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -319,6 +320,8 @@ class SafeExtractTests(unittest.TestCase):
         buffer.seek(0)
         return tarfile.open(fileobj=buffer, mode='r')
 
+    @unittest.skipIf(sys.version_info >= (3, 14), 'extractall() itself needs data_filter since Python 3.14: '
+                     'the fallback is never used there and cannot be simulated by removing the filter')
     def test_fallback_extracts_files_and_refuses_unsafe_members(self):
         import tarfile
         from pathlib import Path

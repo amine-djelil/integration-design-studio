@@ -17,14 +17,14 @@ Ce guide couvre ce que la v1.19 ajoute à la chaîne de revue. Principe : **l’
 | Source | Contenu | Statut |
 |---|---|---|
 | `eip-hohpe-woolf` | 36 patterns EIP, paraphrasés par IAF (contexte, limites), avec l'URL de chaque pattern sur enterpriseintegrationpatterns.com | `public`, lifecycle `proposed` (paraphrases non relues par les auteurs) |
-| `iaf-reference-checklists` | 30 contrôles de référence pour six styles. Chacun cite ses références, vérifiées le 2026-11-10 : RFC 9110 et 9457, OpenAPI 3.2, AsyncAPI 3.0, CloudEvents, W3C Trace Context, SemVer, ASC X12, ISO 9735 / UN/EDIFACT, OWASP (API 2023, Secrets Management, LLM 2026, Agentic 2026), EIP, *Release It!*, Fowler, DAMA-DMBOK, *Sagas* | `public`, lifecycle `proposed`. Priorités **proposées par IAF**, puisqu'aucune source ne les fixe |
+| `iaf-reference-checklists` | 35 contrôles de référence pour six styles. Chacun cite ses références, avec leur date de vérification : RFC 9110 et 9457, OpenAPI 3.2, AsyncAPI 3.0, CloudEvents, W3C Trace Context, SemVer, ASC X12, ISO 9735 / UN/EDIFACT, OWASP (API 2023, Secrets Management, LLM 2026, Agentic 2026), EIP, *Release It!*, Fowler, Feathers, NIST SP 800-128, DAMA-DMBOK, *Sagas* | `public`, lifecycle `proposed`. Priorités **proposées par IAF**, puisqu'aucune source ne les fixe |
 
 Packs facultatifs fournis dans `examples/knowledge/` (à charger avec `--knowledge examples/knowledge` depuis un clone ; ils sont aussi livrés dans la roue sous `iaf/fixtures/knowledge/`) :
 
 | Pack | Contenu | Pourquoi hors de la base |
 |---|---|---|
 | `sap-isa-m` | 14 entrées de vocabulaire SAP ISA-M (styles, use cases, phases) | Référentiel d'**éditeur** (`kind: vendor_reference`). Corrigé en 1.20.0 : Process, Data, Analytics, User et Thing Integration sont des *styles*, pas des domaines |
-| `iaf-example-organization-controls` | 14 contrôles retirés de la base faute de référence publique directe | Exemple de **pack d'organisation** (`kind: organization`, priorités `organization`). Il montre comment une organisation ajoute et assume ses propres contrôles |
+| `iaf-example-organization-controls` | 15 contrôles gardés hors de la base faute de référence publique directe | Exemple de **pack d'organisation** (`kind: organization`, priorités `organization`). Il montre comment une organisation ajoute et assume ses propres contrôles |
 
 Le rapport `REFERENCE-CONTROLS.md` affiche, pour chaque contrôle, ses références (titre, section, nature, lien) et marque les priorités « proposée IAF ».
 
@@ -120,13 +120,13 @@ class SentenceTransformerEmbedder:
 
 puis `python -m iaf knowledge-embed --knowledge ./knowledge --embedder st-local` et `knowledge-search --semantic --embedder st-local`.
 
-**Ce que cela vaut.** `evaluation/semantic-retrieval/` contient 20 paraphrases synthétiques d'entrées embarquées (`tools/eval_semantic_retrieval.py`). Avec l'**embedder de test**, le rappel@3 passe de 13 (BM25) à 14 (hybride) et le rappel@5 de 14 à 17, sans cas perdu. Cet embedder est **lexical** (pluriels et autres formes d’un mot, fragments de mots communs) : il n'est pas sémantique, et les gains sémantiques réels dépendent du modèle. Les paraphrases ont été écrites par des personnes qui connaissent les entrées : c'est une vérification de fumée, pas un benchmark. La similarité classe des candidats pour un humain ; elle ne prouve rien.
+**Ce que cela vaut.** `evaluation/semantic-retrieval/` contient 20 paraphrases synthétiques d'entrées embarquées (`tools/eval_semantic_retrieval.py`). Avec l'**embedder de test**, le rappel@3 est de 14 pour BM25 comme pour l'hybride et le rappel@5 passe de 14 à 15, sans cas trouvé par BM25 seul que l'hybride perde. Avec 30 contrôles, l'hybride atteignait 17 au rappel@5 : deux paraphrases (`eip.claim-check`, `eip.aggregator`) sortent des cinq premiers. Cet embedder est **lexical** (pluriels et autres formes d’un mot, fragments de mots communs) : il n'est pas sémantique, et les gains sémantiques réels dépendent du modèle. Les paraphrases ont été écrites par des personnes qui connaissent les entrées : c'est une vérification de fumée, pas un benchmark. La similarité classe des candidats pour un humain ; elle ne prouve rien.
 
 ---
 
 ## 2. Facettes et périmètre (`iaf/facets.py`, `knowledge/facets.json`)
 
-Un dictionnaire de 50 facettes canoniques (`ack_semantics`, `idempotency_key`, `secret_storage`, `consumer_topology`…) avec alias. Les attributs des faits, les facettes `design.*` des politiques et les attributs des contraintes techniques sont ramenés au même identifiant. Chaque revue contient un rapport de facettes (`CANONICAL`, `ALIAS` → canonique, `UNKNOWN` → suggestions) ; une facette inconnue n’est pas évaluée par les règles qui la nomment.
+Un dictionnaire de 56 facettes canoniques (`ack_semantics`, `idempotency_key`, `secret_storage`, `consumer_topology`…) avec alias. Les attributs des faits, les facettes `design.*` des politiques et les attributs des contraintes techniques sont ramenés au même identifiant. Chaque revue contient un rapport de facettes (`CANONICAL`, `ALIAS` → canonique, `UNKNOWN` → suggestions) ; une facette inconnue n’est pas évaluée par les règles qui la nomment.
 
 Périmètre unifié accepté partout : `{phase, flow, boundary}` obligatoires, `country`, `system`, `environment` optionnels.
 

@@ -2,7 +2,6 @@
 
 Proposal from the need, evaluation by pattern-specific deterministic checks, open human points for
 missing facts, sourcing guards and the compatibility rule (a need that uses none of it is unchanged)."""
-import contextlib
 from copy import deepcopy
 import http.client
 import json
@@ -14,10 +13,10 @@ from unittest.mock import patch
 
 from iaf import i18n
 from iaf.design_contracts import check_brief
-from iaf.behavior import check as check_behavior, from_answers
-from iaf.intake import _delivery_options, design_inputs, guide, make_intake, new_answers, options
+from iaf.behavior import check as check_behavior
+from iaf.intake import _delivery_options, guide, make_intake, new_answers, options
 from iaf.knowledge import load_index
-from iaf.model import FrameworkError, digest, read_json
+from iaf.model import FrameworkError, read_json
 from iaf.patterns import check as check_library, load as load_library
 from iaf.pilot import Pilot, demo_input, prepare
 from iaf.starter_briefs import check_catalog, load as load_starters, DIRECTORY

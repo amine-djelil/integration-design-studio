@@ -1,7 +1,7 @@
 {
  "schema": "facet-dictionary/0.1",
  "id": "iaf-facets",
- "version": "0.1.0",
+ "version": "0.2.0",
  "owner": "iaf-maintainers",
  "facets": [
   {
@@ -611,6 +611,71 @@
    "aliases": [
     "partner-onboarding",
     "onboarding"
+   ]
+  },
+  {
+   "id": "as_is_baseline",
+   "family": "migration",
+   "type": "label",
+   "description": "Deployed version of the existing flow taken as the reference of the migration.",
+   "aliases": [
+    "as-is-baseline",
+    "reference_version",
+    "deployed_version"
+   ]
+  },
+  {
+   "id": "proof_coverage",
+   "family": "quality",
+   "type": "label",
+   "description": "Paths and outcomes the evidence exercises, and those it does not.",
+   "aliases": [
+    "proof-coverage",
+    "test_coverage",
+    "untested_paths"
+   ]
+  },
+  {
+   "id": "legacy_behavior_decision",
+   "family": "migration",
+   "type": "label",
+   "description": "Existing rules, defects and unused behaviours kept, corrected or dropped.",
+   "aliases": [
+    "legacy-behavior-decision",
+    "known_defects",
+    "feature_parity"
+   ]
+  },
+  {
+   "id": "completion_rule",
+   "family": "data_integrity",
+   "type": "label",
+   "description": "Condition under which a message is declared successful, mandatory deliveries included.",
+   "aliases": [
+    "completion-rule",
+    "success_condition",
+    "partial_delivery"
+   ]
+  },
+  {
+   "id": "deployment_variants",
+   "family": "migration",
+   "type": "label",
+   "description": "Variants of a flow by environment, region or data loading, and their end date.",
+   "aliases": [
+    "deployment-variants",
+    "flow_variants"
+   ]
+  },
+  {
+   "id": "mapping_cardinality",
+   "family": "reference_data",
+   "type": "label",
+   "description": "Number of values one key of a code mapping may return, and behaviour when none is found.",
+   "aliases": [
+    "mapping-cardinality",
+    "lookup_cardinality",
+    "missing_mapping"
    ]
   }
  ]

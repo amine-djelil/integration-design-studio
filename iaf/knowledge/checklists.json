@@ -2,12 +2,12 @@
  "schema": "knowledge-source/0.1",
  "id": "iaf-reference-checklists",
  "kind": "market_reference",
- "issuer": "IAF maintainers — controls linked to neutral references (IETF, W3C, OWASP, CNCF, OpenAPI Initiative, ASC X12, UN/CEFACT, reference books and articles)",
+ "issuer": "IAF maintainers — controls linked to neutral references (IETF, W3C, NIST, OWASP, CNCF, OpenAPI Initiative, ASC X12, UN/CEFACT, reference books and articles)",
  "title": "Reference control checklists by integration style",
- "version": "0.2.0",
- "checked_on": "2026-11-10",
+ "version": "0.3.0",
+ "checked_on": "2026-12-22",
  "classification": "public",
- "reuse_limit": "Questions and titles written by IAF; each control cites its references, checked online on 2026-11-10. Priorities are proposed by IAF (no source sets them): an organization adopts or overrides them in its own pack.",
+ "reuse_limit": "Questions and titles written by IAF; each control cites its references, checked online on the date it carries. Priorities are proposed by IAF (no source sets them): an organization adopts or overrides them in its own pack.",
  "locator": "checklists",
  "entries": [
   {
@@ -835,7 +835,11 @@
    "facets": [
     "business_validation_owner",
     "mapping_scope",
-    "regression_contract"
+    "regression_contract",
+    "as_is_baseline",
+    "proof_coverage",
+    "legacy_behavior_decision",
+    "completion_rule"
    ],
    "tags": [
     "checklist",
@@ -911,6 +915,161 @@
        "locator": "Spécification",
        "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0",
        "checked_on": "2026-11-10"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.mig.baseline",
+     "title": "Reference version of the existing flow",
+     "question": "Which deployed version of the existing flow is the reference (environment, configuration, mappings), and how is it shown that the sources read are the ones that run?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "as_is_baseline"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "A repository can differ from what is deployed: a faithful migration of the wrong version is still wrong. IAF adaptation of the baseline notion to a flow being migrated.",
+     "references": [
+      {
+       "title": "NIST SP 800-128 Guide for Security-Focused Configuration Management of Information Systems",
+       "issuer": "NIST",
+       "nature": "standard",
+       "status": "2011, updated 2019-10-10",
+       "locator": "Definition of \"baseline configuration\"",
+       "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final",
+       "checked_on": "2026-12-22"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.mig.regression",
+     "title": "Equivalence evidence",
+     "question": "Which real executions are replayed on both sides, which fields are excluded from the comparison and why, and who accepts the remaining differences?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "regression_contract"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "Reviewing a mapping or its specification does not show that it gives the same output. Evidence built by hand must be told apart from captured evidence.",
+     "references": [
+      {
+       "title": "Working Effectively with Legacy Code (2004)",
+       "issuer": "Michael C. Feathers, Prentice Hall",
+       "nature": "reference_book",
+       "locator": "ch. 13, characterization tests",
+       "url": "https://www.oreilly.com/library/view/working-effectively-with/0131177052/",
+       "checked_on": "2026-12-22"
+      },
+      {
+       "title": "Patterns of Legacy Displacement",
+       "issuer": "Ian Cartwright, Rob Horn, James Lewis — martinfowler.com",
+       "nature": "reference_paper",
+       "locator": "Parallel run",
+       "url": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+       "checked_on": "2026-12-22"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.mig.proof_coverage",
+     "title": "Limits of the evidence",
+     "question": "Which branches, error outcomes, empty or repeated values are not exercised by the evidence, and how is each one handled?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "proof_coverage"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "One execution covers one path: a branch never taken stays unverified even when every comparison matches.",
+     "references": [
+      {
+       "title": "Working Effectively with Legacy Code (2004)",
+       "issuer": "Michael C. Feathers, Prentice Hall",
+       "nature": "reference_book",
+       "locator": "ch. 13, characterization tests",
+       "url": "https://www.oreilly.com/library/view/working-effectively-with/0131177052/",
+       "checked_on": "2026-12-22"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.mig.behaviours",
+     "title": "Existing behaviour kept, fixed or dropped",
+     "question": "Which existing rules, defects and unused behaviours are reproduced, corrected or dropped, and who decided it?",
+     "priority": "P1",
+     "required_attributes": [
+      {
+       "attribute": "legacy_behavior_decision"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "Equivalence reproduces defects too. Keeping or fixing each one is a decision, not a side effect of the migration.",
+     "references": [
+      {
+       "title": "Strangler Fig Application",
+       "issuer": "Martin Fowler",
+       "nature": "reference_paper",
+       "locator": "Article",
+       "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+       "checked_on": "2026-12-22"
+      },
+      {
+       "title": "Patterns of Legacy Displacement",
+       "issuer": "Ian Cartwright, Rob Horn, James Lewis — martinfowler.com",
+       "nature": "reference_paper",
+       "locator": "Feature Parity",
+       "url": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+       "checked_on": "2026-12-22"
+      }
+     ],
+     "priority_basis": "proposed_by_iaf"
+    },
+    {
+     "id": "ref.mig.completion",
+     "title": "No success without the delivery",
+     "question": "Can a message end as successful although a mandatory delivery did not happen, and with several recipients can each one fail and be replayed alone?",
+     "priority": "P0",
+     "required_attributes": [
+      {
+       "attribute": "completion_rule"
+      }
+     ],
+     "applies_to_styles": [
+      "esb-ipaas-migration"
+     ],
+     "rationale": "A processing that ends normally without its delivery loses data without any alert. IAF interpretation: the patterns cover the messaging system, this question extends them to the end of the processing.",
+     "references": [
+      {
+       "title": "Enterprise Integration Patterns — Guaranteed Delivery",
+       "issuer": "Gregor Hohpe, Bobby Woolf",
+       "nature": "reference_book",
+       "locator": "Pattern « Guaranteed Delivery »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html",
+       "checked_on": "2026-12-22"
+      },
+      {
+       "title": "Enterprise Integration Patterns — Dead Letter Channel",
+       "issuer": "Gregor Hohpe, Bobby Woolf",
+       "nature": "reference_book",
+       "locator": "Pattern « Dead Letter Channel »",
+       "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html",
+       "checked_on": "2026-12-22"
       }
      ],
      "priority_basis": "proposed_by_iaf"

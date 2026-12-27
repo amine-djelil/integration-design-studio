@@ -1,4 +1,4 @@
-# IAF review engine capabilities and assurance boundaries — v1.18
+# IAF review engine capabilities and assurance boundaries
 
 [Documentation index](README.md) · [Project overview](../README.md)
 
@@ -12,6 +12,14 @@ This guide summarizes the **current operational purpose** of the review engines.
 - A documented quote or published guideline does **not** prove technical adequacy.
 
 English guide: [Evidence review](architecture-evidence-review.md).
+
+## Interface tables of a PowerPoint deck
+
+- Tables are read cell by cell; the user confirms the reading before any check. Findings are observations to confirm and change no verdict.
+- The pre-analysis writes a draft from the confirmed tables: every value cites its slide or comes from the confirmation. It proposes no verdict.
+- A rule of the organization that cannot be evaluated is reported as such, never as respected.
+
+Guides: [Review workbench](review-workbench.md), [Interface rules](interface-rules.md), [Measure](measure-preanalysis.md).
 
 ## Candidate comparison and design quality
 

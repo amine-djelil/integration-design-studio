@@ -84,6 +84,7 @@ function clearEditors() {
 }
 
 function drawSource() {
+    if (typeof iafInterfaces === 'function') iafInterfaces({source, api, notify});
     if (source) {
         $('source-summary').textContent = source.name + (sourceIndex ? ' · SHA-256 ' + sourceIndex.source_sha256 : tr(" · ready to index"));
     } else {

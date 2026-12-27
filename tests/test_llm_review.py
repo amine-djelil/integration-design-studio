@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from iaf.llm_review import (SYSTEM, call_file, import_file, prepare_file,
+from iaf.llm_review import (import_file, prepare_file,
                             prepare_result, prompt, remote_response, response_template,
                             validate_request, validate_response, render, _text_from_openai,
-                            _text_from_anthropic, _post)
+                            _text_from_anthropic)
 from iaf.model import FrameworkError, digest
 
 ROOT = Path(__file__).resolve().parents[1]

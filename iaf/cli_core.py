@@ -131,10 +131,17 @@ def all_schemas():
     from .knowledge import SOURCE as KNOWLEDGE_SOURCE
     from .embeddings import INDEX as KNOWLEDGE_EMBEDDING_INDEX
     from .facets import DICTIONARY as FACET_DICTIONARY
+    from .interface_inventory import INVENTORY as INTERFACE_INVENTORY
+    from .interface_rules import PACK as INTERFACE_RULES
+    from .preanalysis import CONFIRMATION_CONTRACT, SETTINGS_CONTRACT
     from .styles import STYLE as INTEGRATION_STYLE
     from .expert_metrics import RECORD as EXPERT_RECORD
     packaged = Path(__file__).parent / 'schemas'
     extra = {'intake': INTAKE, 'guided-answers': ANSWERS,
+             'interface-inventory': INTERFACE_INVENTORY,
+             'preanalysis-confirmation': CONFIRMATION_CONTRACT,
+             'preanalysis-settings': SETTINGS_CONTRACT,
+             'interface-rules': INTERFACE_RULES,
              'governed-catalog': CATALOG, 'governed-snapshot': SNAPSHOT,
              'architecture-assessment': read_json(packaged / 'architecture-assessment.schema.json'),
              'architecture-decision-evaluation': DECISION_REQUEST,

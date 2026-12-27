@@ -949,6 +949,14 @@ Object.assign(IAF_FR, {
     "Email messages (.eml, .msg) are accepted too: headers, body and each attachment are extracted with their location; nothing is mapped into the need.": "Les messages électroniques (.eml, .msg) sont également acceptés : en-têtes, corps et chaque pièce jointe sont extraits avec leur emplacement ; rien n'est reporté dans le besoin."
 });
 
+// ADR-038: fixed texts of the interface inventory panel (the others are in interfaces.js).
+Object.assign(IAF_FR, {
+"Interface inventory: check the interface tables of this PowerPoint": "Inventaire des interfaces : contrôler les tableaux d'interfaces de ce PowerPoint",
+"IAF reads the tables cell by cell and proposes a reading. You confirm it, then the checks run, without any LLM. A finding is an observation to confirm: it creates no fact and changes no verdict. Tables pasted as pictures and lines drawn over a row are not read.": "IAF lit les tableaux cellule par cellule et propose une lecture. Vous la confirmez, puis les contrôles s'exécutent, sans aucun LLM. Un constat est une observation à confirmer : il ne crée aucun fait et ne change aucun verdict. Les tableaux collés en image et les traits dessinés par-dessus une ligne ne sont pas lus.",
+"Reuse a confirmation of another deck with the same headers (optional)": "Reprendre la confirmation d'un autre deck qui a les mêmes en-têtes (facultatif)",
+"1. Read the tables": "1. Lire les tableaux"
+});
+
 const IAF_LANG = (() => {
     let lang = null;
     try {

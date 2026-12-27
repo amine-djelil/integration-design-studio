@@ -1,7 +1,5 @@
 """T-A03 — the project list reuses verified rows until anything they depend on changes."""
 import json
-import os
-from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch

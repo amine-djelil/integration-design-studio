@@ -129,6 +129,28 @@ Derived policies remain draft and opt-in. See [the catalog](pattern-catalog.md).
 These results are not arbitrations and are not yet attached to the canonical dossier.
 See [the precise scope](pattern-composition.md).
 
+## Interface inventory (support, ADR-038)
+
+`interface-inventory/0.1` lists the interfaces read from the tables of a PowerPoint deck, with what the user
+confirmed (tables, header rows, column roles, reference system, required fields, announced number), the findings
+and the checks not evaluated. It is bound to the SHA-256 of the source. Its findings are observations to confirm:
+they create no fact, change no verdict and are not attached to a dossier.
+See [ADR-038](decisions/ADR-038.md).
+
+## Pre-analysis (support, ADR-039)
+
+`preanalysis-confirmation/0.1` is what the user confirms for one deck: the reading of the tables (the confirmation of
+`interface-inventory/0.1`), the request ID, the quotations of the functional need and the open points. `read` repeats what
+IAF showed; it is never trusted when the document is written. `TO_CONFIRM` files give no document.
+`preanalysis-settings/0.1` gives the severity of each type of remark. The document itself (Markdown, HTML) is a draft, not a
+contract. See [ADR-039](decisions/ADR-039.md).
+
+## Interface rules (support, ADR-040)
+
+`interface-rules/0.1` holds the declarative rules of an organization, applied to the interfaces of a deck by the pre-analysis.
+It is not the organization policy pack, which evaluates a design decision. See [how to write one](interface-rules.md) and
+[ADR-040](decisions/ADR-040.md).
+
 ## Pilot composition (v1.5)
 
 The optional `composition` extension of `pilot-input/1.0` binds design, witness and

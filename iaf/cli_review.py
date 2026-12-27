@@ -217,8 +217,30 @@ def handle_expert_metrics(args):
     return {'output': str(target), **metrics['summary']}, 0
 
 
+def add_preanalysis(commands, name):
+    draft = commands.add_parser(name, help='Draft a pre-analysis (Markdown and HTML) from the interface tables of PowerPoint decks, once confirmed')
+    draft.add_argument('--source', action='append', required=True, help='PowerPoint deck; repeat for several subjects')
+    draft.add_argument('--output', required=True, help='Folder of the confirmations and of the document, outside any Git repository '
+                                                       'unless the decks are synthetic')
+    draft.add_argument('--classification', choices=['synthetic', 'internal', 'restricted'], required=True)
+    draft.add_argument('--accept', action='append', default=[], metavar='DECK.pptx=SYSTEM',
+                       help='Confirm the reading of this deck and name its reference system (repeat for several spellings; '
+                            'nothing after "=": none)')
+    draft.add_argument('--need', action='append', default=[], metavar='DECK.pptx=NUMBER',
+                       help='Quote this numbered text of the confirmation file as the functional need (repeatable, with --accept)')
+    draft.add_argument('--reuse', help='Confirmation file of another deck, reused when all table headers are the same; still to be accepted')
+    draft.add_argument('--settings', help='preanalysis-settings/0.1 JSON: severity of each type of remark')
+    draft.add_argument('--rules', help='interface-rules/0.1 JSON of the organization, kept outside any Git repository')
+
+
+def handle_preanalysis(args):
+    from .preanalysis import run
+    return run(args.source, args.output, args.classification, args.accept, args.need, args.reuse, args.settings, args.rules)
+
+
 COMMANDS = {
     'evidence-index': (add_evidence_index, handle_evidence_index),
+    'preanalysis': (add_preanalysis, handle_preanalysis),
     'evidence-review': (add_evidence_review, handle_evidence_review),
     'evaluate-decision': (add_evaluate_decision, handle_evaluate_decision),
     'decision-skeleton': (add_decision_skeleton, handle_decision_skeleton),

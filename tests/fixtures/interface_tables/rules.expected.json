@@ -1,0 +1,66 @@
+{
+ "decks": {
+  "req-0001-en": {
+   "VIOLATED": {"R-03": ["IF-03"]},
+   "NOT_EVALUATED": {"R-06": ["IF-02"]},
+   "concerns_no_interface": ["R-04"]
+  },
+  "req-0002-fr": {
+   "VIOLATED": {"R-04": ["F-02", "F-07"], "R-05": ["F-02"]},
+   "NOT_EVALUATED": {"R-05": ["F-06"], "R-06": ["F-04"]},
+   "concerns_no_interface": ["R-03"]
+  },
+  "req-0003-en": {
+   "VIOLATED": {"R-01": ["INT-02"]},
+   "NOT_EVALUATED": {"R-01": ["INT-10", "INT-11"], "R-02": ["INT-10", "INT-11"], "R-03": ["INT-10", "INT-11"], "R-05": ["INT-10"],
+                     "R-06": ["INT-03", "INT-10", "INT-11"], "R-07": ["INT-10", "INT-11"]},
+   "concerns_no_interface": ["R-04"]
+  }
+ },
+ "kinds": {
+  "required_field": [
+   ["RESPECTED", {"pattern": "Event", "volume": "10"}],
+   ["VIOLATED", {"pattern": "Event", "volume": ""}],
+   ["VIOLATED", {"pattern": "event", "volume": "TBD"}],
+   ["NOT_EVALUATED", {"pattern": "", "volume": ""}],
+   ["NOT_CONCERNED", {"pattern": "File", "volume": ""}]
+  ],
+  "forbidden": [
+   ["RESPECTED", {"pattern": "Event"}],
+   ["VIOLATED", {"pattern": "File"}],
+   ["VIOLATED", {"source": "WMS", "target": "ERP", "pattern": "file"}],
+   ["NOT_EVALUATED", {"pattern": "?"}],
+   ["NOT_EVALUATED", {"target": "", "pattern": "File"}],
+   ["NOT_CONCERNED", {"target": "CRM", "pattern": "File"}],
+   ["NOT_CONCERNED", {"source": "CRM", "target": "", "pattern": "File"}]
+  ],
+  "expected_pattern": [
+   ["RESPECTED", {"pattern": "Event"}],
+   ["VIOLATED", {"pattern": "File"}],
+   ["NOT_EVALUATED", {"pattern": ""}],
+   ["NOT_EVALUATED", {"source": "CRM", "target": "WMS", "pattern": "File"}],
+   ["NOT_CONCERNED", {"source": "WMS", "target": "ERP", "pattern": "File"}]
+  ],
+  "volume_limit": [
+   ["RESPECTED", {"pattern": "API", "volume": "10 000 / day"}],
+   ["VIOLATED", {"pattern": "API", "volume": "10,001 per day"}],
+   ["NOT_EVALUATED", {"pattern": "API", "volume": ""}],
+   ["NOT_EVALUATED", {"pattern": "API", "volume": "12k / day"}],
+   ["NOT_EVALUATED", {"pattern": "API", "volume": "20000 / hour"}],
+   ["NOT_EVALUATED", {"pattern": "API", "volume": "20000"}],
+   ["NOT_EVALUATED", {"pattern": "API", "volume": "9000 to 20000 / day"}],
+   ["NOT_CONCERNED", {"pattern": "File", "volume": "20000 / day"}]
+  ],
+  "allowed_values": [
+   ["RESPECTED", {"transport": "kafka"}],
+   ["VIOLATED", {"transport": "FTP"}],
+   ["NOT_EVALUATED", {"transport": "to be defined"}]
+  ],
+  "identifier_format": [
+   ["RESPECTED", {"identifier": "IF-01"}],
+   ["VIOLATED", {"identifier": "IF-1"}],
+   ["VIOLATED", {"identifier": "if-01"}],
+   ["NOT_EVALUATED", {"identifier": ""}]
+  ]
+ }
+}

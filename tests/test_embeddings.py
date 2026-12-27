@@ -18,7 +18,7 @@ from iaf import embeddings
 from iaf.embeddings import (HashEmbedder, RRF_K, build, check_transfer, embed_texts, hybrid_search, load, make_embedder,
                             recall_at_k)
 from iaf.knowledge import KnowledgeIndex, load_index, write_source
-from iaf.llm_assist import prepare, validate_response
+from iaf.llm_assist import validate_response
 from iaf.model import FrameworkError, digest, read_json, validate
 from iaf.registry import discover
 from iaf.review_workbench import assist_prepare

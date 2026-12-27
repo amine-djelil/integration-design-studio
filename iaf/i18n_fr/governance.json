@@ -49,7 +49,7 @@
  "Decision SHA-256: `{value}`": "Décision SHA-256 : `{value}`",
  "Declared exceptions": "Dérogations déclarées",
  "Declared rationale: {rationale}": "Raison déclarée : {rationale}",
- "Declared style: `{style}`. Reference controls: **{total}**; addressed: {addressed}; partial: {partial}; **not addressed: {not_addressed}** (of which P0/P1: {p0_p1}).": "Style déclaré : `{style}`. Contrôles de référence : **{total}** ; adressés : {addressed} ; partiels : {partial} ; **non adressés : {not_addressed}** (dont P0/P1 : {p0_p1}).",
+ "Declared style: `{style}`. Reference controls: **{total}**; question raised: {addressed}; in part: {partial}; **not raised: {not_addressed}** (of which P0/P1: {p0_p1}).": "Style déclaré : `{style}`. Contrôles de référence : **{total}** ; question posée : {addressed} ; en partie : {partial} ; **non posée : {not_addressed}** (dont P0/P1 : {p0_p1}).",
  "Decouples intake from ERP availability": "Découple la réception de la disponibilité de l’ERP",
  "Deferred ERP creation status": "Statut de création ERP différé",
  "Deferred business result; status contract to be designed": "Résultat métier différé ; contrat de statut à concevoir",
@@ -209,5 +209,8 @@
  "| Facet used | State | Canonical | Suggestions |": "| Facette utilisée | État | Canonique | Suggestions |",
  "| ID | Priority | Documentary status | Owner |": "| ID | Priorité | État documentaire | Responsable |",
  "| Reference control | Priority | Status | Expected attributes | Covered by | References |": "| Contrôle de référence | Priorité | État | Attributs attendus | Couvert par | Références |",
- "“Proposed by IAF” priority: a choice made by IAF, no source sets a priority; the organization overrides it in its pack.": "Priorité « proposée IAF » : choix d’IAF, aucune source ne fixe de priorité ; l’organisation la surcharge dans son pack."
+ "“Proposed by IAF” priority: a choice made by IAF, no source sets a priority; the organization overrides it in its pack.": "Priorité « proposée IAF » : choix d’IAF, aucune source ne fixe de priorité ; l’organisation la surcharge dans son pack.",
+ "question raised": "question posée",
+ "question raised in part": "question posée en partie",
+ "question not raised (CONTROL_NOT_ADDRESSED)": "question non posée (CONTROL_NOT_ADDRESSED)"
 }

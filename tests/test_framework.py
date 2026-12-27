@@ -1,7 +1,5 @@
 """Behavioral acceptance tests, including negative and adversarial contract boundaries."""
 import copy
-import getpass
-import io
 import json
 from pathlib import Path
 import shutil
@@ -12,14 +10,12 @@ import unittest
 from unittest.mock import patch
 
 from iaf.catalog import import_catalogs
-from iaf.cli import main
-from iaf.engine import collect_rules, evaluate, fingerprint, inputs
 from iaf.service import validate_analysis
 from iaf.model import (FrameworkError, ID, SCHEMAS, canonical, digest, loads, read_json,
-                       ref_of, validate, validate_artifact)
-from iaf.providers import FileProvider, NoAI
+                       validate, validate_artifact)
+from iaf.providers import FileProvider
 from iaf.report import markdown
-from iaf.service import (analyze, impact, make_dossier, record_decision, replay, run, save, validate_result)
+from iaf.service import (analyze, impact, make_dossier, record_decision, replay, run, save)
 from iaf.store import Store, atomic_json
 
 ROOT = Path(__file__).resolve().parents[1]

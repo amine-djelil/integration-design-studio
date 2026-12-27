@@ -130,6 +130,28 @@ Les politiques dérivées restent draft et opt-in. Voir [le catalogue](pattern-c
 Ces résultats ne sont pas des arbitrages et ne sont pas encore rattachés au dossier canonique.
 Voir [le périmètre précis](pattern-composition.fr.md).
 
+## Inventaire des interfaces (support, ADR-038)
+
+`interface-inventory/0.1` liste les interfaces lues dans les tableaux d’un deck PowerPoint, avec ce que l’utilisateur
+a confirmé (tableaux, lignes d’en-tête, rôle des colonnes, système de référence, champs obligatoires, nombre annoncé),
+les constats et les contrôles non évalués. Il est lié au SHA-256 de la source. Ses constats sont des observations à
+confirmer : ils ne créent aucun fait, ne changent aucun verdict et ne sont pas rattachés à un dossier.
+Voir [ADR-038](decisions/ADR-038.fr.md).
+
+## Préanalyse (support, ADR-039)
+
+`preanalysis-confirmation/0.1` contient ce que l'utilisateur confirme pour un deck : la lecture des tableaux (la
+confirmation de `interface-inventory/0.1`), l'ID de demande, les citations du besoin fonctionnel et les points ouverts.
+`read` répète ce qu'IAF a affiché ; il ne sert jamais de source quand le document est rédigé. Un fichier `TO_CONFIRM` ne
+donne aucun document. `preanalysis-settings/0.1` donne la sévérité de chaque type de remarque. Le document (Markdown, HTML)
+est un brouillon, pas un contrat. Voir [ADR-039](decisions/ADR-039.fr.md).
+
+## Règles sur les interfaces (support, ADR-040)
+
+`interface-rules/0.1` contient les règles déclaratives d'une organisation, appliquées par la préanalyse aux interfaces d'un deck.
+Ce n'est pas le pack de politiques d'organisation, qui évalue une décision de conception. Voir
+[comment en écrire un](interface-rules.fr.md) et [ADR-040](decisions/ADR-040.fr.md).
+
 ## Composition pilote (v1.5)
 
 L’extension facultative `composition` de `pilot-input/1.0` lie design, witness et

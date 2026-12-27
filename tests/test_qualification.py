@@ -8,7 +8,7 @@ from unittest.mock import patch
 from iaf.model import read_json
 from iaf.pilot import prepare
 from evaluation.lab.behavior_oracle import explore
-from evaluation.lab.http_fixture import destination,execute,run_scenario,call
+from evaluation.lab.http_fixture import destination,execute,run_scenario
 from tools.qualify import concurrent_probe
 
 ROOT=Path(__file__).resolve().parents[1]

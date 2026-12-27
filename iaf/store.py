@@ -8,8 +8,7 @@ import tempfile
 import time
 import uuid
 
-from .model import (FrameworkError, CONTENTS, ID, REF, canonical, digest, expect,
-                    fail, loads, read_json, ref_of, unique_refs, validate, validate_artifact)
+from .model import (CONTENTS, ID, REF, canonical, digest, fail, read_json, ref_of, unique_refs, validate, validate_artifact)
 
 
 def now():

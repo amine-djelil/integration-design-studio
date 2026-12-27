@@ -1,6 +1,6 @@
 """Explicit local governed catalogs. Integrity and declared lifecycle, not SSO trust."""
 from datetime import date
-from .model import (ID, STR, BOOL, SHA, arr, obj, validate, fail, read_json,
+from .model import (ID, STR, BOOL, arr, obj, validate, fail, read_json,
                     digest, canonical, loads)
 
 ORIGIN = 'urn:iaf:governed-catalog'

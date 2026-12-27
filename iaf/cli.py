@@ -17,7 +17,7 @@ ORDER = (
     'app', 'compose', 'patterns', 'audit-log', 'migrate-dossiers',
     'decision-sign', 'decision-record', 'decision-verify', 'decision-canonical', 'init', 'put', 'catalog', 'dossier', 'analyze', 'run', 'validate',
     'decision', 'review-form', 'impact', 'replay', 'export', 'import', 'report', 'verify', 'demo', 'design',
-    'evidence-index', 'evidence-review', 'evaluate-decision', 'decision-skeleton', 'knowledge-import',
+    'evidence-index', 'preanalysis', 'evidence-review', 'evaluate-decision', 'decision-skeleton', 'knowledge-import',
     'knowledge-search', 'knowledge-embed', 'repin', 'alternatives', 'document-index', 'llm-assist-prepare', 'llm-assist-import',
     'llm-assist-call', 'expert-metrics', 'knowledge-controls', 'benchmark-architectures', 'benchmark-semantic',
     'benchmark-technical', 'evaluate-rule-corpus', 'llm-prepare', 'llm-import', 'llm-call', 'design-verify',

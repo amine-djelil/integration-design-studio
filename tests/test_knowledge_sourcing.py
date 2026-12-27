@@ -1,8 +1,6 @@
 """D-07 — the packaged knowledge base only ships controls traced to neutral references."""
 import copy
-import json
 from pathlib import Path
-import tempfile
 import unittest
 
 from iaf.knowledge import (NEUTRAL_NATURES, PACKAGED, check_source, load_index, load_sources,
@@ -19,7 +17,7 @@ class PackagedSourcingTests(unittest.TestCase):
 
     def test_every_packaged_control_cites_a_neutral_normative_reference(self):
         controls = [c for s in self.sources.values() for e in s['entries'] for c in e.get('controls', [])]
-        self.assertEqual(len(controls), 30)
+        self.assertEqual(len(controls), 35)
         for control in controls:
             with self.subTest(control=control['id']):
                 refs = control['references']
@@ -68,7 +66,7 @@ class OptionalPacksTests(unittest.TestCase):
     def test_example_packs_load_and_extend_the_base(self):
         index = load_index([EXAMPLES])
         manifest = index.manifest()
-        self.assertEqual(manifest['controls'], 44)
+        self.assertEqual(manifest['controls'], 50)
         self.assertEqual(manifest['sources']['sap-isa-m']['kind'], 'vendor_reference')
         self.assertEqual(manifest['sources']['iaf-example-organization-controls']['kind'], 'organization')
         isam = next(s for s in load_sources([EXAMPLES]) if s['id'] == 'sap-isa-m')
@@ -80,6 +78,22 @@ class OptionalPacksTests(unittest.TestCase):
         isam = next(s for s in load_sources([EXAMPLES]) if s['id'] == 'sap-isa-m')
         with self.assertRaises(FrameworkError):
             check_source(isam, packaged=True)
+
+
+class MigrationControlTests(unittest.TestCase):
+    def test_a_dossier_with_only_cutover_and_contracts_leaves_the_evidence_questions_open(self):
+        index = load_index()
+        controls = [{'id': 'C' + str(n), 'required_facts': [{'attribute': a}]} for n, a in
+                    enumerate(('cutover_strategy', 'schema_versioning', 'api_contract'))]
+        rows = {r['reference_control_id']: r for r in
+                reference_control_coverage(index, 'esb-ipaas-migration', controls)['rows']}
+        self.assertEqual(len(rows), 7)
+        asked = {c['id']: {a['attribute'] for a in c['required_attributes']}
+                 for s in load_sources([PACKAGED]) for e in s['entries'] for c in e.get('controls', [])
+                 if c['id'].startswith('ref.mig.')}
+        self.assertEqual(sum(len(v) for v in asked.values()), len(set().union(*asked.values())))
+        for name in ('baseline', 'regression', 'proof_coverage', 'behaviours', 'completion'):
+            self.assertEqual(rows['ref.mig.' + name]['status'], 'CONTROL_NOT_ADDRESSED', name)
 
 
 class CoverageReportTests(unittest.TestCase):

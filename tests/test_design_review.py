@@ -8,7 +8,7 @@ from iaf.design import build, revise, review_status, verify_document
 from iaf.design_contracts import check_options, check_justifications
 from iaf.engine import UNKNOWN_APPLICABILITY, applicability
 from iaf.service import validate_analysis
-from iaf.model import FrameworkError, digest, read_json
+from iaf.model import FrameworkError, read_json
 from iaf.service import impact, make_dossier, record_decision, run, save
 from iaf.store import Store
 

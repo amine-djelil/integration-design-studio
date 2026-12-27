@@ -1,0 +1,31 @@
+{
+ "confirmation": {
+  "tables": [
+   {"slide": 2, "table": 1, "use": "list", "header_rows": [2, 3],
+    "roles": ["identifier", "source", "target", "object", "direction", "pattern", "transport", "volume"]},
+   {"slide": 3, "table": 1, "use": "continues", "header_rows": [1],
+    "roles": ["identifier", "source", "target", "object", "direction", "pattern", "transport", "volume"]},
+   {"slide": 4, "table": 1, "use": "ignore", "header_rows": [1],
+    "roles": ["identifier", "source", "target", "object", "direction", "pattern", "transport", "volume"]},
+   {"slide": 5, "table": 1, "use": "ignore", "header_rows": [],
+    "roles": ["other", "other"]},
+   {"slide": 6, "table": 1, "use": "repeats", "header_rows": [1],
+    "roles": ["identifier", "source", "target", "volume"]}
+  ],
+  "reference_system": ["PGI"],
+  "required": ["source", "target", "object", "direction", "pattern", "transport", "volume"],
+  "announced": {"number": 8, "slide": 1}
+ },
+ "counts": {"announced": 8, "active": 7, "struck": 0, "without_identifier": 0},
+ "findings": [
+  {"check": "COUNT_MISMATCH", "interface": null, "field": null, "at": [[1]]},
+  {"check": "DUPLICATE_IDENTIFIER", "interface": "F-02", "field": "identifier", "at": [[2, 1, 5], [3, 1, 5]]},
+  {"check": "DIRECTION_MISMATCH", "interface": "F-03", "field": "direction", "at": [[2, 1, 6], [2, 1, 4]], "values": ["Entrant"]},
+  {"check": "EMPTY_FIELD", "interface": "F-04", "field": "volume", "at": [[2, 1, 7]]},
+  {"check": "PARTLY_STRUCK_ROW", "interface": "F-07", "field": null, "at": [[3, 1, 4]]}
+ ],
+ "not_evaluated": [
+  {"check": "DIRECTION_MISMATCH", "interface": "F-06", "reason": "REFERENCE_AT_NEITHER_END", "at": [[3, 1, 3]]}
+ ],
+ "raises_nothing": ["F-01", "F-05", "F-06"]
+}

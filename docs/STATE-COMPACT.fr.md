@@ -1,13 +1,15 @@
-# IAF — Reprise compacte v1.18 (2026-11-07)
+# IAF — Reprise compacte, 1.33.0 (2026-12-27)
 
 [English version](STATE-COMPACT.md) · [Index de la documentation (anglais)](README.md)
 
 **Finalité** : assistant d'architecture d'intégration, non moteur de flux. Architecture indépendante des éditeurs, règles générales distinctes des politiques de chaque organisation, preuves explicites et décision humaine.
 
-**Version** : v1.18 après v1.17 (642 tests précédemment rapportés). Nouveau `/review` dans le serveur local : importe PowerPoint et JSON de faits, alternatives, règles et HLD/DD ; appelle `architecture_assessment` et `decision_evaluation` sans réécrire les moteurs ; persiste et exporte localement. Un formulaire permet d'ajouter manuellement des faits et des contrôles sourcés. Cas EDI fictif intégré. **Aucune extraction sémantique automatique de faits ou proposition LLM dans Studio.**
+**Version** : 1.33.0, voir [l'historique](../CHANGELOG.md). Nouveau depuis la 1.32.7, première préversion publique : sept contrôles de migration, l'inventaire des interfaces (ADR-038), la préanalyse (ADR-039, proposé, expérimental), les règles d'une organisation sur l'inventaire (ADR-040, proposé, expérimental) et la mesure sur de vrais decks.
 
-**Lancer** : `python -m iaf app --open` → Atelier de revue avancée → cas fictif → Exécuter la revue. Guide : `docs/review-workbench.fr.md` ; ADR-030.
+**Deux entrées** : `python -m iaf app --open` pour le Studio (concevoir un flux) et [l'atelier de revue](review-workbench.fr.md) (relire un document) ; `python -m iaf --help` pour la ligne de commande. L'interface démarre en anglais, le français est en option.
 
-**Sécurité** : loopback + jeton de session ; classifications, sources et empreintes contrôlées ; PPTX exclu par défaut de l'export ; démonstration réseau limitée aux PPTX fictifs embarqués. Ne pas publier de données client ni présenter les politiques déclarées comme approuvées.
+**À partir d'un PowerPoint** : lire les tableaux, confirmer, contrôler, rédiger la préanalyse. Sans LLM. L'assistant LLM facultatif est séparé, et chacune de ses propositions demande une relecture ([connaissances et assistance LLM](knowledge-and-assist.fr.md)).
 
-**Suite** : mesurer l'usage ergonomique sur des dossiers réels autorisés, vérifier la qualité des choix avec relecteurs indépendants, simplifier l'édition des alternatives et la qualification des preuves. Aucun test d'exécution de flux cible n'est demandé.
+**Sécurité** : loopback et jeton de session ; aucun appel sortant par défaut ; classifications, sources et empreintes contrôlées ; PPTX exclu par défaut de l'export. Aucun vrai dossier dans le dépôt, même anonymisé.
+
+**Suite** : ratifier l'ADR-039 et l'ADR-040, puis [mesurer la préanalyse](measure-preanalysis.fr.md) sur de vrais decks, hors du dépôt. Une revue par un expert indépendant reste à faire.

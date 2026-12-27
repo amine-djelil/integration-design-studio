@@ -16,12 +16,11 @@ from pathlib import Path
 from unittest import mock
 
 from iaf.cli import main
-from iaf.llm_assist import call_files, import_files, index_document, prepare, prepare_files, prompt, validate_response
+from iaf.llm_assist import call_files, index_document, prepare, prepare_files, prompt, validate_response
 from iaf.model import FrameworkError, digest, read_json
 from iaf.pilot import Pilot, demo_input
 from iaf.prefill import check_provenance, questions
 from iaf.prompt_safety import unfence
-from iaf.review_workbench import assist_import, assist_prepare
 from iaf.web import server
 
 ROOT = Path(__file__).resolve().parents[1]

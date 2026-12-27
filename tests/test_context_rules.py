@@ -11,7 +11,7 @@ from iaf.architecture_assessment import analyze
 from iaf.context_rules import (applicability, check_context, check_rulebook,
                                qualify, render)
 from iaf.decision_evaluation import evaluate, run
-from iaf.model import FrameworkError, digest
+from iaf.model import FrameworkError
 
 ROOT = Path(__file__).resolve().parents[1]
 PPTX = ROOT/'examples/evidence/synthetic-orders.pptx'

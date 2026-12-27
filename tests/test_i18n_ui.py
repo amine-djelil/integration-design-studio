@@ -6,7 +6,7 @@ from pathlib import Path
 
 UI = Path(__file__).resolve().parents[1] / 'iaf/ui'
 SCRIPTS = ('app.js', 'home.js', 'review.js', 'review-forms.js', 'review-forms-org.js', 'review-forms-design.js', 'review-forms-risk.js',
-           'dossier-store.js', 'studio-patterns.js', 'source-links.js', 'prefill.js')
+           'dossier-store.js', 'studio-patterns.js', 'source-links.js', 'prefill.js', 'interfaces.js')
 SAME_IN_BOTH = {'DOSSIER · VERSION ', 'transformation'}
 FRENCH_LETTERS = re.compile(r'[éèàçêûôùîœâëï]')
 

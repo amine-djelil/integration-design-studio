@@ -13,7 +13,6 @@ import threading
 from urllib.parse import urlsplit, parse_qs, urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 
 

@@ -9,8 +9,6 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
-import shutil
-import sys
 import tempfile
 import unittest
 from zipfile import ZIP_STORED, ZipFile

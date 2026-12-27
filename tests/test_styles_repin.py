@@ -8,13 +8,12 @@ import unittest
 from pathlib import Path
 
 from iaf.architecture_assessment import analyze, validate_assessment
-from iaf.decision_evaluation import evaluate, validate_request
+from iaf.decision_evaluation import evaluate
 from iaf.design_contracts import check_options
 from iaf.knowledge import load_index
-from iaf.model import FrameworkError, digest, read_json
+from iaf.model import FrameworkError, read_json
 from iaf.repin import repin
 from iaf.styles import STYLE_IDS, alternatives, load_style, render
-from iaf.technical_warrants import check_warrants
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE = ROOT / 'iaf/fixtures/architecture_benchmark/cases/sap-synchronous-order'

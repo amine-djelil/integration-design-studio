@@ -1,0 +1,82 @@
+{
+ "req-0001-en": {
+  "request_id": ["REQ-0001", 1],
+  "slides": 6,
+  "flows": [
+   ["Delivery order", "ERP", "WMS", ["IF-01"], [3, 6]],
+   ["Shipment confirmation", "WMS", "ERP", ["IF-02"], [3]],
+   ["Stock snapshot", "WMS", "ERP", ["IF-03"], [3]],
+   ["Material master", "ERP", "WMS", ["IF-04"], [3]]
+  ],
+  "operations": {},
+  "remarks": [
+   ["COUNT_MISMATCH", null, [], [1]],
+   ["DIRECTION_MISMATCH", "direction", ["IF-03"], [3]],
+   ["DIVERGENT_VALUES", "volume", ["IF-01"], [3, 6]],
+   ["EMPTY_FIELD", "volume", ["IF-02"], [3]],
+   ["STRUCK_ROW", null, ["IF-05"], [3]]
+  ]
+ },
+ "req-0002-fr": {
+  "request_id": ["REQ-0002", 1],
+  "slides": 6,
+  "flows": [
+   ["Catalogue articles", "PGI", "Site web", ["F-01"], [2, 6]],
+   ["Prix", "PGI", "Site web", ["F-02"], [2, 3]],
+   ["Stock disponible", "PGI", "Site web", ["F-03"], [2]],
+   ["Commandes", "Site web", "PGI", ["F-04"], [2]],
+   ["Statut de commande", "PGI", "Site web", ["F-05"], [3, 6]],
+   ["Avis clients", "Site web", "Outil d’enquête", ["F-06"], [3]],
+   ["Retours et avoirs", "Site web", "PGI", ["F-07"], [3]]
+  ],
+  "operations": {},
+  "remarks": [
+   ["COUNT_MISMATCH", null, [], [1]],
+   ["DIRECTION_MISMATCH", "direction", ["F-03"], [2]],
+   ["DUPLICATE_IDENTIFIER", "identifier", ["F-02"], [2, 3]],
+   ["EMPTY_FIELD", "volume", ["F-04"], [2]],
+   ["PARTLY_STRUCK_ROW", null, ["F-07"], [3]],
+   ["REFERENCE_AT_NEITHER_END", "direction", ["F-06"], [3]]
+  ]
+ },
+ "req-0003-en": {
+  "request_id": null,
+  "slides": 4,
+  "flows": [
+   ["Order", "ERP", "CRM", ["INT-01"], [1, 2]],
+   ["Price", "ERP", "CRM", ["INT-02"], [1, 2]],
+   ["Return", "CRM", "ERP (S4)", ["INT-03"], [1, 2]],
+   ["Delivery", "ERP", "WMS", ["INT-10"], [3]],
+   ["Stock", "WMS", "ERP", ["INT-11"], [3]]
+  ],
+  "operations": {},
+  "remarks": [
+   ["COUNT_MISMATCH", null, [], [1]],
+   ["DIRECTION_MISMATCH", "direction", ["INT-11"], [3]],
+   ["DIVERGENT_VALUES", "volume", ["INT-03"], [1, 2]],
+   ["NO_SUCH_COLUMN", "pattern", [], [3]],
+   ["NO_SUCH_COLUMN", "transport", [], [3]],
+   ["NO_SUCH_COLUMN", "volume", [], [3]],
+   ["VALUE_TO_SPECIFY", "volume", ["INT-02"], [1, 2]]
+  ]
+ },
+ "gd-like-deck": {
+  "request_id": ["REQ-0004", 1],
+  "slides": 6,
+  "flows": [
+   ["Outbound delivery", "ERP", "WMS", ["GLB_ERP_WMS_DELIVERY"], [4]],
+   ["Goods issue", "WMS", "ERP", ["GLB_WMS_ERP_CONFIRM"], [4, 5]],
+   ["Stock snapshot", "WMS", "ERP", ["GLB_WMS_ERP_STOCK"], [4]],
+   ["Product", "ERP", "WMS", ["GLB_ERP_WMS_PRODUCT"], [4, 5]]
+  ],
+  "operations": {"GLB_ERP_WMS_DELIVERY": [["GET", "GET"]], "GLB_WMS_ERP_CONFIRM": [["POST", "POST"]],
+                 "GLB_ERP_WMS_PRODUCT": [["GET", "GET"]]},
+  "remarks": [
+   ["COUNT_MISMATCH", null, [], [1]],
+   ["DIRECTION_MISMATCH", "direction", ["GLB_WMS_ERP_STOCK"], [4]],
+   ["DIVERGENT_VALUES", "pattern", ["GLB_WMS_ERP_CONFIRM"], [4, 5]],
+   ["STRUCK_ROW", null, ["GLB_ERP_WMS_RETURN"], [4]],
+   ["VALUE_TO_SPECIFY", "volume", ["GLB_WMS_ERP_CONFIRM"], [4]]
+  ]
+ }
+}

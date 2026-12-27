@@ -15,7 +15,6 @@ and is still DECLARED_NOT_AUTHENTICATED downstream.
 """
 import hashlib
 import html
-import json
 import math
 import os
 import re
@@ -307,13 +306,18 @@ def _references_cell(row):
                      + (', ' + tr('informative') if r.get('informative') else '') + ']' for r in refs)
 
 
+# What the reader sees; the recorded status does not change. "Addressed" read as an answer: only the question is raised.
+_STATUS_LABEL = {'ADDRESSED': 'question raised', 'PARTIALLY_ADDRESSED': 'question raised in part',
+                 'CONTROL_NOT_ADDRESSED': 'question not raised (CONTROL_NOT_ADDRESSED)'}
+
+
 def render_coverage(result):
     def safe(x):
         return str(x).replace('|', '\\|').replace('\n', ' ')
     summary = result['summary']
     lines = ['# ' + tr('IAF — Reference controls not addressed by the dossier'), '', scope_notice(), '',
-             tr('Declared style: `{style}`. Reference controls: **{total}**; addressed: {addressed}; '
-                'partial: {partial}; **not addressed: {not_addressed}** (of which P0/P1: {p0_p1}).').format(
+             tr('Declared style: `{style}`. Reference controls: **{total}**; question raised: {addressed}; '
+                'in part: {partial}; **not raised: {not_addressed}** (of which P0/P1: {p0_p1}).').format(
                  style=result['style'], total=summary['reference_controls'], addressed=summary['addressed'],
                  partial=summary['partially_addressed'], not_addressed=summary['not_addressed'],
                  p0_p1=summary['not_addressed_p0_p1']), '',
@@ -325,7 +329,7 @@ def render_coverage(result):
     for r in result['rows']:
         lines.append('| ' + ' | '.join(safe(x) for x in (
             r['reference_control_id'] + ' — ' + r['title'],
-            r['priority'] + (' (' + tr('proposed by IAF') + ')' if r['priority_basis'] == 'proposed_by_iaf' else ''), r['status'],
+            r['priority'] + (' (' + tr('proposed by IAF') + ')' if r['priority_basis'] == 'proposed_by_iaf' else ''), tr(_STATUS_LABEL[r['status']]),
             ', '.join(r['required_attributes']),
             ', '.join(sorted({c for v in r['addressed_by'].values() for c in v})) or '—',
             _references_cell(r))) + ' |')

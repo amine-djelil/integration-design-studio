@@ -1,0 +1,33 @@
+{
+ "schema": "interface-rules/0.1",
+ "id": "fictional-integration-rules",
+ "version": "1",
+ "title": "Fictional integration rules (SYNTHETIC)",
+ "classification": "synthetic",
+ "rules": [
+  {"id": "R-01", "kind": "required_field", "text": "An event flow states its daily volume.",
+   "source": "Fictional integration handbook, section 2.1", "owner": "Fictional integration office", "severity": "condition",
+   "patterns": ["Event", "Event then API", "Événement"], "field": "volume"},
+  {"id": "R-02", "kind": "required_field", "text": "A synchronous flow names its API or protocol.",
+   "source": "Fictional integration handbook, section 2.2", "owner": "Fictional integration office", "severity": "condition",
+   "patterns": ["API", "Synchronous API", "API synchrone"], "field": "transport"},
+  {"id": "R-03", "kind": "forbidden", "text": "No file exchange between the ERP and the warehouse.",
+   "source": "Fictional integration handbook, section 3.1", "owner": "Fictional warehouse domain", "severity": "blocker",
+   "systems": ["ERP", "WMS"], "field": "pattern", "values": ["File"]},
+  {"id": "R-04", "kind": "forbidden", "text": "No SFTP between the ERP and the web shop.",
+   "source": "Fictional integration handbook, section 3.2", "owner": "Fictional web domain", "severity": "architecture",
+   "systems": ["PGI", "Site web"], "field": "transport", "values": ["SFTP"]},
+  {"id": "R-05", "kind": "expected_pattern", "text": "The ERP publishes events for what leaves it.",
+   "source": "Fictional integration handbook, section 4.1", "owner": "Fictional integration office", "severity": "architecture",
+   "direction": "outbound", "patterns": ["Event", "Event then API", "Événement"]},
+  {"id": "R-06", "kind": "volume_limit", "text": "Above 10 000 messages a day, a synchronous API needs a load study.",
+   "source": "Fictional integration handbook, section 4.3", "owner": "Fictional platform team", "severity": "condition",
+   "patterns": ["API", "Synchronous API", "API synchrone"], "above": 10000, "units": ["day", "jour"]},
+  {"id": "R-07", "kind": "allowed_values", "text": "Only the transports of the platform are used.",
+   "source": "Fictional platform catalogue, version 5", "owner": "Fictional platform team", "severity": "condition",
+   "field": "transport", "values": ["Kafka", "REST", "Kafka + REST", "SFTP"]},
+  {"id": "R-08", "kind": "identifier_format", "text": "An interface identifier is a known prefix and two digits.",
+   "source": "Fictional naming guide, section 1", "owner": "Fictional integration office", "severity": "documentary",
+   "formats": ["IF-##", "INT-##", "F-##"]}
+ ]
+}

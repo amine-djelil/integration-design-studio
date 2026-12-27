@@ -160,7 +160,6 @@ def index_document(path):
             extra['encoding'] = gaps['encoding']
     if len(units) > MAX_UNITS:
         fail('DOCUMENT_LIMIT', 'Too many text units in the document')
-    import hashlib
     located = locations or {}
     from .email_documents import fingerprint   # review F-01: an email is pinned as kept, without its Bcc
     index = {'schema': 'document-index/0.1', 'type': kind, 'source_sha256': fingerprint(path.read_bytes()),

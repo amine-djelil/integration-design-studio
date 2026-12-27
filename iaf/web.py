@@ -103,11 +103,11 @@ def server(root, port=0, demonstration=False, preview=False, host='127.0.0.1', l
             self.guard(mutation)
             path = urlsplit(self.path).path
             if not mutation:
-                if path in ('/', '/i18n.js', '/app.js', '/home.js', '/app.css', '/review', '/review.js', '/review-forms.js', '/review-forms-org.js', '/review-forms-design.js', '/review-forms-risk.js', '/review.css', '/dossier-store.js', '/studio-patterns.js', '/source-links.js', '/prefill.js'):
+                if path in ('/', '/i18n.js', '/app.js', '/home.js', '/app.css', '/review', '/review.js', '/review-forms.js', '/review-forms-org.js', '/review-forms-design.js', '/review-forms-risk.js', '/review.css', '/dossier-store.js', '/studio-patterns.js', '/source-links.js', '/prefill.js', '/interfaces.js'):
                     name = 'index.html' if path == '/' else 'review.html' if path == '/review' else path[1:]
                     mime = {'index.html': 'text/html; charset=utf-8', 'review.html': 'text/html; charset=utf-8',
                             'app.js': 'text/javascript; charset=utf-8', 'app.css': 'text/css; charset=utf-8',
-                            'review.js': 'text/javascript; charset=utf-8', 'review-forms.js': 'text/javascript; charset=utf-8', 'review-forms-org.js': 'text/javascript; charset=utf-8', 'review-forms-design.js': 'text/javascript; charset=utf-8', 'review-forms-risk.js': 'text/javascript; charset=utf-8', 'dossier-store.js': 'text/javascript; charset=utf-8', 'studio-patterns.js': 'text/javascript; charset=utf-8', 'home.js': 'text/javascript; charset=utf-8', 'i18n.js': 'text/javascript; charset=utf-8', 'source-links.js': 'text/javascript; charset=utf-8', 'prefill.js': 'text/javascript; charset=utf-8', 'review.css': 'text/css; charset=utf-8'}[name]
+                            'review.js': 'text/javascript; charset=utf-8', 'review-forms.js': 'text/javascript; charset=utf-8', 'review-forms-org.js': 'text/javascript; charset=utf-8', 'review-forms-design.js': 'text/javascript; charset=utf-8', 'review-forms-risk.js': 'text/javascript; charset=utf-8', 'dossier-store.js': 'text/javascript; charset=utf-8', 'studio-patterns.js': 'text/javascript; charset=utf-8', 'home.js': 'text/javascript; charset=utf-8', 'i18n.js': 'text/javascript; charset=utf-8', 'source-links.js': 'text/javascript; charset=utf-8', 'prefill.js': 'text/javascript; charset=utf-8', 'interfaces.js': 'text/javascript; charset=utf-8', 'review.css': 'text/css; charset=utf-8'}[name]
                     body = (assets / name).read_bytes()
                     if name.endswith('.html'):
                         # v1.24: default UI language of this server; each browser may still switch.
@@ -200,6 +200,12 @@ def server(root, port=0, demonstration=False, preview=False, host='127.0.0.1', l
             if path == '/api/review/preview':
                 from .review_workbench import preview
                 return self.send(200, preview(data, demonstration=demonstration))
+            if path == '/api/review/interfaces':
+                from .review_workbench import interfaces
+                return self.send(200, interfaces(data, demonstration=demonstration))
+            if path == '/api/review/preanalysis':
+                from .review_workbench import preanalysis
+                return self.send(200, preanalysis(data, demonstration=demonstration))
             if path == '/api/review/assist/prepare':
                 from .review_workbench import assist_prepare
                 return self.send(200, assist_prepare(data, demonstration=demonstration, semantic=semantic, root=root))

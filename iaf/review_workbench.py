@@ -10,7 +10,6 @@ import contextlib
 import hashlib
 import io
 import json
-import os
 from pathlib import Path, PurePosixPath
 import re
 import secrets
@@ -19,8 +18,7 @@ import shutil
 import tempfile
 import zipfile
 
-from .architecture_assessment import (analyze as analyze_evidence, extract_chart_text, extract_slide_text, inventory_gaps,
-                                      render_report, slide_inventory, validate_assessment, warning_counts)
+from .architecture_assessment import (analyze as analyze_evidence, extract_chart_text, extract_slide_text, render_report, slide_inventory, validate_assessment, warning_counts)
 from .decision_evaluation import run as review_decision
 from .model import FrameworkError, canonical, fail, digest, loads, read_json
 from .store import atomic_json, replace_with_retry
@@ -327,6 +325,53 @@ def preview(document, *, demonstration=False):
             'visual_content': 'NOT_EXTRACTED', 'interpretation': 'NOT_PERFORMED'}
 
 
+def interfaces(data, *, demonstration=False):
+    """Interface inventory of a PowerPoint source (ADR-038). ``source`` alone: the tables read and the proposal;
+    with ``tables``: the systems these tables name and the tables that share no identifier; with ``confirmation``: the inventory. Nothing is stored."""
+    from . import interface_inventory
+    from .pptx_tables import read_tables
+    if not isinstance(data, dict) or 'source' not in data or not set(data) < {'source', 'tables', 'confirmation'}:
+        fail('REQUEST_INVALID', 'Source required, then either the tables or the confirmation')
+    raw = _source(data['source'])
+    _synthetic_only(raw, demonstration)
+    if source_suffix(raw, data['source']['name']) != '.pptx':
+        fail('REVIEW_SOURCE', 'The interface inventory reads PowerPoint tables only')
+    with tempfile.TemporaryDirectory(prefix='iaf-review-tables-') as folder:
+        source = Path(folder) / 'source.pptx'
+        source.write_bytes(raw)
+        read = read_tables(source)
+        if 'confirmation' in data:
+            return interface_inventory.inventory(read, data['confirmation'])
+        if 'tables' in data:
+            return {'systems': interface_inventory.systems(read, data['tables']),
+                    'unlinked': interface_inventory.unlinked(read, data['tables'])}
+        return {**interface_inventory.propose(read, source),
+                'tables': [{'slide': t['slide'], 'table': t['table'], 'hidden': t['hidden'], 'row_count': len(t['rows']),
+                            'rows': [[c['text'] for c in r['cells']] for r in t['rows'][:PREVIEW_ROWS]]} for t in read['tables']]}
+
+
+def preanalysis(data, *, demonstration=False):
+    """Pre-analysis of one PowerPoint source (ADR-039). ``source``, with an optional confirmation of another deck to
+    reuse in ``previous``: the draft to confirm. With ``confirmation``: the document. Nothing is stored."""
+    from . import preanalysis as draft
+    if not isinstance(data, dict) or 'source' not in data or not any(
+            set(data) <= {'source'} | extra for extra in ({'previous'}, {'confirmation', 'settings', 'rules'})):
+        fail('REQUEST_INVALID', 'Source required, then either a confirmation to reuse or the confirmation of this deck')
+    raw = _source(data['source'])
+    _synthetic_only(raw, demonstration)
+    if source_suffix(raw, data['source']['name']) != '.pptx':
+        fail('REVIEW_SOURCE', 'The pre-analysis reads PowerPoint tables only')
+    with tempfile.TemporaryDirectory(prefix='iaf-review-draft-') as folder:
+        source = Path(folder) / 'source.pptx'
+        source.write_bytes(raw)
+        if 'confirmation' not in data:
+            return draft.propose(source, data['source']['name'], data.get('previous'))
+        blocks = draft.document([draft.subject(source, data['confirmation'], data.get('settings'), data.get('rules'))])
+        return {'markdown': draft.markdown(blocks), 'html': draft.html(blocks),
+                'confirmation': draft.refreshed(source, data['confirmation'])}
+
+
+PREVIEW_ROWS = 8   # rows of each table shown to confirm its header and columns
 LLM_CALL_RECORDS = '_llm_call_records'   # internal key of create/replay data, never accepted from the page
 LLM_CALLS_FILE = 'llm-call-provenance.json'
 SOURCE_DOWNLOAD = '_source_download'      # v1.31: provenance of a source downloaded by this server (internal key)
