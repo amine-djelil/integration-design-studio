@@ -2,7 +2,7 @@
 
 [English version](README.md) · [Index de la documentation (anglais)](docs/README.md) · [Démarrer en 5 étapes](COMMENCER-ICI.md) · [Historique des versions](CHANGELOG.md)
 
-**Version 1.33.0.** Application locale en Python (3.10 ou plus), sans dépendance d'exécution, sans compte et sans clé d'API.
+**Version 1.33.1.** Application locale en Python (3.10 ou plus), sans dépendance d'exécution, sans compte et sans clé d'API.
 
 ## À quoi sert IAF
 

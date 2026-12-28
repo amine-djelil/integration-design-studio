@@ -92,6 +92,18 @@ class IdentifierColumnTests(unittest.TestCase):
                 rows = table((*heads, *ends), *((*first, 'ERP', 'CRM', 'API'),) * 3)['rows']
                 self.assertEqual(_header(rows)[1].index('identifier'), expected)
 
+    def test_a_column_for_both_ends_next_to_a_source_or_a_target_is_still_a_valid_proposal(self):
+        path = DECKS / 'req-0001-en.pptx'   # only its text is read, for the announced number
+        for heads, expected in (
+                (('ID', 'Source / Target', 'Source', 'Target'), ['identifier', 'other', 'source', 'target']),
+                (('ID', 'Source', 'Target', 'Source / Target'), ['identifier', 'source', 'target', 'other']),
+                (('ID', 'Source / Target', 'Source', 'Pattern'), ['identifier', 'source_target', 'other', 'pattern']),
+                (('Topic', 'Source / Target', 'Target', 'Notes'), None)):   # not a list: it must not refuse the deck
+            with self.subTest(heads=heads):
+                read = {'source_sha256': '0' * 64, 'slides': 6, 'tables': [table(heads, ('1', 'ERP -> CRM', 'ERP', 'CRM'))]}
+                choice = propose(read, path)['confirmation']['tables'][0]
+                self.assertEqual((choice['use'], choice['roles']) if expected else choice['use'], ('list', expected) if expected else 'ignore')
+
     def test_api_topic_is_a_transport(self):
         for head in ('API / Topic', 'Topic/API'):
             self.assertEqual(_header(table(('ID', 'Source', 'Target', head), ('1', 'ERP', 'CRM', 'GET Order'))['rows'])[1][3], 'transport')

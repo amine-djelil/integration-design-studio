@@ -2,7 +2,7 @@
 
 [Version française](README.fr.md) · [Documentation index](docs/README.md) · [Start in 5 steps](START-HERE.md) · [Version history](CHANGELOG.md)
 
-**Version 1.33.0.** A local Python application (3.10 or later), with no runtime dependency, no account and no API key.
+**Version 1.33.1.** A local Python application (3.10 or later), with no runtime dependency, no account and no API key.
 
 ## What IAF is for
 

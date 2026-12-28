@@ -146,6 +146,9 @@ def _roles(rows, header_rows):
         roles.append('other' if role in roles else role)
     if identifiers:
         roles[min(identifiers)[1]] = 'identifier'
+    if ENDS in roles:   # the ends are read once: from their two columns when both exist, from the shared one otherwise
+        unused = {ENDS} if {'source', 'target'} <= set(roles) else {'source', 'target'}
+        roles = ['other' if role in unused else role for role in roles]
     return roles
 
 

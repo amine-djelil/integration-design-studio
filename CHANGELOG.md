@@ -1,3 +1,7 @@
+## 1.33.1 — 2026-12-27 — Decks refused by the interface inventory
+
+- **A deck was refused when a table had one column for both ends and another for the source or the target.** The proposal of `iaf.interface_inventory` contradicted its own check (`INVENTORY_CONFIRMATION`, "One column holds both ends"), so nothing could be confirmed, even when the table was not a list of interfaces. The ends are now read from their two columns when both exist, from the shared one otherwise. The user can still change it.
+
 ## 1.33.0 — 2026-12-27 — Interface inventory and pre-analysis
 
 **Before you upgrade.** A migration dossier that passed with 1.32.7 can now get `REVISION_REQUIRED`: the migration checklist has five more controls (see "Controls for flow migrations").

@@ -1,10 +1,10 @@
-# IAF — Compact restart, 1.33.0 (2026-12-27)
+# IAF — Compact restart, 1.33.1 (2026-12-27)
 
 [Version française](STATE-COMPACT.fr.md) · [Documentation index](README.md)
 
 **Purpose**: an integration architecture assistant, not a flow engine. Vendor-independent architecture, general rules separate from each organization's policies, explicit evidence and human decision.
 
-**Version**: 1.33.0, see the [changelog](../CHANGELOG.md). New since 1.32.7, the first public preview: seven migration controls, the interface inventory (ADR-038), the pre-analysis (ADR-039, proposed, experimental), the rules of an organization on the inventory (ADR-040, proposed, experimental) and the measure on real decks.
+**Version**: 1.33.1, see the [changelog](../CHANGELOG.md). New since 1.32.7, the first public preview: seven migration controls, the interface inventory (ADR-038), the pre-analysis (ADR-039, proposed, experimental), the rules of an organization on the inventory (ADR-040, proposed, experimental) and the measure on real decks.
 
 **Two entry points**: `python -m iaf app --open` for the Studio (design a flow) and the [review workbench](review-workbench.md) (review a document); `python -m iaf --help` for the command line. The interface starts in English, French is an option.
 
